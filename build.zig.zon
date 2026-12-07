@@ -13,8 +13,8 @@
             .lazy = true,
         },
         .zwanzig = .{
-            .url = "https://github.com/forketyfork/zwanzig/archive/refs/tags/v0.15.1.tar.gz",
-            .hash = "zwanzig-0.15.1-oiXZliOBGQA1fkoEDA6UxFdOv1ezRF5Jc9YY7uZnHjKe",
+            .url = "https://github.com/forketyfork/zwanzig/archive/refs/tags/v0.18.0.tar.gz",
+            .hash = "zwanzig-0.18.0-oiXZlsybGwC0uweFOM7UeXeAUzIZGjA9X-4ASqOte78l",
             .lazy = true,
         },
     },

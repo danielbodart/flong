@@ -127,7 +127,7 @@ let
   # native-test-release and native-analyze only, which pass -Ddev=true.
   deps = zigDeps {
     pname = "flong";
-    hash = "sha256-GicN77r9Oh9xPqlIP5CS0/y2hSenxlM6thAiv1bjBW8=";
+    hash = "sha256-ndDmeo/KCO3JUb7nvpucJJV479cwnn6bRyiGHT+oU80=";
   };
 
   # The modules every program imports (DESIGN.md, "Files").
