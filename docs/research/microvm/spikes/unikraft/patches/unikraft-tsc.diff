@@ -1,0 +1,65 @@
+diff --git a/plat/kvm/x86/tscclock.c b/plat/kvm/x86/tscclock.c
+index eb89f76..c798bc1 100644
+--- a/plat/kvm/x86/tscclock.c
++++ b/plat/kvm/x86/tscclock.c
+@@ -254,6 +254,60 @@ int tscclock_init(void)
+ 	 * calibrate against an 0.1s delay using the i8254 timer. This is
+ 	 * undesirable as it delays the boot sequence.
+ 	 */
++	/* SPIKE PATCH 2: KVM pvclock (kvmclock). Firecracker exposes it. */
++	if (!tsc_freq) {
++		__u32 a, b, c, d;
++		uk_arch_x86_64_cpuid(0x40000000, 0, &a, &b, &c, &d);
++		/* "KVMKVMKVM" */
++		if (b == 0x4b4d564b && a >= 0x40000001) {
++			uk_arch_x86_64_cpuid(0x40000001, 0, &a, &b, &c, &d);
++			if (a & (1 << 3)) { /* KVM_FEATURE_CLOCKSOURCE2 */
++				static volatile struct {
++					__u32 version, pad0;
++					__u64 tsc_timestamp, system_time;
++					__u32 tsc_to_system_mul;
++					__s8 tsc_shift;
++					__u8 flags, pad[2];
++				} __attribute__((aligned(64))) pvti;
++				__u64 pa = (__u64)(unsigned long)&pvti;
++				__u32 lo = (__u32)(pa | 1), hi = (__u32)(pa >> 32);
++				__asm__ __volatile__("wrmsr" :: "c"(0x4b564d01), "a"(lo), "d"(hi));
++				if (pvti.tsc_to_system_mul) {
++					__u64 f = (1000000000ULL << 32) / pvti.tsc_to_system_mul;
++					if (pvti.tsc_shift < 0) f <<= -pvti.tsc_shift;
++					else f >>= pvti.tsc_shift;
++					tsc_base = uk_arch_x86_64_rdtsc();
++					tsc_freq = f;
++				}
++				/* disable again */
++				__asm__ __volatile__("wrmsr" :: "c"(0x4b564d01), "a"(0), "d"(0));
++			}
++		}
++	}
++	/* SPIKE PATCH: try CPUID 0x15 (TSC/crystal ratio) then 0x16 (base MHz)
++	 * before falling back to the 100 ms i8254 calibration. */
++	if (!tsc_freq) {
++		__u32 a, b, c, d;
++		uk_arch_x86_64_cpuid(0, 0, &a, &b, &c, &d);
++		if (a >= 0x15) {
++			uk_arch_x86_64_cpuid(0x15, 0, &a, &b, &c, &d);
++			if (a && b && c) {
++				tsc_base = uk_arch_x86_64_rdtsc();
++				tsc_freq = (__u64)c * b / a;
++			}
++		}
++	}
++	if (!tsc_freq) {
++		__u32 a, b, c, d;
++		uk_arch_x86_64_cpuid(0, 0, &a, &b, &c, &d);
++		if (a >= 0x16) {
++			uk_arch_x86_64_cpuid(0x16, 0, &a, &b, &c, &d);
++			if (a) {
++				tsc_base = uk_arch_x86_64_rdtsc();
++				tsc_freq = (__u64)(a & 0xffff) * 1000000ULL;
++			}
++		}
++	}
+ 	if (!tsc_freq) {
+ 		uk_pr_info("Calibrating TSC clock against i8254 timer\n");
+ 		tsc_base = uk_arch_x86_64_rdtsc();
