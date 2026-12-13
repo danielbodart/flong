@@ -1,0 +1,21 @@
+### remeasure pass 2 start 23:53:28 load 1.01 3.75 5.92 4/3076 1550093
+flong-true-nonet status_median_ms=8.4 status_p90_ms=8.8 exit_median_ms=8.4 exit_p90_ms=8.8 runs=20
+flong-true-net status_median_ms=30.3 status_p90_ms=58.6 exit_median_ms=30.3 exit_p90_ms=58.6 runs=20
+host-fork-exec-true status_median_ms=1.2 status_p90_ms=1.2 exit_median_ms=1.2 exit_p90_ms=1.2 runs=20
+chv-true status_median_ms=14.1 status_p90_ms=18.9 exit_median_ms=39.4 exit_p90_ms=42.4 runs=20
+chv-true-nocoresched status_median_ms=14.2 status_p90_ms=16.0 exit_median_ms=35.3 exit_p90_ms=40.5 runs=20
+chv-true-vsock status_median_ms=16.6 status_p90_ms=21.8 exit_median_ms=38.0 exit_p90_ms=45.4 runs=20
+chv-true-virtiofs status_median_ms=44.1 status_p90_ms=51.0 exit_median_ms=83.2 exit_p90_ms=92.5 runs=20
+chv-true-virtiofs-nocoresched status_median_ms=28.2 status_p90_ms=31.2 exit_median_ms=68.5 exit_p90_ms=81.2 runs=20
+qemu-microvm-true status_median_ms=23.9 status_p90_ms=25.8 exit_median_ms=45.2 exit_p90_ms=50.3 runs=20
+qemu-microvm-true-vsock status_median_ms=24.3 status_p90_ms=26.1 exit_median_ms=66.7 exit_p90_ms=74.3 runs=18 failures=2
+qemu-microvm-true-virtiofs status_median_ms=33.3 status_p90_ms=36.8 exit_median_ms=70.7 exit_p90_ms=79.3 runs=20
+fc-cold-true status_median_ms=24.0 status_p90_ms=27.6 exit_median_ms=46.3 exit_p90_ms=56.7 runs=20
+fc-cold-pmem-true status_median_ms=22.4 status_p90_ms=30.4 exit_median_ms=49.2 exit_p90_ms=55.1 runs=20
+fc-snapshot-restore-true status_median_ms=12.6 status_p90_ms=14.9 exit_median_ms=37.3 exit_p90_ms=44.0 runs=20
+uk-elfloader-true status_median_ms=7.9 status_p90_ms=8.8 exit_median_ms=29.7 exit_p90_ms=32.4 runs=20
+chv-true-virtiofs-hugetmpfs-nocoresched status_median_ms=20.2 status_p90_ms=25.0 exit_median_ms=49.8 exit_p90_ms=59.1 runs=20
+chv-true-virtiofs-hugetmpfs-nocoresched-vsock status_median_ms=20.7 status_p90_ms=25.3 exit_median_ms=48.7 exit_p90_ms=61.0 runs=20
+qemu-microvm-true-virtiofs-hugetmpfs status_median_ms=25.1 status_p90_ms=30.3 exit_median_ms=66.7 exit_p90_ms=74.6 runs=20
+qemu-microvm-true-virtiofs-hugetmpfs-vsock status_median_ms=26.3 status_p90_ms=29.2 exit_median_ms=69.8 exit_p90_ms=83.2 runs=20
+### rc=0 end 23:53:49 load 1.36 3.65 5.84 1/3089 1556881

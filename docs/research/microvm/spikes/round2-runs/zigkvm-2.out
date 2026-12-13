@@ -1,0 +1,23 @@
+### zigkvm pass 2 start 23:51:59 load 1.78 4.69 6.41 1/3066 1532337
+zigkvm-true status_median_ms=8.66 status_p90_ms=10.81 exit_median_ms=33.87 exit_p90_ms=36.58 runs=20
+zigkvm-true-nopit status_median_ms=8.99 status_p90_ms=10.36 exit_median_ms=30.26 exit_p90_ms=37.48 runs=20
+zigkvm-true-splitirq status_median_ms=7.55 status_p90_ms=10.11 exit_median_ms=27.37 exit_p90_ms=33.48 runs=20
+zigkvm-true-noirqchip status_median_ms=7.36 status_p90_ms=10.03 exit_median_ms=26.98 exit_p90_ms=30.99 runs=20
+zigkvm-true-2cpu status_median_ms=9.23 status_p90_ms=10.54 exit_median_ms=33.23 exit_p90_ms=37.48 runs=20
+zigkvm-true-2cpu-splitirq status_median_ms=8.25 status_p90_ms=9.36 exit_median_ms=28.74 exit_p90_ms=33.39 runs=20
+zigkvm-true-memfd status_median_ms=15.73 status_p90_ms=16.77 exit_median_ms=42.43 exit_p90_ms=47.30 runs=20
+zigkvm-true-nothp status_median_ms=14.28 status_p90_ms=16.74 exit_median_ms=39.44 exit_p90_ms=43.43 runs=20
+zigkvm-true-prefault status_median_ms=48.17 status_p90_ms=52.37 exit_median_ms=86.24 exit_p90_ms=92.60 runs=20
+zigkvm-true-kmmap status_median_ms=14.37 status_p90_ms=18.82 exit_median_ms=34.40 exit_p90_ms=41.51 runs=20
+zigkvm-true-128m status_median_ms=8.74 status_p90_ms=11.43 exit_median_ms=29.94 exit_p90_ms=37.28 runs=20
+zigkvm-true-2g status_median_ms=15.04 status_p90_ms=18.70 exit_median_ms=39.90 exit_p90_ms=44.45 runs=20
+zigkvm-true-nomptable status_median_ms=12.13 status_p90_ms=14.53 exit_median_ms=33.31 exit_p90_ms=41.38 runs=20
+zigkvm-true-nomsrs status_median_ms=9.56 status_p90_ms=12.23 exit_median_ms=35.76 exit_p90_ms=39.19 runs=20
+zigkvm-true-waitshutdown status_median_ms=9.02 status_p90_ms=11.54 exit_median_ms=29.95 exit_p90_ms=39.48 runs=20
+zigkvm-true-deferclose status_median_ms=10.53 status_p90_ms=14.02 exit_median_ms=10.58 exit_p90_ms=14.08 runs=20
+zigkvm-true-hugetmpfs status_median_ms=9.79 status_p90_ms=12.39 exit_median_ms=30.46 exit_p90_ms=36.37 runs=20
+zigkvm-true-vsock status_median_ms=9.52 status_p90_ms=11.27 exit_median_ms=41.75 exit_p90_ms=46.37 runs=20
+zigkvm-true-vsock-deferclose status_median_ms=9.79 status_p90_ms=13.08 exit_median_ms=20.33 exit_p90_ms=28.41 runs=20
+zigkvm-true-noprintk status_median_ms=7.27 status_p90_ms=9.71 exit_median_ms=27.79 exit_p90_ms=31.34 runs=20
+zigkvm-true-fastest status_median_ms=9.36 status_p90_ms=16.05 exit_median_ms=9.40 exit_p90_ms=16.11 runs=20
+### rc=0 end 23:52:15 load 2.15 4.58 6.34 3/3104 1536353

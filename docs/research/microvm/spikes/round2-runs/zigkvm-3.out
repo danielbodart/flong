@@ -1,0 +1,7 @@
+### zigkvm pass 3 (noisy rows) start 23:54:44 load 1.00 3.14 5.54 2/3095 1565253
+zigkvm-true-memfd status_median_ms=15.11 status_p90_ms=18.46 exit_median_ms=38.88 exit_p90_ms=44.58 runs=20
+zigkvm-true-nomptable status_median_ms=11.69 status_p90_ms=14.01 exit_median_ms=32.89 exit_p90_ms=39.30 runs=20
+zigkvm-true-deferclose status_median_ms=8.79 status_p90_ms=11.32 exit_median_ms=8.85 exit_p90_ms=11.36 runs=20
+zigkvm-true-vsock-deferclose status_median_ms=9.40 status_p90_ms=11.30 exit_median_ms=24.93 exit_p90_ms=32.36 runs=20
+zigkvm-true-fastest status_median_ms=8.23 status_p90_ms=11.61 exit_median_ms=8.28 exit_p90_ms=11.66 runs=20
+### rc=0 end 23:54:47 load 1.00 3.11 5.52 2/3099 1566127

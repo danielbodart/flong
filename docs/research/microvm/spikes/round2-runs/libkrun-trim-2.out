@@ -1,0 +1,15 @@
+### libkrun-trim pass 2 start 23:52:55 load 1.39 4.09 6.10 1/3061 1541425
+krun-stock-true status_median_ms=56.6 status_p90_ms=60.3 exit_median_ms=59.0 exit_p90_ms=79.7 runs=20
+krun-trim-true status_median_ms=33.1 status_p90_ms=35.4 exit_median_ms=33.4 exit_p90_ms=35.7 runs=20
+krun-trim-ws status_median_ms=33.9 status_p90_ms=36.8 exit_median_ms=34.3 exit_p90_ms=40.7 runs=20
+krun-trim-bwrap-ws status_median_ms=35.9 status_p90_ms=39.6 exit_median_ms=36.3 exit_p90_ms=40.0 runs=20
+krun-stock-ws status_median_ms=57.1 status_p90_ms=60.4 exit_median_ms=59.1 exit_p90_ms=82.8 runs=20
+krun-stock-bwrap-ws status_median_ms=58.7 status_p90_ms=60.8 exit_median_ms=60.3 exit_p90_ms=87.0 runs=20
+krun-trimnd-true status_median_ms=28.6 status_p90_ms=33.3 exit_median_ms=28.8 exit_p90_ms=33.4 runs=20
+krun-trimnd-ws status_median_ms=29.8 status_p90_ms=36.6 exit_median_ms=30.1 exit_p90_ms=36.9 runs=20
+krun-stock-true-nofdpre status_median_ms=68.1 status_p90_ms=75.9 exit_median_ms=69.4 exit_p90_ms=89.9 runs=20
+krun-trim-true-nofdpre status_median_ms=48.4 status_p90_ms=52.6 exit_median_ms=48.6 exit_p90_ms=52.8 runs=20
+krun-trim-redir-true status_median_ms=33.0 status_p90_ms=38.2 exit_median_ms=33.4 exit_p90_ms=39.1 runs=20
+krun-trimnd-bwrap-ws status_median_ms=33.5 status_p90_ms=40.8 exit_median_ms=33.9 exit_p90_ms=41.3 runs=20
+krun-trimnd-true-m128 status_median_ms=25.4 status_p90_ms=27.8 exit_median_ms=25.6 exit_p90_ms=28.2 runs=20
+### rc=0 end 23:53:08 load 1.41 4.01 6.05 1/3071 1547525

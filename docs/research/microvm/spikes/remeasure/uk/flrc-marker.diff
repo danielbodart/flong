@@ -1,0 +1,13 @@
+diff --git a/lib/ukboot/boot.c b/lib/ukboot/boot.c
+index 88718de..ad7d35b 100644
+--- a/lib/ukboot/boot.c
++++ b/lib/ukboot/boot.c
+@@ -469,6 +469,8 @@ exit:
+ 
+ 	uk_pr_debug("Unikraft terminates with exit status %d (target: %d)\n",
+ 		    tctx.exit_code, tctx.target);
++	/* flong remeasure: report the exit status to the host on the console */
++	uk_pr_err("@FLRC=%d\n", tctx.exit_code);
+ 	uk_pm_shutdown(tctx.target); /* does not return */
+ }
+ 

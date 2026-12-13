@@ -2,6 +2,8 @@
 
 Date: 2026-12-12. Status: research only. This report maps the options. It does not choose a design.
 
+Round 1 is sections 1-6. [Round 2](#round-2-2026-12-12) measures the time to the exit status, a minimal Zig VMM, libkrun with a trimmed kernel and real work on a live workspace. Where round 2 corrects round 1, round 2 is right.
+
 **Labels.**
 - **MEASURED**: measured on this machine (i9-12900K, kernel 6.18.66, user dan, no sudo).
 - **CLAIMED**: a source says it. The URL is in the row or in section 7.
@@ -21,7 +23,7 @@ The research agents also wrote notes for `vmm-landscape`, `unikernels` and `fs-s
 These are the user's answers to the first open questions (2026-12-12). They are not locked.
 
 1. **The workspace must be live.** A disk image with copy-back is not enough. This makes a virtiofs-style share a requirement.
-2. **Start time is what matters. Accept the ~20 ms close.** The `rcu_barrier` cost when the VM closes is acceptable. Do not add a helper process to close VMs for now. flong's "no daemon" aim means "fast enough to need none". A helper process is allowed later if it becomes necessary, but it is deferred.
+2. **Start time is the main number. Shutdown time matters less.** Measure two numbers for every option: the time to the exit status at the host, and the time to the end of the VMM process. The ~20 ms `rcu_barrier` close is acceptable for v1. A helper process that closes VMs after the exit status is a possible v2 item. It is not dropped.
 3. **flong builds and pins the guest kernel (preferred).** A trimmed kernel is the largest start-time lever (section 2.2). This is a preference, not a locked decision.
 
 ---
@@ -324,7 +326,7 @@ A VM backend may remove the first two stages. pasta stays if the backend keeps i
   - `ondemand` needs uffd, so it is not rootless here.
   - `copyonwrite` needs a CHV newer than 53.1 (CLAIMED).
 - **A pool of paused VMs.** Resume takes 1.3 ms (CLAIMED, learningMicroVMs). This conflicts with "no daemon", unless the pool lives in a user systemd unit.
-- **Teardown deferral.** Report the status first, then let a reaper hold the VM fd. This removes ~20-30 ms from the time the user sees. Each part was measured, but not the whole path with a real VMM. Deferred: see decision 2.
+- **Teardown deferral.** Report the status first, then let a reaper hold the VM fd. This removes ~20-30 ms from the time the user sees. Each part was measured, but not the whole path with a real VMM. Possible v2 item: see decision 2.
 
 ---
 
@@ -464,7 +466,7 @@ New meaning of the cgroup limits:
 
 **Open questions**
 1. Why does restore take 8.5-11 ms in two spikes and 36-44 ms in a third (Firecracker 1.18)? Does the 25 ms SRCU wait at vCPU creation depend on the version or the code path?
-2. Can we hide the ~20 ms `rcu_barrier` teardown end to end with a real VMM (fd hand-off to a reaper, or a CLONE_VM helper)? Does it slow down back-to-back launches? (Deferred by decision 2.)
+2. Can we hide the ~20 ms `rcu_barrier` teardown end to end with a real VMM (fd hand-off to a reaper, or a CLONE_VM helper)? Does it slow down back-to-back launches? (Possible v2 item: see decision 2.)
 3. Is a live virtiofs workspace a hard requirement? Or can some declarations use a block image with copy-back?
 4. Is virtiofs metadata speed good enough for real workloads (cargo, git, npm)? How bad does it get under flong's normal host load?
 5. Is a shared erofs page cache across VMs (pmem DAX) an acceptable side channel for a public Nix closure?
@@ -476,7 +478,7 @@ New meaning of the cgroup limits:
 11. Can a per-user ACL give access to uffd without a change to system config?
 
 **Next spikes**
-1. Teardown deferral with Firecracker or CHV: the launcher reports the status, and a reaper holds the VM fd. Measure the time the user sees. (Deferred by decision 2.)
+1. Teardown deferral with Firecracker or CHV: the launcher reports the status, and a reaper holds the VM fd. Measure the time the user sees. (Possible v2 item: see decision 2.)
 2. Firecracker 1.18 restore of a trimmed guest, with the status over vsock, with and without `noxsaves`. Explain the 11 ms vs 40 ms gap.
 3. A minimal Zig KVM loop: PVH boot of the trimmed kernel, console off, triple-fault exit and fd hand-off. Measure VMM setup and the total.
 4. Real workloads on each workspace option: `cargo build`, `git status` on a large repo, `npm install`. Include host load.
@@ -486,6 +488,227 @@ New meaning of the cgroup limits:
 8. Add `backend=vm` rows to `tests/bench.nix` under nested KVM. Also run them on the bare host.
 9. A vsock stdio protocol prototype with flong's tty relay: three streams, EOF, window size, signals and the status.
 10. Retest bash on Unikraft once PR #1986 (fork) builds.
+
+---
+
+## Round 2 (2026-12-12)
+
+All numbers in this section are MEASURED on this machine unless a label says otherwise. Each start bench ran 2 full passes (20 runs, 2 warm-ups). Noisy rows got a 3rd pass. The 1-minute load was 0.85-1.83 at the start of each bench. The 5-minute load was still 3-7. The raw outputs are in [`spikes/round2-runs/`](spikes/round2-runs/) (`zigkvm-*.out`, `libkrun-trim-*.out`, `remeasure-*.out`, `workload-*.out`).
+
+### R2.1 Summary
+
+1. The start-time floor is now **below flong**. A minimal Zig KVM VMM gets the guest exit status to the host in 7.3-8.8 ms. flong takes 8.3-8.4 ms. Unikraft elfloader takes 7.5-7.9 ms.
+2. Most of the round 1 boot times were KVM teardown after the status. On the status number, CHV takes 14-18 ms, a Firecracker restore 12.6-13.9 ms, and QEMU and a Firecracker cold boot 22-24 ms.
+3. The exit number is still 20-35 ms after the status for every VMM except libkrun and a VMM with a CLONE_VM close helper. With the helper, zigkvm exit is 8.3-11 ms.
+4. A live virtiofs workspace works for real builds, but it costs more than the VM. Builds take 1.4-1.6x the host time with `virtiofsd --writeback`. A cold `git status` on a 56k-file repo takes 16-18x, and no cache mode fixes that.
+5. The share costs seconds, and the start costs milliseconds. For real work, the workspace transport matters more than the choice of VMM.
+6. With the workspace copied into guest tmpfs, the VM runs at host speed. The penalty comes from the FUSE share.
+7. libkrun with a trimmed libkrunfw kernel is competitive on exit but not on status. It takes 33-36 ms to status and exit in the flong shape (round 1: 77-79 ms). With FUSE DAX off it takes 32-34 ms.
+8. libkrun's in-process virtiofs is the slowest live share without DAX (zig build 3.7x host). DAX makes builds fast but adds 4-6 ms of boot and a 4.7 s host-to-guest edit lag.
+9. Every share has two correctness gaps: no inotify from the host and no flock across the boundary.
+
+### R2.2 Start time (MEASURED; ms; each cell gives the range of the pass medians or p90s)
+
+"status" is spawn to the moment the host knows the guest entrypoint's exit status. "exit" is spawn to the end of the VMM process (or of bwrap in bwrap rows). The guest workloads differ:
+- zigkvm: static `true` from a 10 KB initramfs, 1 vCPU, 256 MiB.
+- CHV, QEMU and Firecracker: busybox `true` from an initramfs or erofs.
+- libkrun: `true` through `/init.krun` on a virtiofs root.
+- Unikraft: static `true` in elfloader.
+
+| Scenario | status median | status p90 | exit median | exit p90 | Notes |
+|---|---|---|---|---|---|
+| host fork+exec `true` | 1.1-1.2 | 1.2-1.3 | 1.1-1.2 | 1.2-1.3 | loop floor |
+| **flong `true`, no network** | **8.3-8.4** | 8.7-8.8 | 8.3-8.4 | 8.7-8.8 | baseline |
+| flong `true`, pasta network | 23.7-31.0 | 48.3-58.6 | 23.7-31.0 | 48.3-58.6 | noisy after 3 passes |
+| **zigkvm, full irqchip + PIT** | **8.7-8.8** | 10.8-11.1 | 31.2-33.9 | 36.6-37.4 | status on I/O port 0xf4 |
+| zigkvm, split irqchip | 7.6 | 10.1-10.2 | 26.4-27.4 | 31.4-33.5 | |
+| zigkvm, no irqchip | 7.4 | 9.8-10.0 | 27.0-27.3 | 31.0-31.7 | jiffies do not advance |
+| zigkvm, no-printk kernel | 7.3-7.4 | 9.7-9.8 | 25.9-27.8 | 31.3-31.6 | |
+| zigkvm, 2 vCPU, split irqchip | 8.0-8.3 | 9.3-9.4 | 26.6-28.7 | 33.4-33.6 | |
+| **zigkvm, defer-close helper** | 8.8-10.8 | 11.3-14.0 | **8.9-10.8** | 11.4-14.1 | CLONE_VM helper closes the VM |
+| zigkvm, fastest (split + defer-close) | 8.2-10.9 | 11.6-16.1 | 8.3-11.0 | 11.7-16.1 | medians vary by pass |
+| zigkvm, huge-tmpfs RAM | 9.3-9.8 | 12.4 | 30.5-32.3 | 35.6-36.4 | shared RAM for vhost-user |
+| zigkvm, memfd RAM | 15.1-15.7 | 16.8-18.5 | 36.5-42.4 | 41.4-47.3 | shared RAM, +6-7 ms |
+| zigkvm, status over vsock | 9.4-9.5 | 11.3-12.7 | 41.8-42.8 | 46.4-46.6 | vhost worker adds ~10 ms to exit |
+| zigkvm, vsock + defer-close | 9.4-9.8 | 11.3-13.1 | 20.3-24.9 | 28.4-32.4 | helper does not own vhost fds |
+| zigkvm, no MP table | 11.7-12.1 | 14.0-14.5 | 32.9-37.9 | 39.3-41.4 | +3-3.5 ms |
+| zigkvm, 2 GiB RAM | 15.0-15.1 | 18.7-19.4 | 39.9-40.3 | 44.5-46.4 | +6.3 ms |
+| zigkvm, anon RAM without THP | 14.0-14.3 | 16.1-16.7 | 34.8-39.4 | 38.2-43.4 | |
+| Unikraft elfloader, Firecracker | 7.5-7.9 | 8.6-8.8 | 29.7-32.5 | 32.4-36.3 | no fork |
+| Firecracker snapshot restore | 12.6-13.9 | 14.9-15.4 | 37.3-38.5 | 44.0-44.1 | round 1: 11.2 |
+| CHV `true` | 14.1-15.3 | 18.9-21.9 | 37.4-39.4 | 42.4-47.4 | |
+| CHV, no core scheduling | 14.2-18.1 | 16.0-22.8 | 35.3-41.0 | 40.5-47.7 | noisy |
+| CHV, status over vsock | 16.6-19.2 | 21.8-34.4 | 38.0-44.4 | 45.4-57.5 | noisy |
+| QEMU microvm (tiny) | 22.1-23.9 | 25.8-27.2 | 45.2-45.4 | 50.3-52.4 | |
+| QEMU microvm, vsock | 22.6-24.3 | 25.3-28.2 | 64.5-66.7 | 70.3-74.3 | 2 of 20 runs failed once; cause not known |
+| Firecracker cold, virtio-blk | 23.9-24.0 | 26.8-27.6 | 46.3-48.6 | 54.5-56.7 | |
+| Firecracker cold, pmem | 22.4-23.1 | 28.2-30.4 | 49.2-50.4 | 55.1-55.3 | |
+| **With a live workspace** | | | | | |
+| libkrun stock, bwrap overlay + ws | 58.7-59.3 | 60.8-61.9 | 59.8-60.3 | 85.1-87.0 | round 1 shape, with fd fix |
+| libkrun stock `true` | 56.6 | 59.7-60.3 | 58.3-59.0 | 79.7-82.8 | |
+| libkrun trim `true`, no fd fix | 48.4-50.2 | 52.6-54.8 | 48.6-50.4 | 52.8-55.0 | fd-table stall |
+| libkrun trim `true` | 32.7-33.1 | 34.3-35.4 | 32.9-33.4 | 34.6-35.7 | |
+| libkrun trim + ws | 33.9 | 36.6-36.8 | 34.2-34.3 | 36.8-40.7 | |
+| **libkrun trim, bwrap overlay + ws** | **35.9** | 38.1-39.6 | **36.3** | 38.4-40.0 | flong shape |
+| libkrun trim no DAX `true` | 28.6 | 30.5-33.3 | 28.8-29.0 | 30.6-33.4 | |
+| libkrun trim no DAX, bwrap overlay + ws | 31.8-33.5 | 34.3-40.8 | 32.3-33.9 | 34.8-41.3 | |
+| libkrun trim no DAX, 128 MiB | 24.9-25.4 | 27.8-27.9 | 25.1-25.6 | 28.0-28.2 | |
+| CHV + virtiofs, memfd RAM | 44.1-44.9 | 51.0-53.3 | 83.2-88.7 | 92.5-97.5 | |
+| CHV + virtiofs, memfd, no core sched | 28.2-29.1 | 31.2-32.4 | 68.5-74.4 | 81.2-82.4 | |
+| **CHV + virtiofs, huge-tmpfs RAM, no core sched** | **20.2-22.1** | 25.0-27.2 | 44.2-49.8 | 55.1-59.1 | includes virtiofsd start |
+| same, status over vsock | 20.7-23.4 | 25.3-28.6 | 48.7-49.6 | 61.0-67.4 | |
+| QEMU + virtiofs, memfd RAM | 33.1-33.3 | 36.0-36.8 | 70.7-73.4 | 78.4-79.3 | |
+| QEMU + virtiofs, huge-tmpfs RAM | 25.0-25.1 | 28.6-30.3 | 64.8-66.7 | 72.1-74.6 | |
+| same, status over vsock | 26.0-26.3 | 29.2-39.9 | 69.8-80.5 | 83.2-91.3 | |
+
+Points:
+- No row has zigkvm with a virtiofs device yet. The huge-tmpfs row shows the RAM cost that vhost-user needs (+0.6-1.1 ms). The cost of the virtiofs device, virtiofsd and the guest mount is not measured.
+- virtiofs makes the gap from status to exit larger: 24-50 ms with vhost-user-fs, 20-25 ms without it.
+- A signal device (serial marker or vsock) changes VMM exit by 2 ms or less (controls, 15 runs).
+
+### R2.3 Live workspace (MEASURED; 5 runs, fresh 4-vCPU VM per run, in-guest wall time of the command only, VM boot not included)
+
+Each cell is the ratio to `host` in the same load state: quiet / loaded. "Loaded" is `stress-ng -c 12` (load about 15.5). The host column gives seconds.
+
+| Workload | host s (q / l) | bwrap | chv-tmpfs (not live) | chv-auto | chv-always-wb | chv-metadata | krun (no DAX) | krun-dax |
+|---|---|---|---|---|---|---|---|---|
+| zig build (flong copy) | 1.90 / 2.69 | 0.98 / 0.99 | 1.03 / 0.98 | 2.36 / 2.55 | **1.61 / 1.64** | 2.10 / 2.18 | 3.74 / 3.54 | **1.21 / 1.31** |
+| git status, cold (56k files) | 0.155 / 0.200 | 0.99 / 1.44 | 0.84 / 1.01 | 15.7 / 17.7 | 16.3 / 20.0 | 16.3 / 20.9 | 18.1 / 27.5 | 18.4 / 23.6 |
+| git status, warm | 0.156 / 0.188 | 0.99 / 1.31 | 0.81 / 0.79 | 14.0 / 18.2 | **6.2 / 7.6** | 6.3 / 8.1 | 16.5 / 21.4 | 16.6 / 21.8 |
+| git log --stat -200 | 0.045 / 0.065 | 0.98 / 0.66 | 0.93 / 1.05 | 4.07 / 4.65 | 3.96 / 4.58 | 4.04 / 4.25 | 3.87 / 4.02 | **1.58 / 1.25** |
+| cargo build (offline) | 4.61 / 6.22 | 0.98 / 0.97 | 1.35 / 1.42 | 1.89 / 1.94 | **1.44 / 1.41** | 2.00 / 2.05 | 2.41 / 2.93 | 1.51 / 1.53 |
+| npm ci | 1.16 / 1.51 | 1.01 / 1.30 | 1.40 / 1.95 | 1.71 / 2.29 | 1.73 / 2.18 | 1.69 / 2.32 | 1.88 / 2.47 | 1.81 / 2.24 |
+| rm -rf node_modules | 0.077 / 0.083 | 1.00 / 1.39 | 0.29 / 0.47 | 5.71 / 8.96 | 7.21 / 10.05 | 5.61 / 8.72 | 8.62 / 14.67 | 8.66 / 11.89 |
+
+Points:
+- chv-tmpfs runs at host speed for zig and git. Its cargo and npm gap matches `host4` (4 pinned P-cores: cargo 1.22x). So the gap comes from the vCPU count, not the VM.
+- `--writeback` gives the best virtiofsd builds. `cache=always` or `metadata` halves warm `git status`.
+- Worse settings: `cache=never` (cold git status 47.5x / 54.7x) and `--thread-pool-size=8` (slower in every workload).
+- Host load makes the share worse than the host. The ratio grows by up to 55% for chv-auto, and up to 96% for krun git status. In absolute terms, a loaded chv-auto zig build takes 6.87 s against 1.90 s on a quiet host.
+- CHV 53.1 and QEMU 10.2.4 have no DAX option. Only libkrun was tested with DAX.
+- 9p on QEMU is blocked: zig build and git status hang with tasks in D state, in every cache mode and msize.
+
+Correctness issues (MEASURED with `check-correctness.sh`):
+- No transport passes host inotify events into the guest. File watchers do not work.
+- No transport passes flock across the boundary. Only 9p passes fcntl locks.
+- With `cache=always`, host edits do not show in the guest within 5 s. With krun-dax they show after about 4.7 s. With `cache=auto` and krun without DAX they show after 0.05 s.
+- With `--writeback`, a guest write reaches the host only at close.
+- A non-root guest user gets EINVAL on file create. `--translate-uid/gid squash-guest` fixes it. Then chown reports success but changes nothing.
+- virtiofsd `--sandbox=namespace` lets guest root read dan's mode-000 files. libkrun and 9p return EACCES. This is a security issue.
+- 9p truncates sub-second mtimes and remaps inode numbers, so git sees every file as changed.
+- The libkrun guest clock lags: a new file's mtime is 64 ms after the guest's "now" (CHV: 3-6 ms).
+- One CHV `cache=auto` run showed a flushed guest write that was not yet on the host. A rerun did not reproduce it.
+- Good: a guest `git status` on virtiofs does not rewrite the host index.
+
+Is it fast enough? For builds, yes, with `--writeback`: the share adds 1-3 s to a 2-5 s build. For metadata-heavy work on large trees, no: cold `git status` and `rm -rf` stay 6-18x slower. A hybrid layout looks necessary. Keep the source live on virtiofs. Put heavy outputs (`.zig-cache`, `target/`, `node_modules`) on guest-local storage.
+
+### R2.4 Zig KVM floor (spike 3)
+
+- **Code:** `zigkvm.zig` 594 lines and `vsock.zig` 163 lines, in Zig 0.15.2 (flong's Zig). No libc. 79 KB static binary.
+- **Guest:** nixpkgs linux_6_18 (6.18.66) with tinyconfig plus a fragment. It is micro.config without PCI and ACPI, plus `X86_IOPL_IOPERM` and `MPPARSE`. PVH boot. The Nix build takes about 2-3 min.
+- **Phases** (MEASURED in the spike, n=15, load 2-5):
+
+| Phase | ms |
+|---|---|
+| fork+exec of the VMM | 0.16 |
+| KVM_CREATE_VM, TSS, identity map | 0.11 |
+| kernel + initramfs load (pread of 8.3 MB) | 1.75 |
+| memslot, CPUID, vCPU | 0.23 |
+| guest kernel to `/init` | 4.9 (guest printk 3.7-5.4) |
+| init + `true` + status port write | 0.05 |
+| KVM close (`rcu_barrier`) | 17-20 |
+
+- **Levers found:**
+  - Always write an MP table. Without it, `smp_scan_config()` remaps up to 64 KiB for every 16-byte step: +3-4 ms.
+  - Register ioeventfd/irqfd after vCPU creation. The other order costs about 2.7 ms (cause not traced).
+  - Set boot MSRs (fast strings, MTRR write-back).
+  - Keep guest RAM small. 2 GiB adds about 6 ms.
+  - Use huge-tmpfs RAM, not memfd, when RAM must be shared (+0.6-1.1 ms against +6-7 ms).
+  - KVM_CREATE_PIT2 costs only 0.04 ms (round 1 said 2.8 ms).
+- **Teardown:** the defer-close helper takes the KVM close off the exit path. vhost-vsock puts the exit back at 20-25 ms, because the vhost worker belongs to the VMM process. A reaper must also own the vhost fds.
+- **What a real flong VMM still needs (ESTIMATE, about 3-4.5k lines in total; round 1 said 5-8k):**
+  - a vhost-user virtio-fs frontend to virtiofsd, 600-900 lines (virtio-mmio exists);
+  - a vsock control protocol and a guest agent for argv, env, stdio, signals and the status, 500-1000 lines;
+  - vhost-net or passt, 300-500 lines;
+  - an erofs root on virtio-pmem or virtio-blk, 200-400 lines;
+  - an IOAPIC decision (split irqchip is fastest, but irqfd routing needs a userspace IOAPIC);
+  - the PCI hole for guests with more than 3 GiB;
+  - seccomp for the VMM and checks on all guest input;
+  - the close helper (v2), which must own the VM fd and the vhost fds.
+
+### R2.5 libkrun with a trimmed kernel (spike 6)
+
+- **Build:** a `libkrunfw.overrideAttrs` (5.3.0) with tinyconfig plus a fragment. It keeps virtio-mmio, hvc, virtiofs, FUSE DAX, vsock, TSI, erofs, overlay, namespaces, cgroups and seccomp. It builds in 1.5 min. The .so drops from 21.3 MB to 10.2 MB. libkrun 1.17.4 loads it through `LD_LIBRARY_PATH`.
+- **Result:** status falls from 56.6 to 32.7-33.1 ms for `true`. It is 35.9 ms in the flong shape (bwrap overlay root, workspace bind). Without FUSE DAX it is 28.6 ms and 31.8-33.5 ms. With 128 MiB RAM it is 25 ms. Guest time to `/init.krun`: stock 28.2 ms, trim 18.0 ms, no DAX 14.4 ms.
+- **Exit is about equal to status:** the median gap is 0.2-0.5 ms. Some runs still pay 20-26 ms. We cannot explain why libkrun usually skips the `rcu_barrier` cost without a host kernel trace.
+- **How libkrun reports the exit status:**
+  1. `init.krun` in the guest calls ioctl 0x7602 on the virtiofs root.
+  2. The in-process virtiofs server keeps the code in an atomic.
+  3. The guest reboots. The VMM thread calls `libc::_exit(code)`.
+  4. The host gets the code only as the VMM's exit status. libkrun calls `_exit` through the dynamic symbol. The launcher `krun-st` defines `_exit` and writes `S <code>` to a pipe first. This gives the status time with no libkrun patch.
+- **Required launcher fixes:**
+  - Grow the fd table before `krun_create_ctx` (`dup2(2, 255)`). Otherwise the virtiofs root open waits 12-25 ms in `synchronize_rcu`. This fix alone saves 15-17 ms.
+  - Fix the stdio race. With a fast kernel, `init.krun` looks for the virtio-console ports before they exist. Without a fix, output was lost in 7 of 10 runs (trim) and 8 of 10 (no DAX). A guest helper (`krun-redir`) fixed it in 10 of 10 runs at no measured cost. A proper fix needs an upstream init change or flong's own init.
+  - libkrun 1.17.4 has no API for the DAX window of the root device. Removing FUSE DAX from the kernel was the only way to turn DAX off.
+- **Caution:** tinyconfig turns off guest CPU mitigations. Review the config before a design.
+- **Competitive?** On exit, yes. libkrun trim (32-36 ms) is the fastest existing VMM with a live workspace, because CHV and QEMU pay 44-80 ms. On status, no. CHV with virtiofs and huge-tmpfs RAM takes 20-22 ms, and zigkvm takes 9-10 ms without a share. For real work, libkrun has a trade-off: DAX off gives the faster start but the slowest share (zig 3.7x). DAX on gives fast builds but +4-6 ms boot and a 4.7 s edit lag.
+
+### R2.6 What this means for the option families (not a decision)
+
+- **5.3 custom Zig VMM: now the strongest for speed.**
+  - The cold-boot floor (7.3-8.8 ms status) is at or below flong.
+  - The real code base is smaller than round 1 thought (ESTIMATE 3-4.5k lines).
+  - It can use virtiofsd with `--writeback`, which was the best live share for builds.
+  - The open risk is the vhost-user-fs frontend and its start cost. That cost is not measured yet.
+  - Under v1 rules (no close helper), exit is 26-34 ms.
+- **5.1 libkrun: much better than round 1, and still the shortest path to a prototype.**
+  - 33-36 ms to status and exit in the flong shape. One process. No virtiofsd.
+  - Against: status is 4x flong, the stdio race needs flong's own init or a helper, DAX is all or nothing, and libkrun without DAX has the slowest share.
+- **5.2 external VMM:**
+  - CHV + virtiofsd + huge-tmpfs RAM is the best existing live-workspace status (20-22 ms). Exit is 44-50 ms, and it cannot hand its VM fd to a reaper.
+  - Firecracker still has no shared filesystem, so it fails decision 1.
+  - QEMU is slower than CHV on every row, and 9p hangs.
+- **5.4 unikernel:** status is fast (7.5-7.9 ms), but there is still no fork and no working live workspace. No change.
+- **5.5 snapshot-first:** a Firecracker restore takes 12.6-13.9 ms to status. A zigkvm cold boot is faster. A snapshot could save at most the guest boot and the kernel load (about 6.5 ms) in a Zig VMM. It would add workspace attach after restore, reseeding and a snapshot cache. The gain is now small.
+- **Overall:** the workspace transport sets the cost of real work more than the VMM does. The families now differ mainly in which share they can use. 5.3 with virtiofsd and 5.1 with in-process virtiofs look strongest. 5.2 CHV is the fallback with existing tools.
+
+### R2.7 Updated open questions and next spikes
+
+**Answered or changed**
+- Q2 (hide the teardown): partly answered. A CLONE_VM helper works in zigkvm (exit 8.3-11 ms). It must also own the vhost fds. It is still a v2 item.
+- Q3 (live workspace): decided by the user (decision 1).
+- Q4 (virtiofs speed for real work): answered for builds (1.4-1.6x with `--writeback`). It is not good enough for metadata-heavy work on large trees (6-18x). Load makes it worse.
+- Q10 (who builds the kernel): flong (decision 3). Builds take 45 s to 3 min with Nix.
+
+**New open questions**
+1. How much does a vhost-user-fs device, virtiofsd start and the guest mount add to the zigkvm status time?
+2. Which hybrid layout works: live source, with outputs on guest tmpfs, virtio-blk scratch or a second share? How does flong declare it?
+3. How does flong bridge host file changes to guest watchers (inotify)? How does it handle locks that do not cross the boundary?
+4. Must virtiofsd run in a mode where guest root cannot read mode-000 files (not `--sandbox=namespace`)? What does that cost?
+5. Is uid squash (`--translate-uid/gid squash-guest`) the right mapping for flong's user model, given that chown has no effect?
+6. Why does libkrun's process exit usually skip the `rcu_barrier` cost? Can a Zig VMM get the same effect?
+7. Which irqchip mode does a real VMM use, given that split irqchip needs a userspace IOAPIC for irqfd?
+8. Which guest CPU mitigations must the trimmed kernel keep, and what do they cost?
+9. Why does 9p hang on multi-threaded tools? (Low priority: 9p also breaks git.)
+10. Why did `qemu-microvm-true-vsock` fail 2 of 20 runs once?
+11. Old Q5-Q9 and Q11 stay open.
+
+**Next spikes (in order)**
+1. **zigkvm + vhost-user-fs:** add a virtio-fs frontend to virtiofsd with huge-tmpfs RAM. Measure status and exit. Then run the spike 4 workload bench on it with `--writeback` and squash.
+2. **zigkvm control channel:** a vsock protocol and a small guest agent (argv, env, three stdio streams, window size, signals, status). Join it to flong's tty relay. vsock status costs about 9.4-9.8 ms today.
+3. **Hybrid workspace layout:** measure live source with outputs on guest-local storage, with the spike 4 workloads, quiet and loaded.
+4. **Change notifier:** a host inotify watcher that sends events over vsock to the guest.
+5. **libkrun prototype path:** flong's own init in place of `init.krun` (fixes the stdio race). Look for a per-device DAX window API in libkrun 1.18 or 2.0.
+6. **Close helper (v2):** a reaper that owns the VM fd and the vhost fds. Measure back-to-back launches.
+7. Re-run the start benches when the 5-minute load is under 2.
+8. **Snapshot + live workspace: hold.** A cold zigkvm boot is already faster than a Firecracker restore, and a snapshot saves at most about 6.5 ms. Run it only if spikes 1 and 2 push the cold status well above flong (for example, over 15 ms).
+9. Round 1 spikes 5 (flong-shaped CHV with TAP and nft), 8 (`backend=vm` rows in `tests/bench.nix`) and 10 (Unikraft fork) stay open at a lower priority.
+
+Bench scripts (scratch paths of the original run; copies are in `spikes/`):
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm/bench.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/libkrun-trim/bench.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/remeasure/bench.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/workspace/bench-workload.sh`
 
 ---
 

@@ -1,0 +1,6 @@
+### remeasure pass 3 (noisy rows) start 23:54:16 load 1.04 3.35 5.67 3/3099 1560503
+flong-true-net status_median_ms=31.0 status_p90_ms=55.8 exit_median_ms=31.0 exit_p90_ms=55.8 runs=20
+chv-true-nocoresched status_median_ms=18.1 status_p90_ms=22.8 exit_median_ms=39.7 exit_p90_ms=47.7 runs=20
+chv-true-vsock status_median_ms=17.1 status_p90_ms=34.4 exit_median_ms=43.2 exit_p90_ms=57.5 runs=20
+qemu-microvm-true-vsock status_median_ms=23.3 status_p90_ms=28.2 exit_median_ms=66.1 exit_p90_ms=70.3 runs=20
+### rc=0 end 23:54:20 load 1.04 3.35 5.67 3/3099 1562042
