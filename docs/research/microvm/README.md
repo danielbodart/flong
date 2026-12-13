@@ -25,6 +25,7 @@ These are the user's answers to the first open questions (2026-12-12). They are 
 1. **The workspace must be live, in both directions, within 1 s.** A disk image with copy-back at exit is not enough. A guest change must reach the host, and a host change must reach the guest, each within 1 s. The user does not notice a delay of up to 1 s. At exit, all guest changes must be on the host. A virtiofs share meets this, and so does a guest-local copy with two-way sync (round 4). (Clarified 2026-12-13.)
 2. **Start time is the main number. Shutdown time matters less.** Measure two numbers for every option: the time to the exit status at the host, and the time to the end of the VMM process. The ~20 ms `rcu_barrier` close is acceptable for v1. A helper process that closes VMs after the exit status is a possible v2 item. It is not dropped.
 3. **flong builds and pins the guest kernel (preferred).** A trimmed kernel is the largest start-time lever (section 2.2). This is a preference, not a locked decision.
+4. **The workspace is a live virtiofs share (design A), not a synced copy.** Use `cache=auto` without `--writeback`, the inotify bridge (R3.5) for guest watchers, and the secure virtiofsd mode (R3.3). Round 4's real builds showed little difference between the two designs. The synced copy (R4.4) is parked. The long tail of share speed (small-file reads, `git status`) is work for the custom Zig VMM: virtio-pci with MSI-X, polling, and maybe host invalidation in the pinned guest kernel. (2026-12-13.)
 
 ---
 
