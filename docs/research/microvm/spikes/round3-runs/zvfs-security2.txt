@@ -1,0 +1,13 @@
+# load: 1.69 2.68 6.91 at 02:08:57
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-vfs/tools/security2.sh
+userns-chroot-dropdac read=EACCES chmod=ok create=ok read1000=EACCES create1000=EACCES new0_owner=1000:100 new1000_owner=-
+userns-chroot-dropdac-squash read=EACCES chmod=ok create=ok read1000=EACCES create1000=EACCES new0_owner=1000:100 new1000_owner=-
+userns-ns-dropdac read=EACCES chmod=ok create=ok read1000=EACCES create1000=EACCES new0_owner=1000:100 new1000_owner=-
+userns-ns-dropdac-squash read=EACCES chmod=ok create=ok read1000=EACCES create1000=EACCES new0_owner=1000:100 new1000_owner=-
+userns-none-dropdac read=EACCES chmod=ok create=ok read1000=EACCES create1000=EACCES new0_owner=1000:100 new1000_owner=-
+ns-dropdac-fh-never read=ok chmod=ok create=ok read1000=EACCES create1000=EINVAL new0_owner=1000:100 new1000_owner=-
+userns-ns-dropdac-map read=EACCES chmod=ok create=ok read1000=EACCES create1000=EINVAL new0_owner=1000:100 new1000_owner=-
+userns-chroot-dropdac-map read=EACCES chmod=ok create=ok read1000=EACCES create1000=EINVAL new0_owner=1000:100 new1000_owner=-
+userns-ns-dropdac-squash-host read=EACCES chmod=ok create=ok read1000=EACCES create1000=ok new0_owner=1000:100 new1000_owner=1000:100
+# virtiofsd stderr (unique lines):
+# end load: 1.69 2.68 6.91 02:08:59

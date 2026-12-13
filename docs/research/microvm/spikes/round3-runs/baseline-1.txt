@@ -1,0 +1,6 @@
+# load: 0.81 2.97 7.50 at 02:07:14
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/baseline/bench.sh
+flong-true-nonet median_ms=8.4 p90_ms=8.8 min_ms=7.6 runs=20
+flong-true-net median_ms=27.6 p90_ms=66.0 min_ms=14.8 runs=20
+host-fork-exec-true median_ms=1.3 p90_ms=1.3 min_ms=1.0 runs=20
+# end load: 0.81 2.97 7.50 02:07:15

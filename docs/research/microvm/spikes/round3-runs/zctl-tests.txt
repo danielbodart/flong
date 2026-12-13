@@ -1,0 +1,40 @@
+# load: 1.80 2.78 7.05 at 02:08:34
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-ctl/tests.sh
+PASS vhost stdin-cat
+PASS vhost exit-42
+PASS vhost killme-15=143
+PASS vhost killme-9=137
+PASS vhost exec-fail=127+msg
+PASS vhost env-cwd
+PASS vhost ord-split
+PASS vhost ord-merged-order
+PASS vhost ord-merged-pipe-order
+PASS vhost stdin-20MB-sha
+PASS vhost gen-100MB
+PASS vhost sigint-forward=130
+PASS vhost sigterm-forward=143
+PASS vhost tty-winsize
+PASS vhost tty-winch+ctrl-c=130
+PASS vhost tty-stderr-separate
+PASS vhost tty-escape=137
+PASS vhost tty-cat-eof
+PASS novhost stdin-cat
+PASS novhost exit-42
+PASS novhost killme-15=143
+PASS novhost killme-9=137
+PASS novhost exec-fail=127+msg
+PASS novhost env-cwd
+PASS novhost ord-split
+PASS novhost ord-merged-order
+PASS novhost ord-merged-pipe-order
+PASS novhost stdin-20MB-sha
+PASS novhost gen-100MB
+PASS novhost sigint-forward=130
+PASS novhost sigterm-forward=143
+PASS novhost tty-winsize
+PASS novhost tty-winch+ctrl-c=130
+PASS novhost tty-stderr-separate
+PASS novhost tty-escape=137
+PASS novhost tty-cat-eof
+passed 36 failed 0
+# end load: 1.90 2.78 7.03 02:08:38

@@ -1,0 +1,10 @@
+# load: 1.88 2.66 6.81 at 02:09:20
+# cmd: env N=20 WB=0 /nix/store/i44fa3973szclz8zzqsqb56c1xkljj86-ws-guest-env/bin/python3 -I /tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/bridge-bench.py
+rtt nowb median_ms=0.016 p90_ms=0.077 n=20
+bridge modify nowb lat_median_ms=0.834 lat_p90_ms=1.387 ok=20/20 stale=0 miss=0
+bridge create nowb lat_median_ms=0.908 lat_p90_ms=1.473 ok=20/20 stale=0 miss=0
+bridge atomic nowb lat_median_ms=1.034 lat_p90_ms=1.737 ok=20/20 stale=0 miss=0
+bridge delete nowb lat_median_ms=0.736 lat_p90_ms=0.913 ok=20/20 stale=0 miss=0
+# guest: init: mount devtmpfs on /dev: Resource busy | gbridge: listening | @@RC 0 | reboot: Power down
+# hwatch: hwatch: 39636 watches in 156.5 ms
+# end load: 1.89 2.65 6.78 02:09:25

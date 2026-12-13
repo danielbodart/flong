@@ -1,0 +1,13 @@
+# load: 1.50 2.83 7.21 at 02:08:06
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-ctl/bench.sh
+r2-true-port status_median_ms=8.56 status_p90_ms=9.37 exit_median_ms=28.85 exit_p90_ms=34.85 runs=20
+r2-true-vsock status_median_ms=9.75 status_p90_ms=12.38 exit_median_ms=48.87 exit_p90_ms=52.51 runs=20
+zctl-true-port status_median_ms=9.34 status_p90_ms=12.18 exit_median_ms=27.16 exit_p90_ms=30.31 runs=20
+zctl-true-vsock status_median_ms=9.61 status_p90_ms=12.12 exit_median_ms=41.50 exit_p90_ms=53.24 runs=20
+zctl-true-vsock-novhost status_median_ms=9.77 status_p90_ms=11.64 exit_median_ms=28.32 exit_p90_ms=35.48 runs=20
+zctl-echo status_median_ms=9.60 status_p90_ms=12.18 exit_median_ms=46.40 exit_p90_ms=56.34 runs=20
+zctl-echo-novhost status_median_ms=9.62 status_p90_ms=12.99 exit_median_ms=30.87 exit_p90_ms=34.55 runs=20
+zctl-true-vsock-deferclose status_median_ms=9.40 status_p90_ms=10.12 exit_median_ms=22.33 exit_p90_ms=28.32 runs=20
+zctl-true-vsock-ownerhelper status_median_ms=9.28 status_p90_ms=10.56 exit_median_ms=9.32 exit_p90_ms=10.60 runs=20
+zctl-true-vsock-novhost-deferclose status_median_ms=8.63 status_p90_ms=9.76 exit_median_ms=8.69 exit_p90_ms=9.79 runs=20
+# end load: 1.74 2.84 7.16 02:08:13

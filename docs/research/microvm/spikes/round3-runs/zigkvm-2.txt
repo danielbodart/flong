@@ -1,0 +1,5 @@
+# load: 1.49 2.88 7.27 at 02:07:54
+# cmd: env ONLY=^zigkvm-true(-nopit)?$ bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm/bench.sh
+zigkvm-true status_median_ms=8.75 status_p90_ms=11.67 exit_median_ms=34.51 exit_p90_ms=40.49 runs=20
+zigkvm-true-nopit status_median_ms=8.77 status_p90_ms=11.95 exit_median_ms=27.43 exit_p90_ms=30.54 runs=20
+# end load: 1.49 2.88 7.27 02:07:55

@@ -1,0 +1,11 @@
+# load: 1.90 2.78 7.03 at 02:08:38
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-ctl/io.sh
+load: 1.90 2.78 7.03
+vhost stdout_100MB_MBps_median=3475 stdin_through_cat_100MB_MBps_median=2012 runs=5
+novhost stdout_100MB_MBps_median=2753 stdin_through_cat_100MB_MBps_median=1268 runs=5
+vhost-direct stdout_100MB_MBps_median=3639 stdin_through_cat_100MB_MBps_median=2368 runs=5
+novhost-direct stdout_100MB_MBps_median=3390 stdin_through_cat_100MB_MBps_median=1474 runs=5
+host-gen|cat stdout_100MB_MBps_median=6536
+vhost ctrl_c_tty_to_status_ms_median=0.090 runs=10
+novhost ctrl_c_tty_to_status_ms_median=0.145 runs=10
+# end load: 1.91 2.77 7.00 02:08:42

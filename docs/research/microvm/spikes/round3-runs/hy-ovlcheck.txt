@@ -1,0 +1,8 @@
+# load: 1.58 2.63 6.84 at 02:09:09
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/ovlcheck.sh
+o1 before: v1
+o1 after host edit (not copied up): v2-host
+o2 after host edit (copied up by guest write): guest
+o3 created by host: host-new
+host view: o2=v2-host g1=cat: /tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bws/t/g1: No such file or directory
+# end load: 1.58 2.63 6.84 02:09:11

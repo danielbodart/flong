@@ -2,7 +2,7 @@
 
 Date: 2026-12-12. Status: research only. This report maps the options. It does not choose a design.
 
-Round 1 is sections 1-6. [Round 2](#round-2-2026-12-12) measures the time to the exit status, a minimal Zig VMM, libkrun with a trimmed kernel and real work on a live workspace. Where round 2 corrects round 1, round 2 is right.
+Round 1 is sections 1-6. [Round 2](#round-2-2026-12-12) measures the time to the exit status, a minimal Zig VMM, libkrun with a trimmed kernel and real work on a live workspace. [Round 3](#round-3-2026-12-13) adds a virtiofs share and a control channel to the Zig VMM, and tests hybrid workspace layouts. A later round corrects an earlier one where they differ; for example, round 3 withdraws round 2's `--writeback` advice.
 
 **Labels.**
 - **MEASURED**: measured on this machine (i9-12900K, kernel 6.18.66, user dan, no sudo).
@@ -709,6 +709,325 @@ Bench scripts (scratch paths of the original run; copies are in `spikes/`):
 - `/tmp/claude-1000/s/399488573919/scratchpad/microvm/libkrun-trim/bench.sh`
 - `/tmp/claude-1000/s/399488573919/scratchpad/microvm/remeasure/bench.sh`
 - `/tmp/claude-1000/s/399488573919/scratchpad/microvm/workspace/bench-workload.sh`
+
+---
+
+## Round 3 (2026-12-13)
+
+Round 3 tests the three spikes that round 2 put first: a virtio-fs share in the Zig VMM (`zigkvm-vfs`), a vsock control channel with a guest agent (`zigkvm-ctl`), and hybrid workspace layouts with a host-to-guest inotify bridge (`hybrid`). The hybrid spike ran on Cloud Hypervisor (CHV) 53.1, not on the Zig VMM.
+
+All numbers in this section are MEASURED on this machine unless a label says otherwise. A separate measure agent reran all start benches, workload benches and checks as the only agent on the host (2026-12-13, 02:07-02:59). Each start bench ran 2 full passes of 20 runs plus 2 warm-ups. At the start of each start bench, the 1-minute load was 0.81-1.80 and the 5-minute load was 2.78-2.97. Quiet workload runs started at a 1-minute load of 0.55-1.11. "Loaded" means `stress-ng -c 12` (load about 15). The spikes themselves ran at load 4-30, so this section uses their numbers only where the measure agent did not rerun a test.
+
+The raw outputs are in [`spikes/round3-runs/`](spikes/round3-runs/). There is one file for each script run, and each file starts and ends with the load:
+- Start benches: `baseline-{1,2}.txt`, `zigkvm-{1,2}.txt`, `remeasure-{1,2}.txt`, `zvfs-{1,2}.txt`, `zctl-{1,2}.txt`, `hybrid-{1,2}.txt`.
+- Workload benches: `zvfs-wl-quiet.txt`, `zvfs-wl-load.txt`, `hy-wl-quiet.txt`, `hy-wl-load.txt`.
+- Checks: `zctl-tests.txt`, `zctl-io.txt`, `zvfs-security.txt`, `zvfs-security2.txt`, `vfsd-ready.txt`, `hy-wbcheck0.txt`, `hy-wbcheck1.txt`, `hy-ovlcheck.txt`, `hy-fsmcheck.txt`, `hy-bridge-nowb.txt`, `hy-bridge-wb.txt`, `hy-bridge-nobridge.txt`, `hy-zwatch.txt`.
+- Driver scripts: `measure3/start.sh`, `extras.sh`, `workload.sh`, `waitload.sh`.
+
+The spike dirs are `spikes/zigkvm-vfs`, `spikes/zigkvm-ctl` and `spikes/hybrid`. Each dir has a `NOTES.md`. The measure driver scripts are in `spikes/measure3`.
+
+### R3.1 Summary
+
+1. The Zig VMM with a live virtiofs share gets the exit status to the host in 9.4-9.7 ms. That is 1.1-1.4 ms more than flong (8.3-8.4 ms) and half of CHV+virtiofs (19.7-20.6 ms).
+2. The share adds only 0.6-0.8 ms. flong can spawn virtiofsd for each run with no pool, because the start of virtiofsd hides behind the guest boot.
+3. A secure virtiofsd mode closes round 2's mode-000 issue at about 0 ms. This mode runs virtiofsd as uid 0 in an outer user namespace and drops `dac_override` and `dac_read_search`.
+4. A vsock control channel (argv, env, stdio, tty, signals, status) works, and 36 of 36 tests pass. Its status is 9.6-9.8 ms. The channel itself costs 0.1-0.3 ms.
+5. An in-VMM virtio-vsock device (no vhost) has the same status as vhost and an exit about 13 ms shorter (28 against 41 ms). With a CLONE_VM helper, exit equals status in all modes: 8.5-9.7 ms.
+6. New correctness bug: `virtiofsd --writeback` is not live. Round 2 recommended it. Do not use it for the workspace.
+7. Hybrid layouts fix builds. With the source live (no writeback) and the outputs on guest tmpfs, zig build is 1.09x the host. A single share is 2.35x. Mass unlink is 0.32x the host.
+8. The inotify bridge delivers a host edit to a guest watcher in 0.7-1.0 ms (median). `zig build --watch` in the guest rebuilds as fast as on the host.
+9. The Zig VMM share is 17-39 % slower than CHV on metadata-heavy work. The cause is virtio-mmio: every interrupt makes the guest read InterruptStatus, and each read is a userspace exit.
+10. git status on the 56k-file repo stays at 14-21x in every layout. git's untracked cache brings it to 0.47 s cold and 0.04-0.10 s warm, but only if the guest mounts the workspace at the host path.
+
+### R3.2 Start time with a virtiofs share in the Zig VMM
+
+**What the spike built** (`zigkvm-vfs`, a copy of round 2's zigkvm):
+- A vhost-user virtio-fs frontend on a virtio-mmio v2 transport. It talks to nixpkgs virtiofsd 1.13.3.
+- A read-only userspace virtio-blk for an erofs root (used by the workload bench).
+- RAM above 4 GiB: a 1 GiB hole, two memslots and 3 E820 entries.
+- `--virtiofsd`: the VMM spawns virtiofsd with `--fd=4` on an abstract socket that already holds the connection. The VMM queues the vhost-user setup messages before virtiofsd runs.
+- The InterruptACK write goes to a KVM ioeventfd, so it causes no userspace exit.
+- Code size: `virtio.zig` 414 lines (virtio-mmio about 100, vhost-user-fs about 150, virtio-blk about 110). `zigkvm.zig` grows from 594 to 713 lines. The guest init (`init/init.zig`) is 100 lines.
+- The vhost-user part is much smaller than round 2's 600-900 line ESTIMATE. It negotiates no protocol features and has no DAX, reset or reconnect.
+
+**Start time** (ms, pass 1 / pass 2, 1 vCPU, 256 MiB huge-tmpfs RAM, `--irq nopit`, round 2 kernel; "dev" and "mount" rows include the virtiofsd spawn):
+
+| Scenario | status median | status p90 | exit median | exit p90 |
+|---|---|---|---|---|
+| flong `true`, no network | 8.4 / 8.3 | 8.8 / 8.7 | 8.4 / 8.3 | 8.8 / 8.7 |
+| zigkvm-true (round 2 default, reference) | 8.76 / 8.75 | 9.85 / 11.67 | 29.50 / 34.51 | 34.75 / 40.49 |
+| zvfs, no device | 8.79 / 8.95 | 9.78 / 9.79 | 26.26 / 28.72 | 32.38 / 32.24 |
+| zvfs, device, no mount | 9.27 / 9.30 | 10.23 / 13.04 | 35.86 / 32.19 | 44.16 / 37.27 |
+| **zvfs, device + mount + run `/ws/true`** | **9.41 / 9.73** | 10.18 / 12.40 | 35.29 / 29.26 | 47.44 / 39.48 |
+| same, virtiofsd started before the timer | 9.91 / 9.74 | 12.35 / 13.17 | 31.39 / 29.98 | 34.12 / 35.58 |
+| same, `--sandbox=chroot` | 9.62 / 9.44 | 10.52 / 9.83 | 28.44 / 28.30 | 34.21 / 31.34 |
+| same, secure mode (namespace) | 9.54 / 9.64 | 10.14 / 10.37 | 33.07 / 31.26 | 38.40 / 39.41 |
+| same, secure mode (chroot) | 9.40 / 9.52 | 9.94 / 10.96 | 30.17 / 31.22 | 33.14 / 34.25 |
+| same, memfd RAM | 16.27 / 16.27 | 16.78 / 16.96 | 47.50 / 52.31 | 58.45 / 64.58 |
+| **same, defer-close helper** | 9.52 / 9.71 | 9.75 / 10.55 | **9.57 / 9.74** | 9.78 / 10.60 |
+| CHV + virtiofs, huge-tmpfs, no core sched (reference) | 19.7 / 20.6 | 26.2 / 26.4 | 46.8 / 48.3 | 57.1 / 52.4 |
+
+Points:
+- The device, virtiofsd and the mount add 0.6-0.8 ms to the status time. The spike measured 10.1-10.3 ms at load 6-7, which is about 0.6 ms too high.
+- A virtiofsd that already runs gives no gain. virtiofsd is ready 2.9 ms after exec with `--sandbox=namespace` and 1.8-1.9 ms with chroot or none. The guest boot takes longer than that. The guest waited 0.02 ms for the features reply (spike).
+- chroot, namespace and the secure flags cost the same within noise.
+- memfd RAM costs +6.5 ms, as in round 2. Use huge-tmpfs RAM. The VMM needs a user and mount namespace for this tmpfs, and flong already makes one.
+- Under v1 rules, exit is 26-36 ms. Round 2's CLONE_VM defer-close helper works with vhost-user-fs: exit equals status. It works because no kernel vhost worker belongs to the VMM process.
+- A combined build with the share and the control channel does not exist yet. ESTIMATE: 10.2-10.7 ms status (8.8 ms base, +0.6-0.8 ms share, +0.8-1 ms vsock device).
+
+**Workloads on the Zig VMM share** (`bench-workload.sh`, 4 vCPU, 8 GiB, median of 3, ratio to the host in the same load state, quiet / loaded):
+
+| Workload | host s (q / l) | CHV memfd | CHV huge-tmpfs | zvfs auto-wb | zvfs always-wb | zvfs secure |
+|---|---|---|---|---|---|---|
+| zig build | 1.92 / 2.57 | 1.68 / 1.78 | 1.51 / 1.65 | 1.77 / 2.00 | 1.76 / 1.97 | 1.74 / 2.21 |
+| git status, cold | 0.155 / 0.290 | 15.4 / 14.1 | 15.2 / 11.9 | 20.5 / 18.7 | 20.6 / 19.0 | 20.4 / 18.9 |
+| git status, warm | 0.155 / 0.287 | 13.9 / 13.5 | 13.9 / 11.9 | 18.9 / 18.4 | 8.7 / 8.0 | 18.8 / 19.6 |
+| git log --stat | 0.042 / 0.059 | 4.0 / 5.1 | 2.7 / 2.6 | 3.0 / 2.9 | 3.0 / 3.0 | 3.0 / 3.5 |
+| cargo build | 4.52 / 5.67 | 1.48 / 1.69 | 1.39 / 1.53 | 1.43 / 1.66 | 1.37 / 1.54 | 1.46 / 1.51 |
+| npm ci | 1.15 / 1.41 | 1.71 / 2.57 | 1.54 / 2.12 | 1.83 / 2.11 | 1.78 / 2.17 | 1.82 / 2.44 |
+| rm node_modules | 0.076 / 0.085 | 7.5 / 10.5 | 7.4 / 11.1 | 10.3 / 13.8 | 10.2 / 14.8 | 10.2 / 17.0 |
+
+Points:
+- All these rows use `--writeback`. R3.5 shows that `--writeback` is not live. Read the rows as a transport comparison, not as a usable configuration.
+- On a quiet host, zvfs is 17-39 % slower than CHV huge-tmpfs on zig, git status and mass unlink. It is about equal on cargo and git log.
+- Cause (MEASURED in the spike): one git run made 370,941 MMIO exits, and 370,695 of them were InterruptStatus reads. On virtio-mmio the guest must read this register after each interrupt. CHV uses virtio-pci with MSI-X and has no such read.
+- The secure mode costs about 0 on a quiet host. Loaded, it is noisier.
+- The 8 GiB, 4-vCPU workload VM reaches init in 56 ms (spike, one run). Large RAM is a start-time cost that flong must size.
+
+### R3.3 virtiofsd security modes
+
+**Problem** (round 2): with `--sandbox=namespace`, guest root can read dan's mode-000 files.
+
+**Findings** (`tools/security.sh`, `tools/security2.sh`, 20+ modes; the measure agent's rerun matches the spike row for row):
+- In rootless namespace mode, virtiofsd ignores `--modcaps`. Its sandbox child keeps all capabilities (CapEff `000001ffffffffff`). So guest root reads the mode-000 file, with or without `--modcaps`.
+- `--modcaps` works only when virtiofsd starts as uid 0, for example inside an outer `unshare -Ur`.
+- If you drop `dac_read_search`, virtiofsd refuses to start unless `--inode-file-handles=never` is also set ("can't disable DAC_READ_SEARCH when using --inode-file-handles=Prefer").
+- The fix: run virtiofsd as uid 0 in an outer user namespace with `--modcaps=-dac_override:-dac_read_search --inode-file-handles=never`. Guest root then gets EACCES with sandbox chroot, namespace or none.
+- `--sandbox=none` as plain dan also gives EACCES, but it has no sandbox.
+- Guest create as uid 1000 works with squash: `userns-ns-dropdac-squash-host` gives read EACCES, create ok, owner 1000:100.
+- `--translate-uid=map:1000:0:1` gives EINVAL in the userns modes (cause not traced). `squash-guest` plus a `host:0:1000:1` rule works instead.
+- virtiofsd 1.13.3 has no `--security-label` option. Not tested.
+
+**Limit:** in every mode, guest root can chmod dan's file and then read it, because guest root acts as dan on the host. bwrap has the same behavior. So EACCES on mode 000 gives parity with bwrap. It is not a hard boundary.
+
+**Cost** (virtiofsd exec to ready, median ms, pass 1 / pass 2):
+
+| Mode | plain | secure flags |
+|---|---|---|
+| userns, `--sandbox=namespace` | 2.93 / 2.89 | 2.92 / 2.87 |
+| userns, `--sandbox=chroot` | 1.91 / 1.87 | 1.79 / 1.79 |
+| userns, `--sandbox=none` | - | 1.80 / 1.81 |
+| host, `--sandbox=namespace` | 2.80 / 2.82 | - |
+| host, `--sandbox=none` | 1.76 / 1.76 | - |
+
+The secure flags cost 0 ms. chroot starts about 1.1 ms faster than namespace, but the boot hides both (R3.2).
+
+**Operational traps** (spike):
+- After you kill virtiofsd, its sandbox child can still hold the pid-file lock. The next virtiofsd on the same socket path then fails. Use a new socket path for each run, or wait for the child.
+- A socket path over 108 bytes makes virtiofsd fail at once.
+
+### R3.4 Control channel
+
+**What the spike built** (`zigkvm-ctl`):
+- `proto.zig` (210 lines): argv, env and cwd go in a `/start` file. The VMM appends it to the initramfs as a second cpio archive, so it needs no round trip. Each stream uses one vsock connection with an id byte. CTL frames carry SIG, WINSZ and EXIT.
+- `agent.zig` (387 lines): a static guest agent (PID 1, 21 KB). It mounts, reads `/start`, makes pipes or a pty, forks early and relays in one poll loop. At payload exit it kills all, drains and sends EXIT. The guest never shuts down.
+- `relay.zig` (280 lines): the host relay on the model of flong's `tty.zig`. It has blocked signals with a signalfd, tty or pipe mode, a kcmp check for merged stderr, raw mode with restore and the `^]^]^]` escape.
+- `vsockdev.zig` (547 lines): a virtio-vsock device inside the VMM, with no vhost. TX runs on the vCPU thread, RX on a device thread, with credit flow control and a socketpair hand-off.
+- Total: about 1,050 lines without the in-VMM device and about 1,600 with it. Round 2's ESTIMATE was 500-1,000 for the protocol and agent.
+
+**Function** (MEASURED): 36 of 36 tests pass over vhost-vsock and over the in-VMM device. The channel carries three stdio streams with EOF, tty mode with termios, window size and SIGWINCH, SIGINT and SIGTERM to the payload group, and the exit status (128+n for a signal death). Each stream keeps its order. stdout and stderr keep their order with each other when they share one open file description (`2>&1`; tested with 20,000 lines).
+
+**Start time** (ms, pass 1 / pass 2; status means EXIT has arrived and every output stream is at EOF on the host):
+
+| Scenario | status median | status p90 | exit median | exit p90 |
+|---|---|---|---|---|
+| r2-true-port (round 2 init, I/O port) | 8.83 / 8.56 | 11.32 / 9.37 | 26.42 / 28.85 | 34.48 / 34.85 |
+| r2-true-vsock (round 2 init) | 9.40 / 9.75 | 12.53 / 12.38 | 46.15 / 48.87 | 52.55 / 52.51 |
+| zctl agent, I/O port | 9.24 / 9.34 | 11.94 / 12.18 | 28.91 / 27.16 | 34.22 / 30.31 |
+| **zctl, vhost-vsock** | **9.65 / 9.61** | 12.52 / 12.12 | 41.27 / 41.50 | 52.44 / 53.24 |
+| **zctl, in-VMM vsock** | **9.70 / 9.77** | 12.40 / 11.64 | 27.95 / 28.32 | 31.34 / 35.48 |
+| zctl `echo hi`, vhost | 9.57 / 9.60 | 13.03 / 12.18 | 46.77 / 46.40 | 55.23 / 56.34 |
+| zctl `echo hi`, in-VMM | 9.21 / 9.62 | 10.27 / 12.99 | 27.93 / 30.87 | 32.31 / 34.55 |
+| vhost + defer-close | 9.28 / 9.40 | 10.14 / 10.12 | 25.90 / 22.33 | 30.32 / 28.32 |
+| **vhost + owner helper** | 8.52 / 9.28 | 10.30 / 10.56 | **8.55 / 9.32** | 10.34 / 10.60 |
+| **in-VMM + defer-close** | 8.59 / 8.63 | 9.68 / 9.76 | **8.68 / 8.69** | 9.79 / 9.79 |
+
+Points:
+- Status is 9.2-9.8 ms in every vsock mode. vhost and the in-VMM device are equal within noise.
+- Phase data (spike, n=11) puts only 0.06-0.29 ms between agent start and status. The rest of the vsock cost over the port path is guest boot work for the device, or noise.
+- Why round 2's vsock exit was 20-25 ms worse: two `synchronize_rcu` calls in the host kernel. One is in `vhost_worker_killed()` during the VMM's `exit_group` (the worker is a thread of the VMM process). The other is in `vhost_vsock_dev_release()`. The spike confirmed both in the 6.18.66 sources.
+- The in-VMM device avoids both. Its exit is the KVM close only (28 ms).
+- A CLONE_VM helper that makes the `VHOST_SET_OWNER` call itself takes over the vhost worker. vhost exit then equals status. The defer-close helper does the same for the in-VMM device.
+- Round 2's vsock init had a race: it wrote the status and rebooted at once. Under load, the reboot could stop the device before vhost sent the packet (4 of 6 runs failed at load 26 in the spike). The new agent never shuts down the guest, so it has no such race. Round 2's QEMU vsock failures may have the same cause (not checked).
+
+**I/O** (`io.sh`, measure rerun, MB/s):
+
+| Path | vhost | in-VMM | vhost `--direct` | in-VMM `--direct` |
+|---|---|---|---|---|
+| 100 MB guest stdout to host pipe | 3475 | 2753 | 3639 | 3390 |
+| 100 MB host file through guest `cat` (stdin) | 2012 | 1268 | 2368 | 1474 |
+
+- Host `gen | cat` is 6536 MB/s.
+- Ctrl-C to status 130 at the host: vhost 0.090 ms, in-VMM 0.145 ms.
+- `--direct` (the payload writes to the vsock socket) gains little and breaks opening `/dev/stdout` (ENXIO on a socket).
+
+**Spike recommendation (not a decision):** use the in-VMM device for v1. Its status matches vhost, and its exit is about 13 ms shorter with no helper. It needs no host-wide CID or port and no `/dev/vhost-vsock`, and no host process can reach the guest. vhost with the owner helper is a v2 choice if stdin throughput matters.
+
+**Not ported yet:** the tty watchdog, SIGTTOU for a background job, a queue for signals that arrive before CTL is up, and the OSC 666 container mark.
+
+### R3.5 Hybrid workspace layouts and the inotify bridge
+
+All hybrid numbers are on CHV 53.1 with virtiofsd 1.13.3, 4 vCPU and 8 GiB, not on the Zig VMM.
+
+**Correctness: `--writeback` is not live.**
+- With `--writeback`, the FUSE writeback cache trusts the guest's cached file size. A host in-place edit that changes the size stays invisible for 4 s or more, until inode eviction or `drop_caches` (`wbcheck`, MEASURED by the spike and the rerun).
+- With the bridge on a writeback share, 19 of 20 in-place edits showed stale or truncated content.
+- Atomic saves (temp file + rename) are seen.
+- So round 2's advice to use `--writeback` is wrong for a live workspace. Use `cache=auto` without `--writeback` for the source.
+
+**Layouts** (source always live on virtiofs, `cache=auto`, no writeback):
+- `vfs`: one share, no local outputs (control).
+- (a) `tmpfs`: output dirs on guest tmpfs.
+- (b) `ext4`, `xfs`: output dirs on a virtio-blk image, made new for each run with mkfs on the host.
+- (c) `vfs2`: output dirs on a second virtiofsd with `cache=always --writeback`.
+- (d) `overlay`: a guest overlay over the share.
+
+**Workloads** (`bench-hybrid.sh`, median of 5, ratio to the host in the same load state, quiet / loaded):
+
+| Workload | host s (q / l) | vfs | tmpfs | ext4 | xfs | vfs2 | overlay |
+|---|---|---|---|---|---|---|---|
+| zig build | 1.90 / 2.37 | 2.35 / 2.91 | **1.09 / 1.25** | 1.09 / 1.24 | 1.16 / 1.29 | 1.59 / 1.91 | 1.07 / 1.16 |
+| cargo build | 4.51 / 5.86 | 1.90 / 2.12 | 1.44 / 1.64 | 1.41 / 1.54 | 1.43 / 1.58 | 1.46 / 1.61 | 1.44 / 1.51 |
+| npm ci | 1.14 / 1.42 | 1.74 / 2.58 | 1.48 / 2.06 | 1.48 / 2.05 | 1.49 / 2.05 | 1.78 / 2.51 | 1.49 / 1.95 |
+| npm_rm | 0.078 / 0.091 | 5.54 / 7.92 | **0.32 / 0.46** | 2.46 / 2.66 | 1.26 / 1.40 | 7.28 / 10.13 | 0.42 / 0.55 |
+| git status, cold | 0.161 / 0.287 | 14.9 / 13.4 | 15.2 / 13.5 | 15.4 / 13.0 | 15.1 / 14.0 | 15.0 / 14.2 | 15.6 / 13.5 |
+| git status, warm | 0.159 / 0.289 | 13.6 / 11.9 | 13.7 / 12.4 | 13.9 / 12.9 | 13.6 / 12.1 | 13.8 / 12.3 | 13.9 / 13.0 |
+
+Points:
+- `npm_rm` removes the contents of `node_modules`, because a mount point cannot be removed. Round 2 used `rm -rf node_modules`.
+- The hybrid layouts bring zig build to host speed. Without writeback, they are as fast as with it (spike), so `--writeback` is not needed.
+- cargo and npm ci stay at 1.4-1.5x in every layout. The spike found the cause: the vCPU count. With 8 vCPUs, cargo on tmpfs was 1.14x (spike only, not rerun).
+- (c) `vfs2` gives no gain over one share. Drop it.
+- (d) `overlay` is fast, but no guest write reaches the host, source edits included. After the guest writes a file, the overlay hides later host edits to that file (`ovlcheck`). The bridge cannot work with it. It fits only an explicit "discard all writes" mode.
+- ext4 mass unlink is about 2.5x the host with or without a journal. xfs is 1.3x.
+- The hosts git rows under load have a high spread (min 0.17 s, median 0.29 s). This is why the loaded git ratios look lower than the quiet ones.
+
+**git status:**
+- No layout helps git status on the 56k-file repo (14-16x on CHV).
+- git's untracked cache helps (`fsmcheck`, rerun): plain cold / warm 2.47 / 2.20 s in the first VM. After that VM wrote the cache, plain was 0.47 / 0.10 s, and an fsmonitor stub gave 0.47 / 0.04 s. The host takes 0.04-0.06 s.
+- The untracked cache stores the worktree path. If the guest mounts the workspace at a different path, git rewrites the host index, and the host then rewrites it back. The guest must mount the workspace at the host path.
+
+**Start cost** (CHV start bench, memfd RAM and a micro kernel, so the absolute values are higher than in R2.2; status median ms, pass 1 / pass 2):
+
+| Row | status | exit |
+|---|---|---|
+| chv-vfs | 29.2 / 29.9 | 67.3 / 71.7 |
+| chv-tmpfs | 29.4 / 30.5 | 71.3 / 70.9 |
+| chv-overlay | 30.1 / 29.7 | 74.4 / 74.9 |
+| chv-vfs2 | 32.0 / 30.9 | 73.1 / 74.1 |
+| chv-blk-ext4-premade | 32.0 / 32.6 | 73.7 / 72.9 |
+| chv-blk-ext4-mkfs | 41.3 / 41.6 | 82.0 / 82.7 |
+| chv-blk-xfs-premade | 35.0 / 34.7 | 77.4 / 79.2 |
+| chv-blk-xfs-mkfs | 38.7 / 38.6 | 81.7 / 79.0 |
+| chv-vfs-vsock | 32.3 / 31.5 | 73.6 / 78.0 |
+| chv-tmpfs-vsock | 33.5 / 31.9 | 72.8 / 75.7 |
+
+- tmpfs and overlay add 0-1 ms. A second virtiofsd adds 1-2 ms. virtio-blk adds 3-6 ms.
+- mkfs on the host takes 9.2 ms for ext4 and 3.8 ms for xfs (mean of 20). Do it before the run or keep a pool of premade images.
+- Layout setup in the guest takes 0-13 ms.
+- The vsock device for the bridge adds 2-3 ms on CHV. On the Zig VMM, the in-VMM vsock device adds about 0.8-1 ms (R3.4), and the control channel already needs it.
+
+**The inotify bridge:**
+- Linux virtiofs has no notification queue, so virtiofsd cannot send `FUSE_NOTIFY_INVAL` to the guest (CLAIMED: patches were posted, not merged). Without a bridge, no host change makes a guest inotify event (0 of 5 for each kind, MEASURED).
+- The spike wrote the bridge in C (about 270 lines):
+  - `hwatch` on the host: recursive inotify, sends events over CHV hybrid vsock.
+  - `gbridge` in the guest: `statx` with `AT_STATX_FORCE_SYNC`, then `open(O_WRONLY)`+`close` or `utimensat`, which makes a guest event.
+- Event mapping: new or changed files give `IN_CLOSE_WRITE`. Deletes and new dirs give `IN_ATTRIB` on the parent. No route exists for a real `IN_CREATE`, `IN_DELETE` or `IN_MOVED` in the guest.
+- A host rename-over left the guest dentry on the old inode. The fix: when `nlink == 0`, read the parent dir from offset 0, so FUSE uses READDIRPLUS. After the fix, 20 of 20 atomic saves were correct.
+- Latency, host edit to guest event (measure rerun, quiet, no writeback, median / p90 ms): modify 0.83 / 1.39, create 0.91 / 1.47, atomic save 1.03 / 1.74, delete 0.74 / 0.91. 20 of 20 correct for each kind, none stale.
+- The vsock hop itself is 0.02-0.03 ms (spike).
+- `zig build --watch` (fanotify) in the guest, host edit to new binary (10 of 10): guest with bridge 206.8 / 213.7 ms, host 215.9 / 225.7 ms.
+- Watch setup: 39.6k dirs take 156-271 ms, 69 dirs take 1.1-1.5 ms (spike). Start the host watcher in parallel with the boot.
+- With outputs on guest-local storage, build outputs do not echo back through the bridge.
+- The rerun did not run the bridge and zwatch benches under load (the scripts have no LOAD option).
+
+**Spike recommendation (not a decision):**
+- Mount the source live with `cache=auto` and no `--writeback`.
+- Put heavy output dirs on guest tmpfs by default. Offer a virtio-blk xfs image for outputs larger than guest RAM, or for a cache that persists between runs.
+- flong needs a workspace declaration, for example `workspace.local = [ ".zig-cache" "zig-out" "target" "node_modules" ]`. These dirs never reach the host, so host IDE and LSP tools do not see them. Tell the user.
+- Mount the workspace at the host path, and enable `core.untrackedCache` for big repos.
+- A Zig port of the bridge is CLAIMED by the spike to be about 300-400 lines.
+
+### R3.6 What this means for the option families (not a decision)
+
+- **5.3 custom Zig VMM: still the strongest, and the main risks are now measured.**
+  - Live share status: 9.4-9.7 ms. Control channel status: 9.6-9.8 ms. ESTIMATE for both together: 10.2-10.7 ms, that is about 2 ms over flong.
+  - virtiofsd can start for each run with no pool. The secure mode costs 0 ms and gives bwrap parity on mode-000 files.
+  - A CLONE_VM helper gives exit = status with vhost-user-fs and with the in-VMM vsock device. The helper stays a v2 item (decision 2). Under v1 rules, exit is 26-36 ms.
+  - New code so far: about 250 lines for virtio-mmio and vhost-user-fs, and about 1,600 lines for the control channel with the in-VMM device. This fits round 2's 3-4.5k line ESTIMATE.
+  - The open cost is share speed. virtio-mmio makes metadata-heavy work 17-39 % slower than CHV. A virtio-pci transport with MSI-X would remove the InterruptStatus exit (spike ESTIMATE +400-600 lines).
+  - The hybrid layout reduces the share's part in builds, so it also reduces the virtio-mmio penalty (ESTIMATE; the hybrid bench did not run on the Zig VMM).
+- **5.1 libkrun:** not tested in round 3. No change. libkrun also uses virtio-mmio, which may explain part of its slow share without DAX (ESTIMATE, not measured).
+- **5.2 external VMM:** CHV + virtiofs with huge-tmpfs RAM stays at 19.7-20.6 ms status and 47-48 ms exit. That is about twice the Zig VMM. CHV is the best existing tool for the share's speed (virtio-pci). The hybrid layouts and the bridge work on CHV too.
+- **5.4 unikernel:** no change.
+- **5.5 snapshot-first:** stays on hold. The cold Zig VMM with share and channel is about 10 ms (ESTIMATE), far below round 2's 15 ms trigger.
+- **Cross-family results:**
+  - Do not use `--writeback` for a live share. This applies to every family that uses virtiofsd.
+  - The hybrid layout, the workspace declaration, the bridge and the git mount-path rule do not depend on the VMM.
+  - The vCPU count sets the cargo and npm ci ratio more than the transport does. RAM size adds start time. flong must choose defaults for both.
+
+### R3.7 Updated open questions and next spikes
+
+**Answered or changed**
+- R2 Q1 (vhost-user-fs start cost): answered. The device, virtiofsd and the mount add 0.6-0.8 ms. Status is 9.4-9.7 ms.
+- R2 Q2 (hybrid layout): mostly answered. Live source plus guest tmpfs outputs is fastest. An xfs image is the large-output option. Drop the second share. Overlay only for "discard all writes". The declaration format is still open.
+- R2 Q3 (inotify): answered for watchers that accept `IN_CLOSE_WRITE` and `IN_ATTRIB`. The bridge works at about 1 ms per event. Locks across the boundary are still open.
+- R2 Q4 (mode-000 files): answered. The secure virtiofsd mode gives EACCES at 0 ms. It is bwrap parity, not a hard boundary.
+- R2 Q5 (uid mapping): partly answered. `squash-guest` plus `host:0:1000:1` works. `--translate-uid=map:1000:0:1` gives EINVAL (cause not traced). chown still has no effect.
+- R2 Q6 (exit cost): partly answered for vhost. The extra exit cost is two `synchronize_rcu` calls in vhost. The libkrun question stays open.
+- R2 Q10 (QEMU vsock failures): maybe the same status-then-reboot race (not checked).
+- Round 2's `--writeback` advice is withdrawn.
+
+**New open questions**
+1. virtio-pci with MSI-X in the Zig VMM, or keep virtio-mmio? What does it cost in lines and in start time, and does it close the gap to CHV?
+2. Is the hybrid layout on the Zig VMM as fast as on CHV, given the virtio-mmio exits on the source share?
+3. What default vCPU count and RAM size give good build ratios without a large start cost? (8 GiB RAM reached init in 56 ms in one spike run.)
+4. How does flong declare guest-local dirs, and how does it tell the user that host tools cannot see them?
+5. Is `IN_CLOSE_WRITE` and `IN_ATTRIB` on the parent enough for real watchers (IDEs, test runners, Vite, cargo-watch)? Must flong also feed an fsmonitor hook for git?
+6. How does flong handle flock across the boundary?
+7. Which close helper does v2 use: an owner helper for vhost, a defer-close helper for in-VMM devices, or one design for both? It must own the VM fd and any vhost fds.
+8. How does flong clean up virtiofsd safely (pid-file lock held by the sandbox child) and keep socket paths under 108 bytes?
+9. Old R2 Q7 (irqchip mode), Q8 (guest CPU mitigations) and Q9 (9p) stay open. Old round 1 Q5-Q9 and Q11 stay open.
+
+**Next spikes (in order)**
+1. **Combined Zig VMM:** join `zigkvm-vfs` and `zigkvm-ctl` in one build. Use virtiofsd in secure chroot mode, the in-VMM vsock device and huge-tmpfs RAM. Measure status and exit.
+2. **Hybrid on the Zig VMM:** add guest tmpfs outputs, no writeback, and run the workload bench quiet and loaded against CHV.
+3. **virtio-pci + MSI-X transport:** measure the line count, the start-time change and the metadata workloads against virtio-mmio.
+4. **Bridge in Zig:** port the bridge onto the control channel's vsock. Test it with common watchers.
+5. **vCPU and RAM sizing:** measure start time and build ratios for 1-8 vCPUs and 256 MiB-8 GiB.
+6. **Close helper (v2):** one helper that owns the VM fd and any vhost fds. Measure back-to-back launches.
+7. **Rest of the VMM:** an erofs root (the read-only virtio-blk exists), network (vhost-net or passt), seccomp for the VMM, and checks on all guest input.
+8. **Guest kernel review:** CPU mitigations and their cost.
+9. **libkrun prototype path:** lower priority. 5.3 now has working parts for the share and the channel.
+10. Snapshots stay on hold.
+
+Bench scripts (scratch paths of the original run; copies are in `spikes/`):
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-vfs/bench.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-vfs/bench-workload.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-vfs/tools/security.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-vfs/tools/security2.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-vfs/tools/vfsd-ready.py`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-ctl/bench.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-ctl/io.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-ctl/tests.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bench-hybrid.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bench.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/bridge-bench.py`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/zwatch-bench.py`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/wbcheck.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/ovlcheck.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/fsmcheck.sh`
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/measure3/` (driver scripts of the measure rerun)
 
 ---
 

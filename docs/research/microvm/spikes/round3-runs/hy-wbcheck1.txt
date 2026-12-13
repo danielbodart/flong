@@ -1,0 +1,15 @@
+# load: 1.63 2.66 6.88 at 02:09:05
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/wbcheck.sh 1
+ab <- first read
+1: ab size=2
+2: ab size=2
+3: ab size=2
+4: ab size=2
+5: ab size=2
+6: ab size=2
+7: ab size=2
+8: ab size=2
+after drop_caches:
+abcdefgh
+@@RC 0
+# end load: 1.58 2.63 6.84 02:09:09

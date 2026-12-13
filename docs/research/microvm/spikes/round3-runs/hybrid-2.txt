@@ -1,0 +1,14 @@
+# load: 1.74 2.84 7.16 at 02:08:13
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bench.sh
+chv-vfs status_median_ms=29.9 status_p90_ms=31.7 exit_median_ms=71.7 exit_p90_ms=77.3 runs=20
+chv-vfs-wb status_median_ms=30.3 status_p90_ms=37.5 exit_median_ms=70.5 exit_p90_ms=75.5 runs=20
+chv-tmpfs status_median_ms=30.5 status_p90_ms=34.4 exit_median_ms=70.9 exit_p90_ms=78.3 runs=20
+chv-blk-ext4-premade status_median_ms=32.6 status_p90_ms=36.0 exit_median_ms=72.9 exit_p90_ms=81.5 runs=20
+chv-blk-ext4-mkfs status_median_ms=41.6 status_p90_ms=44.2 exit_median_ms=82.7 exit_p90_ms=86.8 runs=20
+chv-blk-xfs-premade status_median_ms=34.7 status_p90_ms=39.9 exit_median_ms=79.2 exit_p90_ms=85.1 runs=20
+chv-blk-xfs-mkfs status_median_ms=38.6 status_p90_ms=40.8 exit_median_ms=79.0 exit_p90_ms=88.8 runs=20
+chv-vfs2 status_median_ms=30.9 status_p90_ms=32.1 exit_median_ms=74.1 exit_p90_ms=83.2 runs=20
+chv-overlay status_median_ms=29.7 status_p90_ms=32.6 exit_median_ms=74.9 exit_p90_ms=80.0 runs=20
+chv-vfs-vsock status_median_ms=31.5 status_p90_ms=36.0 exit_median_ms=78.0 exit_p90_ms=86.8 runs=20
+chv-tmpfs-vsock status_median_ms=31.9 status_p90_ms=34.7 exit_median_ms=75.7 exit_p90_ms=84.7 runs=20
+# end load: 1.80 2.78 7.05 02:08:32

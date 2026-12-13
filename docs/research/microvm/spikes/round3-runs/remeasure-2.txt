@@ -1,0 +1,4 @@
+# load: 1.49 2.88 7.27 at 02:07:55
+# cmd: env ONLY=^chv-true-virtiofs-hugetmpfs-nocoresched$ bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/remeasure/bench.sh
+chv-true-virtiofs-hugetmpfs-nocoresched status_median_ms=20.6 status_p90_ms=26.4 exit_median_ms=48.3 exit_p90_ms=52.4 runs=20
+# end load: 1.49 2.88 7.27 02:07:56

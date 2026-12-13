@@ -1,0 +1,15 @@
+# load: 1.49 2.88 7.27 at 02:07:56
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-vfs/bench.sh
+zvfs-true-nodev status_median_ms=8.95 status_p90_ms=9.79 exit_median_ms=28.72 exit_p90_ms=32.24 runs=20
+zvfs-true-dev status_median_ms=9.30 status_p90_ms=13.04 exit_median_ms=32.19 exit_p90_ms=37.27 runs=20
+zvfs-true-mount status_median_ms=9.73 status_p90_ms=12.40 exit_median_ms=29.26 exit_p90_ms=39.48 runs=20
+zvfs-true-mount-warmd status_median_ms=9.74 status_p90_ms=13.17 exit_median_ms=29.98 exit_p90_ms=35.58 runs=20
+zvfs-true-dev-warmd status_median_ms=8.90 status_p90_ms=11.00 exit_median_ms=31.52 exit_p90_ms=37.18 runs=20
+zvfs-true-mount-bintrue status_median_ms=9.47 status_p90_ms=13.40 exit_median_ms=33.70 exit_p90_ms=51.22 runs=20
+zvfs-true-mount-memfd status_median_ms=16.27 status_p90_ms=16.96 exit_median_ms=52.31 exit_p90_ms=64.58 runs=20
+zvfs-true-mount-chroot status_median_ms=9.44 status_p90_ms=9.83 exit_median_ms=28.30 exit_p90_ms=31.34 runs=20
+zvfs-true-mount-secure status_median_ms=9.64 status_p90_ms=10.37 exit_median_ms=31.26 exit_p90_ms=39.41 runs=20
+zvfs-true-mount-secure-chroot status_median_ms=9.52 status_p90_ms=10.96 exit_median_ms=31.22 exit_p90_ms=34.25 runs=20
+zvfs-true-mount-deferclose status_median_ms=9.71 status_p90_ms=10.55 exit_median_ms=9.74 exit_p90_ms=10.60 runs=20
+zvfs-true-anon-nodev status_median_ms=8.61 status_p90_ms=11.65 exit_median_ms=28.82 exit_p90_ms=34.18 runs=20
+# end load: 1.50 2.83 7.21 02:08:06

@@ -1,0 +1,11 @@
+# load: 1.58 2.63 6.84 at 02:09:11
+# cmd: bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/fsmcheck.sh 2
+fsm=0 @@T git_status_cold 2.474 rc=0
+fsm=0 @@T git_status_warm 2.195 rc=0
+fsm=1 @@T git_status_cold 2.571 rc=0
+fsm=1 @@T git_status_warm 0.054 rc=0
+fsm=0 @@T git_status_cold 0.472 rc=0
+fsm=0 @@T git_status_warm 0.097 rc=0
+fsm=1 @@T git_status_cold 0.466 rc=0
+fsm=1 @@T git_status_warm 0.038 rc=0
+# end load: 1.88 2.66 6.81 02:09:20

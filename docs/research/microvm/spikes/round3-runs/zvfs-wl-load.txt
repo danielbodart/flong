@@ -1,0 +1,46 @@
+# load: 1.97 2.80 5.09 at 02:17:42
+# cmd: env RUNS=3 LOAD=1 bash /tmp/claude-1000/s/399488573919/scratchpad/microvm/zigkvm-vfs/bench-workload.sh
+# LOAD=1: stress-ng -c 12 running (pid 2830962)
+zig_build host median_s=2.567 min_s=2.180 runs=3
+zig_build chv-auto-wb-sq median_s=4.579 min_s=4.523 runs=3
+zig_build chv-auto-wb-sq-huge median_s=4.226 min_s=3.870 runs=3
+zig_build zvfs-auto-wb-sq median_s=5.130 min_s=4.691 runs=3
+zig_build zvfs-always-wb-sq median_s=5.056 min_s=4.624 runs=3
+zig_build zvfs-auto-wb-sec median_s=5.671 min_s=5.240 runs=3
+git_status host median_s=0.290 min_s=0.177 runs=3
+git_status chv-auto-wb-sq median_s=4.077 min_s=4.054 runs=3
+git_status chv-auto-wb-sq-huge median_s=3.441 min_s=3.366 runs=3
+git_status zvfs-auto-wb-sq median_s=5.412 min_s=4.749 runs=3
+git_status zvfs-always-wb-sq median_s=5.519 min_s=5.459 runs=3
+git_status zvfs-auto-wb-sec median_s=5.490 min_s=4.953 runs=3
+git_status_warm host median_s=0.287 min_s=0.286 runs=3
+git_status_warm chv-auto-wb-sq median_s=3.877 min_s=3.766 runs=3
+git_status_warm chv-auto-wb-sq-huge median_s=3.427 min_s=3.395 runs=3
+git_status_warm zvfs-auto-wb-sq median_s=5.287 min_s=4.892 runs=3
+git_status_warm zvfs-always-wb-sq median_s=2.293 min_s=2.199 runs=3
+git_status_warm zvfs-auto-wb-sec median_s=5.624 min_s=4.941 runs=3
+git_log_stat host median_s=0.059 min_s=0.039 runs=3
+git_log_stat chv-auto-wb-sq median_s=0.302 min_s=0.276 runs=3
+git_log_stat chv-auto-wb-sq-huge median_s=0.153 min_s=0.146 runs=3
+git_log_stat zvfs-auto-wb-sq median_s=0.169 min_s=0.166 runs=3
+git_log_stat zvfs-always-wb-sq median_s=0.175 min_s=0.174 runs=3
+git_log_stat zvfs-auto-wb-sec median_s=0.206 min_s=0.197 runs=3
+cargo_build host median_s=5.672 min_s=5.396 runs=3
+cargo_build chv-auto-wb-sq median_s=9.590 min_s=9.321 runs=3
+cargo_build chv-auto-wb-sq-huge median_s=8.653 min_s=8.472 runs=3
+cargo_build zvfs-auto-wb-sq median_s=9.394 min_s=9.284 runs=3
+cargo_build zvfs-always-wb-sq median_s=8.743 min_s=8.132 runs=3
+cargo_build zvfs-auto-wb-sec median_s=8.537 min_s=7.902 runs=3
+npm_ci host median_s=1.409 min_s=1.354 runs=3
+npm_ci chv-auto-wb-sq median_s=3.621 min_s=3.390 runs=3
+npm_ci chv-auto-wb-sq-huge median_s=2.989 min_s=2.714 runs=3
+npm_ci zvfs-auto-wb-sq median_s=2.967 min_s=2.836 runs=3
+npm_ci zvfs-always-wb-sq median_s=3.054 min_s=2.690 runs=3
+npm_ci zvfs-auto-wb-sec median_s=3.443 min_s=3.283 runs=3
+npm_rm host median_s=0.085 min_s=0.081 runs=3
+npm_rm chv-auto-wb-sq median_s=0.892 min_s=0.868 runs=3
+npm_rm chv-auto-wb-sq-huge median_s=0.942 min_s=0.871 runs=3
+npm_rm zvfs-auto-wb-sq median_s=1.169 min_s=1.154 runs=3
+npm_rm zvfs-always-wb-sq median_s=1.259 min_s=1.237 runs=3
+npm_rm zvfs-auto-wb-sec median_s=1.445 min_s=1.215 runs=3
+# end load: 15.83 13.63 9.65 02:26:02

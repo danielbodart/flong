@@ -1,0 +1,17 @@
+# load: 1.69 2.68 6.91 at 02:08:59
+# cmd: vr
+userns namespace:          ready_median_ms=2.93 ready_min_ms=2.56 ready_p90_ms=3.19 gone_median_ms=3.31
+userns namespace secure:   ready_median_ms=2.92 ready_min_ms=2.59 ready_p90_ms=3.26 gone_median_ms=3.30
+userns chroot:             ready_median_ms=1.91 ready_min_ms=1.61 ready_p90_ms=1.99 gone_median_ms=2.10
+userns chroot secure:      ready_median_ms=1.79 ready_min_ms=1.47 ready_p90_ms=1.85 gone_median_ms=1.99
+userns none secure:        ready_median_ms=1.80 ready_min_ms=1.48 ready_p90_ms=1.90 gone_median_ms=2.00
+host namespace (round 2):  ready_median_ms=2.80 ready_min_ms=2.37 ready_p90_ms=3.02 gone_median_ms=3.16
+host none:                 ready_median_ms=1.76 ready_min_ms=1.39 ready_p90_ms=1.84 gone_median_ms=1.95
+userns namespace:          ready_median_ms=2.89 ready_min_ms=2.53 ready_p90_ms=3.03 gone_median_ms=3.25
+userns namespace secure:   ready_median_ms=2.87 ready_min_ms=2.54 ready_p90_ms=3.05 gone_median_ms=3.23
+userns chroot:             ready_median_ms=1.87 ready_min_ms=1.61 ready_p90_ms=1.94 gone_median_ms=2.07
+userns chroot secure:      ready_median_ms=1.79 ready_min_ms=1.53 ready_p90_ms=1.87 gone_median_ms=1.98
+userns none secure:        ready_median_ms=1.81 ready_min_ms=1.45 ready_p90_ms=1.89 gone_median_ms=2.01
+host namespace (round 2):  ready_median_ms=2.82 ready_min_ms=2.45 ready_p90_ms=3.14 gone_median_ms=3.19
+host none:                 ready_median_ms=1.76 ready_min_ms=1.61 ready_p90_ms=1.87 gone_median_ms=1.96
+# end load: 1.69 2.68 6.91 02:09:01

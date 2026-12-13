@@ -1,0 +1,6 @@
+# load: 0.62 2.05 6.17 at 02:10:59
+# cmd: env N=10 /nix/store/i44fa3973szclz8zzqsqb56c1xkljj86-ws-guest-env/bin/python3 -I /tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/zwatch-bench.py
+zigwatch host lat_median_ms=215.9 lat_p90_ms=225.7 ok=10/10
+zigwatch guest-bridge lat_median_ms=206.8 lat_p90_ms=213.7 ok=10/10
+# guest: init: mount devtmpfs on /dev: Resource busy | Build Summary: 3/3 steps succeeded | install success | +- install hello success |    +- compile exe hello Debug native success 148ms MaxRSS:139M |  | gbridge: listening | @@RC 0 | reboot: Power down
+# end load: 0.55 1.92 6.01 02:11:24
