@@ -1,0 +1,3910 @@
+=== host cold 19:28:46 load=1.31 11.30 26.52
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=host rc=0 wall_s=16.0580 setup_s=0 total_s=16.0580
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=host rc=0 wall_s=15.8885 setup_s=0 total_s=15.8885
+=== host warm 19:29:18 load=7.28 12.01 26.29
+@@BENCH-WARMUP rc=0
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=1 rc=0 wall_s=10.5267
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=2 rc=0 wall_s=10.4141
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=3 rc=0 wall_s=10.4016
+@@RESULT mode=host rc=0 wall_s=41.9643 setup_s=0 total_s=41.9643
+=== host-8cpu cold 19:30:00 load=6.60 11.23 25.35
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=host-8cpu rc=0 wall_s=17.1684 setup_s=0 total_s=17.1684
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=host-8cpu rc=0 wall_s=16.6540 setup_s=0 total_s=16.6540
+=== host-8cpu warm 19:30:34 load=6.64 10.78 24.68
+@@BENCH-WARMUP rc=0
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=1 rc=0 wall_s=11.1299
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=2 rc=0 wall_s=10.1915
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=3 rc=0 wall_s=11.4342
+@@RESULT mode=host-8cpu rc=0 wall_s=43.1406 setup_s=0 total_s=43.1406
+=== plain cold 19:31:17 load=5.14 9.88 23.79
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+@@RESULT mode=plain rc=0 wall_s=23.8490 setup_s=0.1123 total_s=24.4724
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=plain rc=0 wall_s=29.0517 setup_s=0.1034 total_s=29.5661
+=== plain warm 19:32:12 load=6.46 9.54 22.88
+@@BENCH-WARMUP rc=0
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz 9/10 passed, 1 failed
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+error: 'fuzz.test.fuzz cgroup.ownFrom (/proc/self/cgroup)' failed: OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+fuzz cgroup-own: seed 7ce1b2f4bc5dc6cc: 9 answered, 991 turned away
+/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/flong/ws/flong/tests/zig/fuzz.zig:254:21: 0x11af2a9 in run (fuzz.zig)
+                    return error.Unreached;
+                    ^
+/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/flong/ws/flong/tests/zig/fuzz.zig:346:5: 0x11af606 in test.fuzz cgroup.ownFrom (/proc/self/cgroup) (fuzz.zig)
+    try Target("cgroup-own", ownCgroup, ownTokens).run();
+    ^
+error: while executing test 'fuzz.test.fuzz decl.parse and check.validate (a declaration file)', the following test command failed:
+./.zig-cache/o/fff4164b676d464df8c93be5fa64ddff/fuzz --cache-dir=./.zig-cache --seed=0x777516af --listen=-
+
+Build Summary: 174/176 steps succeeded; 1 failed; 329/330 tests passed; 1 failed
+test transitive failure
++- run test fuzz 9/10 passed, 1 failed
+
+error: the following build command failed with exit code 1:
+.zig-cache/o/95175a31a480cbd27458009314d9d308/build /home/dan/.local/share/mise/installs/zig/0.15.2/zig /home/dan/.local/share/mise/installs/zig/0.15.2/lib /tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/flong/ws/flong .zig-cache /tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/flong/cache/flong.img.d/xdg/zig --seed 0x777516af -Z5c1ee1fad85f6649 test lint compile-fail fmt -Ddev=true
+[check] ERROR task failed
+@@BENCH-WARM i=1 rc=1 wall_s=12.2491
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=2 rc=0 wall_s=11.5185
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=3 rc=0 wall_s=12.2552
+@@RESULT mode=plain rc=0 wall_s=47.7519 setup_s=0.0948 total_s=48.0062
+=== hybrid cold 19:33:00 load=5.24 8.77 21.91
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=hybrid rc=0 wall_s=18.4502 setup_s=0.1110 total_s=18.7016
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=hybrid rc=0 wall_s=21.2708 setup_s=0.1126 total_s=21.5462
+=== hybrid warm 19:33:41 load=5.18 8.35 21.22
+@@BENCH-WARMUP rc=0
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=1 rc=0 wall_s=11.0590
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=2 rc=0 wall_s=11.3496
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=3 rc=0 wall_s=10.7330
+@@RESULT mode=hybrid rc=0 wall_s=51.6633 setup_s=0.1077 total_s=51.9103
+=== hybrid-cache cold 19:34:33 load=4.67 7.73 20.34
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=hybrid-cache rc=0 wall_s=20.2706 setup_s=0.1151 total_s=20.5350
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=hybrid-cache rc=0 wall_s=16.3591 setup_s=0.1166 total_s=16.6349
+=== hybrid-cache warm 19:35:11 load=5.64 7.57 19.75
+@@BENCH-WARMUP rc=0
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=1 rc=0 wall_s=11.6852
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=2 rc=0 wall_s=11.8127
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=3 rc=0 wall_s=11.2307
+@@RESULT mode=hybrid-cache rc=0 wall_s=50.9956 setup_s=0.1165 total_s=51.2594
+=== synced cold 19:36:02 load=5.24 7.19 18.98
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=synced rc=0 wall_s=20.6875 setup_s=0.1169 total_s=20.9590
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@RESULT mode=synced rc=0 wall_s=20.7878 setup_s=0.1242 total_s=21.0820
+=== synced warm 19:36:45 load=5.33 6.97 18.35
+@@BENCH-WARMUP rc=0
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=1 rc=0 wall_s=12.6801
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=2 rc=0 wall_s=11.9992
+[check] $ zig build test lint compile-fail fmt -Ddev=true
+test
++- run test msg stderr
+msg-test: planted by msg.zig's test, ignore: Bad file descriptor
+msg-test: planted by msg.zig's test, ignore: too many open descriptors
+test
++- run test project stderr
+flong: line 1: not an allow, deny, log, nolog or base line: permit
+flong: line 1: allow names nothing
+flong: line 1: not a syscall or @group: #
+flong: line 1: not a syscall or @group: @
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not a syscall or @group: read
+flong: line 1: not an allow, deny, log, nolog or base line: Allow
+flong: line 1: log names nothing
+flong: line 1: not a syscall or @group: Read
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+flong: line 1: not base none
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test render stderr
+comm: file 2 is not in sorted order
+comm: input is not in sorted order
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test manager stderr
+flong: the user manager's StartUnit x.service ended "failed" (journalctl --user -u x.service)
+flong: the user manager refused Subscribe x.scope: org.freedesktop.DBus.Error.AccessDenied: no
+flong: the user bus's reply to StartTransientUnit names no job
+test
++- run test mount stderr
+mount-test: /x is mounted twice
+test
++- run test expand stderr
+unknown group @empty
+unknown group @nosuch
+unknown syscall no_such_call
+unknown syscall 
+unknown syscall 
+unknown syscall read
+unknown group @nosuch
+test
++- run test fd_props stderr
+OK. 300 tests passed.
+test
++- run test proc_props stderr
+flong: clone3: too many open descriptors
+flong: clone3 /nonexistent/never-started: too many open descriptors
+OK. 150 tests passed.
+OK. 150 tests passed.
+test
++- run test decl stderr
+decl-test: planted by decl.zig's test, ignore: /dev/zero: longer than 1 MiB
+decl-test: planted by decl.zig's test, ignore: /nonexistent/flong/agent.json: No such file or directory
+test
++- run test props stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test tty_test stderr
+OK. 10000 tests passed.
+OK. 10000 tests passed.
+test
++- run test childpid_test stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+test
++- run test fuzz stderr
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+OK. 1000 tests passed.
+@@BENCH-WARM i=3 rc=0 wall_s=10.9095
+@@RESULT mode=synced rc=0 wall_s=53.5507 setup_s=0.1437 total_s=53.8755

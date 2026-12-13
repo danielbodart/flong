@@ -1,0 +1,12 @@
+@@RESULT mode=host rc=0 wall_s=22.9774 setup_s=0 total_s=22.9774 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=host rc=0 wall_s=23.0073 setup_s=0 total_s=23.0073 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=host-8cpu rc=0 wall_s=24.3788 setup_s=0 total_s=24.3788 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=host-8cpu rc=0 wall_s=24.3430 setup_s=0 total_s=24.3430 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=plain rc=0 wall_s=26.2859 setup_s=0.0865 total_s=26.6569 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=plain rc=0 wall_s=26.3530 setup_s=0.0985 total_s=26.7396 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=hybrid rc=0 wall_s=26.0537 setup_s=0.1191 total_s=26.4635 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=hybrid rc=0 wall_s=26.2147 setup_s=0.1228 total_s=26.6277 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=hybrid-cache rc=0 wall_s=25.9930 setup_s=0.1218 total_s=26.4674 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=hybrid-cache rc=0 wall_s=25.8279 setup_s=0.1214 total_s=26.2938 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=synced rc=0 wall_s=27.2779 setup_s=0.1346 total_s=27.7507 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=synced rc=0 wall_s=25.5411 setup_s=0.1243 total_s=26.0122 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check

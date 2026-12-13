@@ -1,0 +1,18 @@
+### mosey host rerun start 2026-12-13T21:15:13+00:00 load: 1.94 6.37 7.72
+bench: out=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/measure/out/mosey-hostrerun-runs-20261213-211513 load=1.94 6.37 7.72
+bench: warm 1 mode=host rc=0 wall_s=86.8087 setup_s=0 total_s=86.8087
+bench: warm 1 mode=host-8cpu rc=0 wall_s=87.2178 setup_s=0 total_s=87.2178
+bench: warm 2 mode=host rc=0 wall_s=86.5010 setup_s=0 total_s=86.5010
+bench: warm 2 mode=host-8cpu rc=0 wall_s=87.2195 setup_s=0 total_s=87.2195
+bench: warm 3 mode=host rc=0 wall_s=85.9577 setup_s=0 total_s=85.9577
+bench: warm 3 mode=host-8cpu rc=0 wall_s=86.7991 setup_s=0 total_s=86.7991
+bench: cold 1 mode=host rc=0 wall_s=110.1365 setup_s=0 total_s=110.1365
+bench: cold 1 mode=host-8cpu rc=0 wall_s=124.5140 setup_s=0 total_s=124.5140
+bench: cold 2 mode=host rc=0 wall_s=109.1272 setup_s=0 total_s=109.1272
+bench: cold 2 mode=host-8cpu rc=0 wall_s=124.6551 setup_s=0 total_s=124.6551
+bench: end load=9.73 15.50 11.94
+mosey host warm median_s=86.50 min_s=85.96 runs=3
+mosey host-8cpu warm median_s=87.22 min_s=86.80 runs=3
+mosey host cold median_s=109.63 min_s=109.13 runs=2
+mosey host-8cpu cold median_s=124.58 min_s=124.51 runs=2
+### end 2026-12-13T21:31:51+00:00 load: 9.73 15.50 11.94

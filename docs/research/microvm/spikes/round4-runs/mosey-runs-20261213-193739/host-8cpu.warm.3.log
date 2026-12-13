@@ -1,0 +1,53 @@
+[lint] $ test -z "$(gofmt -l cmd internal)" || { gofmt -l cmd internal >&2; ech…
+[shellcheck] $ shellcheck scripts/*.sh internal/app/completion/mosey.bash
+[actionlint] $ actionlint
+[test] $ go test ./...
+[secret] $ [ "$(uname -s)" = Linux ] || { echo "runtimesecret is linux-only: no…
+[actions-pinned] $ scripts/actions-pinned.sh
+[scripts-test] $ scripts/release-due-test.sh
+[actions-pinned] Finished in 11.1ms
+[actionlint] Finished in 82.4ms
+[lint] $ for os in linux darwin; do for arch in amd64 arm64; do GOOS=$os GOARCH…
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.99s
+[test] ok  	github.com/danielbodart/mosey/cmd/mosey	0.995s
+[test] ok  	github.com/danielbodart/mosey/internal/addrwatch	(cached)
+[test] ok  	github.com/danielbodart/mosey/internal/agent	0.034s
+[test] ok  	github.com/danielbodart/mosey/internal/app	0.207s
+[test] ok  	github.com/danielbodart/mosey/internal/bootstrap	(cached)
+[test] ok  	github.com/danielbodart/mosey/internal/channel	0.734s
+[shellcheck] Finished in 3.82s
+[secret] ok  	github.com/danielbodart/mosey/internal/handshake	(cached)
+[test] ok  	github.com/danielbodart/mosey/internal/client	1.915s
+[lint] $ GOOS=android GOARCH=arm64 go vet ./...
+[secret] ok  	github.com/danielbodart/mosey/internal/transport	2.161s
+[secret] ok  	github.com/danielbodart/mosey/internal/client	1.245s
+[lint] $ scripts/cgo-only-gui.sh
+[lint] Finished in 8.25s
+[secret] --- FAIL: TestADetachedSessionIsHungUpAfterTheIdleTimeout (10.11s)
+[secret]     resume_linux_test.go:584: the idle session's shell was not hung up
+[secret]         log:
+[secret]         time=2026-12-13T20:13:48.478Z level=INFO msg="the client detached"
+[secret]         time=2026-12-13T20:13:48.578Z level=INFO msg="detached for the idle timeout; hanging the shell up" after=100ms
+[secret] --- FAIL: TestKillHangsTheShellUp (10.01s)
+[secret]     resume_linux_test.go:599: the shell was not hung up
+[secret]         log:
+[secret]         time=2026-12-13T20:13:58.593Z level=INFO msg="a client attached" peer="" host="" credential=0100000000000000
+[secret]         time=2026-12-13T20:13:58.593Z level=INFO msg="mosey -kill: hanging the shell up"
+[secret] --- FAIL: TestHangupIfIdleChecksOwnershipAndIdleness (10.01s)
+[secret]     resume_linux_test.go:669: idle shell was not hung up
+[secret]         log:
+[secret]         time=2026-12-13T20:14:08.597Z level=INFO msg="a client attached" peer="" host="" credential=0100000000000000
+[secret]         time=2026-12-13T20:14:08.608Z level=INFO msg="HangupIfIdle: session is busy, keeping alive"
+[secret]         time=2026-12-13T20:14:08.608Z level=WARN msg="HangupIfIdle: idle check failed, keeping session alive" err="proc unavailable"
+[secret]         time=2026-12-13T20:14:08.608Z level=INFO msg="a client attached" peer="" host="" credential=0200000000000000
+[secret]         time=2026-12-13T20:14:08.608Z level=INFO msg="ignoring HangupIfIdle: session is held by another client" credential=0100000000000000
+[secret]         time=2026-12-13T20:14:08.608Z level=INFO msg="HangupIfIdle: session is idle; hanging the shell up"
+[secret] FAIL
+[secret] FAIL	github.com/danielbodart/mosey/internal/server	37.081s
+[secret] FAIL
+Finished in 43.37s
+[secret] ERROR task failed
+@@RESULT mode=host-8cpu rc=1 wall_s=43.3943 setup_s=0 total_s=43.3943

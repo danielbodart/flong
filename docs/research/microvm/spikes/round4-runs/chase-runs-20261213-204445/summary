@@ -1,0 +1,12 @@
+chase host cold median_s=22.99 min_s=22.98 runs=2
+chase host warm median_s=15.55 min_s=15.44 runs=3
+chase host-8cpu cold median_s=24.36 min_s=24.34 runs=2
+chase host-8cpu warm median_s=14.23 min_s=14.18 runs=3
+chase plain cold median_s=26.32 min_s=26.29 runs=2
+chase plain warm median_s=16.24 min_s=16.24 runs=3
+chase hybrid cold median_s=26.13 min_s=26.05 runs=2
+chase hybrid warm median_s=16.33 min_s=16.23 runs=3
+chase hybrid-cache cold median_s=25.91 min_s=25.83 runs=2
+chase hybrid-cache warm median_s=15.82 min_s=15.71 runs=3
+chase synced cold median_s=26.41 min_s=25.54 runs=2
+chase synced warm median_s=15.69 min_s=15.64 runs=3

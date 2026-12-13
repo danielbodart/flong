@@ -1,0 +1,924 @@
+### host prime
+[test] ok  	github.com/danielbodart/dragoman	0.102s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.027s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.005s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.132s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 3.54s
+[test] Finished in 3.61s
+Finished in 3.61s
+@@RESULT mode=host rc=0 wall_s=3.6347 setup_s=0 total_s=3.6347
+### host warm
+[test] ok  	github.com/danielbodart/dragoman	0.098s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.023s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.131s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 188.5ms
+[test] Finished in 340.5ms
+Finished in 343.6ms
+@@RESULT mode=host rc=0 wall_s=0.3635 setup_s=0 total_s=0.3635
+### host warm
+[test] ok  	github.com/danielbodart/dragoman	0.097s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.023s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.005s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.131s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 158.3ms
+[test] Finished in 330.7ms
+Finished in 333.5ms
+@@RESULT mode=host rc=0 wall_s=0.3542 setup_s=0 total_s=0.3542
+### host warm
+[test] ok  	github.com/danielbodart/dragoman	0.099s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.023s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.130s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 158.0ms
+[test] Finished in 321.4ms
+Finished in 324.4ms
+@@RESULT mode=host rc=0 wall_s=0.3442 setup_s=0 total_s=0.3442
+### host-8cpu prime
+[test] ok  	github.com/danielbodart/dragoman	0.072s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.027s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.007s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.130s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 4.59s
+[test] Finished in 4.72s
+Finished in 4.72s
+@@RESULT mode=host-8cpu rc=0 wall_s=4.7430 setup_s=0 total_s=4.7430
+### host-8cpu warm
+[test] ok  	github.com/danielbodart/dragoman	0.069s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.036s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.125s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 193.7ms
+[test] Finished in 342.6ms
+Finished in 344.7ms
+@@RESULT mode=host-8cpu rc=0 wall_s=0.3632 setup_s=0 total_s=0.3632
+### host-8cpu warm
+[test] ok  	github.com/danielbodart/dragoman	0.081s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.024s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.127s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 200.0ms
+[test] Finished in 353.7ms
+Finished in 355.8ms
+@@RESULT mode=host-8cpu rc=0 wall_s=0.3754 setup_s=0 total_s=0.3754
+### host-8cpu warm
+[test] ok  	github.com/danielbodart/dragoman	0.072s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.001s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.022s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.130s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 201.9ms
+[test] Finished in 366.0ms
+Finished in 368.1ms
+@@RESULT mode=host-8cpu rc=0 wall_s=0.3867 setup_s=0 total_s=0.3867
+### plain prime
+[test] ok  	github.com/danielbodart/dragoman	0.143s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.129s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 5.15s
+[test] Finished in 5.20s
+Finished in 5.21s
+@@RESULT mode=plain rc=0 wall_s=5.3122 setup_s=0.0897 total_s=5.5638
+### plain warm
+[test] ok  	github.com/danielbodart/dragoman	0.125s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.001s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.125s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 552.0ms
+[test] Finished in 760.7ms
+Finished in 766.7ms
+@@RESULT mode=plain rc=0 wall_s=0.8686 setup_s=0.0914 total_s=1.1078
+### plain warm
+[test] ok  	github.com/danielbodart/dragoman	0.142s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.005s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.125s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 623.4ms
+[test] Finished in 834.7ms
+Finished in 840.7ms
+@@RESULT mode=plain rc=0 wall_s=0.9316 setup_s=0.0840 total_s=1.1539
+### plain warm
+[test] ok  	github.com/danielbodart/dragoman	0.125s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.135s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 599.8ms
+[test] Finished in 811.9ms
+Finished in 818.1ms
+@@RESULT mode=plain rc=0 wall_s=0.9284 setup_s=0.0908 total_s=1.1550
+### hybrid prime
+[test] ok  	github.com/danielbodart/dragoman	0.140s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.128s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 5.14s
+[test] Finished in 5.17s
+Finished in 5.17s
+@@RESULT mode=hybrid rc=0 wall_s=5.2798 setup_s=0.1100 total_s=5.5696
+### hybrid warm
+[test] ok  	github.com/danielbodart/dragoman	0.131s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.124s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 612.4ms
+[test] Finished in 778.4ms
+Finished in 784.2ms
+@@RESULT mode=hybrid rc=0 wall_s=0.8680 setup_s=0.1179 total_s=1.1130
+### hybrid warm
+[test] ok  	github.com/danielbodart/dragoman	0.142s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.001s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.131s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 615.2ms
+[test] Finished in 810.2ms
+Finished in 816.7ms
+@@RESULT mode=hybrid rc=0 wall_s=0.9152 setup_s=0.1226 total_s=1.1685
+### hybrid warm
+[test] ok  	github.com/danielbodart/dragoman	0.133s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.127s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 598.9ms
+[test] Finished in 788.2ms
+Finished in 794.3ms
+@@RESULT mode=hybrid rc=0 wall_s=0.8921 setup_s=0.1129 total_s=1.1428
+### hybrid-nm prime
+[test] ok  	github.com/danielbodart/dragoman	0.141s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.127s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 5.01s
+[test] Finished in 5.03s
+Finished in 5.03s
+@@RESULT mode=hybrid-nm rc=0 wall_s=5.1348 setup_s=0.1071 total_s=5.4269
+### hybrid-nm warm
+[test] ok  	github.com/danielbodart/dragoman	0.130s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.127s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 431.9ms
+[test] Finished in 637.7ms
+Finished in 644.1ms
+@@RESULT mode=hybrid-nm rc=0 wall_s=0.7425 setup_s=0.1124 total_s=0.9948
+### hybrid-nm warm
+[test] ok  	github.com/danielbodart/dragoman	0.132s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.127s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 422.7ms
+[test] Finished in 620.2ms
+Finished in 626.4ms
+@@RESULT mode=hybrid-nm rc=0 wall_s=0.7085 setup_s=0.1132 total_s=0.9640
+### hybrid-nm warm
+[test] ok  	github.com/danielbodart/dragoman	0.132s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.127s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 443.2ms
+[test] Finished in 633.7ms
+Finished in 640.9ms
+@@RESULT mode=hybrid-nm rc=0 wall_s=0.7267 setup_s=0.1184 total_s=0.9836
+### hybrid-cache prime
+[test] ok  	github.com/danielbodart/dragoman	0.151s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.132s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 5.09s
+[test] Finished in 5.13s
+Finished in 5.14s
+@@RESULT mode=hybrid-cache rc=0 wall_s=5.2227 setup_s=0.1225 total_s=5.5545
+### hybrid-cache warm
+[test] ok  	github.com/danielbodart/dragoman	0.116s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.006s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.124s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 510.3ms
+[test] Finished in 666.7ms
+Finished in 671.9ms
+@@RESULT mode=hybrid-cache rc=0 wall_s=0.7512 setup_s=0.1147 total_s=1.0116
+### hybrid-cache warm
+[test] ok  	github.com/danielbodart/dragoman	0.142s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.123s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 519.7ms
+[test] Finished in 677.3ms
+Finished in 682.9ms
+@@RESULT mode=hybrid-cache rc=0 wall_s=0.7887 setup_s=0.1209 total_s=1.0611
+### hybrid-cache warm
+[test] ok  	github.com/danielbodart/dragoman	0.132s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.127s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 510.8ms
+[test] Finished in 667.9ms
+Finished in 672.8ms
+@@RESULT mode=hybrid-cache rc=0 wall_s=0.7577 setup_s=0.1072 total_s=1.0070
+### synced prime
+[test] ok  	github.com/danielbodart/dragoman	0.148s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.005s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.008s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.006s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.127s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 4.92s
+[test] Finished in 5.06s
+Finished in 5.06s
+@@RESULT mode=synced rc=0 wall_s=5.1520 setup_s=0.1158 total_s=5.4812
+### synced warm
+[test] ok  	github.com/danielbodart/dragoman	0.132s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.009s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.125s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 504.0ms
+[test] Finished in 663.0ms
+Finished in 667.9ms
+@@RESULT mode=synced rc=0 wall_s=0.7460 setup_s=0.1366 total_s=1.0280
+### synced warm
+[test] ok  	github.com/danielbodart/dragoman	0.133s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.009s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.125s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 532.4ms
+[test] Finished in 684.3ms
+Finished in 689.4ms
+@@RESULT mode=synced rc=0 wall_s=0.7720 setup_s=0.1239 total_s=1.0428
+### synced warm
+[test] ok  	github.com/danielbodart/dragoman	0.124s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.127s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 507.6ms
+[test] Finished in 662.8ms
+Finished in 667.0ms
+@@RESULT mode=synced rc=0 wall_s=0.7438 setup_s=0.1313 total_s=1.0251
+### host cold
+[test] ok  	github.com/danielbodart/dragoman	0.102s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.027s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.005s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.134s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 3.50s
+[test] Finished in 3.65s
+Finished in 3.65s
+@@RESULT mode=host rc=0 wall_s=3.6692 setup_s=0 total_s=3.6692
+### host cold
+[test] ok  	github.com/danielbodart/dragoman	0.103s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.027s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.136s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 3.57s
+[test] Finished in 3.69s
+Finished in 3.69s
+@@RESULT mode=host rc=0 wall_s=3.7112 setup_s=0 total_s=3.7112
+### host-8cpu cold
+[test] ok  	github.com/danielbodart/dragoman	0.069s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.026s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.005s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.128s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 4.58s
+[test] Finished in 4.68s
+Finished in 4.69s
+@@RESULT mode=host-8cpu rc=0 wall_s=4.7054 setup_s=0 total_s=4.7054
+### host-8cpu cold
+[test] ok  	github.com/danielbodart/dragoman	0.068s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.028s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.126s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 4.62s
+[test] Finished in 4.72s
+Finished in 4.73s
+@@RESULT mode=host-8cpu rc=0 wall_s=4.7446 setup_s=0 total_s=4.7446
+### plain cold
+[test] ok  	github.com/danielbodart/dragoman	0.146s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.005s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.008s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.128s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 5.13s
+[test] Finished in 5.14s
+Finished in 5.15s
+@@RESULT mode=plain rc=0 wall_s=5.2341 setup_s=0.0916 total_s=5.5019
+### plain cold
+[test] ok  	github.com/danielbodart/dragoman	0.147s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.129s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 5.14s
+[test] Finished in 5.18s
+Finished in 5.19s
+@@RESULT mode=plain rc=0 wall_s=5.2699 setup_s=0.0923 total_s=5.5333
+### hybrid cold
+[test] ok  	github.com/danielbodart/dragoman	0.134s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.132s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 5.21s
+[test] Finished in 5.23s
+Finished in 5.24s
+@@RESULT mode=hybrid rc=0 wall_s=5.3241 setup_s=0.1162 total_s=5.6159
+### hybrid cold
+[test] ok  	github.com/danielbodart/dragoman	0.139s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.005s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.130s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[lint] Finished in 5.20s
+[test] Finished in 5.21s
+Finished in 5.22s
+@@RESULT mode=hybrid rc=0 wall_s=5.3127 setup_s=0.1087 total_s=5.6179
+### hybrid-nm cold
+[test] ok  	github.com/danielbodart/dragoman	0.133s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.008s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.005s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.126s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[test] $ ./run test
+[lint] $ ./run lint
+[test] Finished in 5.02s
+[lint] Finished in 5.02s
+Finished in 5.02s
+@@RESULT mode=hybrid-nm rc=0 wall_s=5.1062 setup_s=0.1149 total_s=5.3961
+### hybrid-nm cold
+[test] ok  	github.com/danielbodart/dragoman	0.142s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.014s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.135s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 5.01s
+[test] Finished in 5.04s
+Finished in 5.04s
+@@RESULT mode=hybrid-nm rc=0 wall_s=5.1295 setup_s=0.1249 total_s=5.4267
+### hybrid-cache cold
+[test] ok  	github.com/danielbodart/dragoman	0.128s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.009s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.122s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 5.03s
+[test] Finished in 5.10s
+Finished in 5.11s
+@@RESULT mode=hybrid-cache rc=0 wall_s=5.1922 setup_s=0.1346 total_s=5.5490
+### hybrid-cache cold
+[test] ok  	github.com/danielbodart/dragoman	0.154s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.129s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 4.90s
+[test] Finished in 5.01s
+Finished in 5.02s
+@@RESULT mode=hybrid-cache rc=0 wall_s=5.1101 setup_s=0.1265 total_s=5.4409
+### synced cold
+[test] ok  	github.com/danielbodart/dragoman	0.134s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.005s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.004s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.128s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 4.94s
+[test] Finished in 5.00s
+Finished in 5.01s
+@@RESULT mode=synced rc=0 wall_s=5.0874 setup_s=0.1170 total_s=5.4038
+### synced cold
+[test] ok  	github.com/danielbodart/dragoman	0.135s
+[test] ok  	github.com/danielbodart/dragoman/internal/app	0.002s
+[test] ok  	github.com/danielbodart/dragoman/internal/codex	0.006s
+[test] ?   	github.com/danielbodart/dragoman/internal/codex/codextest	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/codexhome	0.003s
+[test] ?   	github.com/danielbodart/dragoman/internal/diagnostics	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/hook	0.002s
+[test] ?   	github.com/danielbodart/dragoman/internal/integration	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/mcp	0.003s
+[test] ok  	github.com/danielbodart/dragoman/internal/posture	0.004s
+[test] ok  	github.com/danielbodart/dragoman/internal/protocol	0.001s
+[test] ?   	github.com/danielbodart/dragoman/internal/protocol/gen	[no test files]
+[test] ok  	github.com/danielbodart/dragoman/internal/run	0.131s
+[test] ?   	github.com/danielbodart/dragoman/internal/tools/zipdir	[no test files]
+[test] ?   	github.com/danielbodart/dragoman/internal/version	[no test files]
+[lint] $ ./run lint
+[test] $ ./run test
+[lint] Finished in 5.02s
+[test] Finished in 5.09s
+Finished in 5.09s
+@@RESULT mode=synced rc=0 wall_s=5.1850 setup_s=0.1270 total_s=5.5149

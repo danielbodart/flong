@@ -1,0 +1,113 @@
+[lint] $ test -z "$(gofmt -l cmd internal)" || { gofmt -l cmd internal >&2; ech…
+[test] $ go test ./...
+[actionlint] $ actionlint
+[secret] $ [ "$(uname -s)" = Linux ] || { echo "runtimesecret is linux-only: no…
+[actions-pinned] $ scripts/actions-pinned.sh
+[shellcheck] $ shellcheck scripts/*.sh internal/app/completion/mosey.bash
+[scripts-test] $ scripts/release-due-test.sh
+[actions-pinned] Finished in 9.8ms
+[actionlint] Finished in 79.4ms
+[lint] $ for os in linux darwin; do for arch in amd64 arm64; do GOOS=$os GOARCH…
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.18s
+[shellcheck] Finished in 2.07s
+[test] ok  	github.com/danielbodart/mosey/cmd/mosey	1.379s
+[test] ok  	github.com/danielbodart/mosey/internal/addrwatch	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/agent	0.041s
+[test] ok  	github.com/danielbodart/mosey/internal/app	0.518s
+[test] ok  	github.com/danielbodart/mosey/internal/bootstrap	1.949s
+[test] ok  	github.com/danielbodart/mosey/internal/channel	0.753s
+[test] ok  	github.com/danielbodart/mosey/internal/client	2.245s
+[secret] ok  	github.com/danielbodart/mosey/internal/handshake	1.555s
+[secret] ok  	github.com/danielbodart/mosey/internal/transport	2.596s
+[secret] ok  	github.com/danielbodart/mosey/internal/client	2.121s
+[secret] ok  	github.com/danielbodart/mosey/internal/server	11.134s
+[secret] Finished in 45.73s
+[lint] $ GOOS=android GOARCH=arm64 go vet ./...
+[lint] $ scripts/cgo-only-gui.sh
+[lint] Finished in 55.42s
+[test] ok  	github.com/danielbodart/mosey/internal/e2e	105.368s
+[test] ok  	github.com/danielbodart/mosey/internal/emu	21.157s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/blink	0.001s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/cursor	0.001s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/desktop	0.001s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/filewatch	0.019s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/frame	0.002s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/guienv	0.002s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/keys	0.015s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/layout	0.007s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/links	0.047s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/menu	0.002s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/mouse	0.001s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/newwindow	0.001s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/paste	0.002s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/scrollback	0.173s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/selection	0.008s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/statusmark	0.004s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/theme	0.007s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/titlebar	0.063s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/view	0.009s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/whitebar	0.005s
+[test] ok  	github.com/danielbodart/mosey/internal/handshake	1.169s
+[test] ok  	github.com/danielbodart/mosey/internal/handup	0.025s
+[test] ok  	github.com/danielbodart/mosey/internal/hostname	0.001s
+[test] ok  	github.com/danielbodart/mosey/internal/install	0.058s
+[test] ok  	github.com/danielbodart/mosey/internal/ipc	0.273s
+[test] ok  	github.com/danielbodart/mosey/internal/jump	0.016s
+[test] ok  	github.com/danielbodart/mosey/internal/nocore	0.003s
+[test] ok  	github.com/danielbodart/mosey/internal/predict	4.795s
+[test] ok  	github.com/danielbodart/mosey/internal/pty	0.086s
+[test] ok  	github.com/danielbodart/mosey/internal/render	2.291s
+[test] ok  	github.com/danielbodart/mosey/internal/replay	0.120s
+[test] ok  	github.com/danielbodart/mosey/internal/sandbox	1.284s
+[test] ok  	github.com/danielbodart/mosey/internal/screen	8.041s
+[test] --- FAIL: TestADetachedSessionIsHungUpAfterTheIdleTimeout (10.12s)
+[test]     resume_linux_test.go:584: the idle session's shell was not hung up
+[test]         log:
+[test]         time=2026-12-13T20:34:14.856Z level=INFO msg="the client detached"
+[test]         time=2026-12-13T20:34:14.956Z level=INFO msg="detached for the idle timeout; hanging the shell up" after=100ms
+[test] --- FAIL: TestKillHangsTheShellUp (10.00s)
+[test]     resume_linux_test.go:599: the shell was not hung up
+[test]         log:
+[test]         time=2026-12-13T20:34:24.973Z level=INFO msg="a client attached" peer="" host="" credential=0100000000000000
+[test]         time=2026-12-13T20:34:24.973Z level=INFO msg="mosey -kill: hanging the shell up"
+[test] --- FAIL: TestHangupIfIdleChecksOwnershipAndIdleness (10.03s)
+[test]     resume_linux_test.go:669: idle shell was not hung up
+[test]         log:
+[test]         time=2026-12-13T20:34:34.976Z level=INFO msg="a client attached" peer="" host="" credential=0100000000000000
+[test]         time=2026-12-13T20:34:34.988Z level=INFO msg="HangupIfIdle: session is busy, keeping alive"
+[test]         time=2026-12-13T20:34:34.988Z level=WARN msg="HangupIfIdle: idle check failed, keeping session alive" err="proc unavailable"
+[test]         time=2026-12-13T20:34:34.988Z level=INFO msg="a client attached" peer="" host="" credential=0200000000000000
+[test]         time=2026-12-13T20:34:34.998Z level=INFO msg="ignoring HangupIfIdle: session is held by another client" credential=0100000000000000
+[test]         time=2026-12-13T20:34:34.999Z level=INFO msg="HangupIfIdle: session is idle; hanging the shell up"
+[test] FAIL
+[test] FAIL	github.com/danielbodart/mosey/internal/server	42.574s
+[test] ok  	github.com/danielbodart/mosey/internal/spawn	0.014s
+[test] ok  	github.com/danielbodart/mosey/internal/sshclient	6.100s
+[test] ok  	github.com/danielbodart/mosey/internal/sshconfig	10.653s
+[test] ok  	github.com/danielbodart/mosey/internal/ssp	5.084s
+[test] ok  	github.com/danielbodart/mosey/internal/startup	0.003s
+[test] ok  	github.com/danielbodart/mosey/internal/terminal	1.024s
+[test] ok  	github.com/danielbodart/mosey/internal/termkeys	0.014s
+[test] ok  	github.com/danielbodart/mosey/internal/testkit	0.076s
+[test] ?   	github.com/danielbodart/mosey/internal/testkit/guiload	[no test files]
+[test] ok  	github.com/danielbodart/mosey/internal/testkit/netsim	2.236s
+[test] ?   	github.com/danielbodart/mosey/internal/testkit/screentest	[no test files]
+[test] ok  	github.com/danielbodart/mosey/internal/testkit/sshdtest	0.032s
+[test] ok  	github.com/danielbodart/mosey/internal/testkit/uiowner	0.010s
+[test] ok  	github.com/danielbodart/mosey/internal/transport	3.709s
+[test] ok  	github.com/danielbodart/mosey/internal/ui/a2ui	3.374s
+[test] ok  	github.com/danielbodart/mosey/internal/ui/hop	0.024s
+[test] ok  	github.com/danielbodart/mosey/internal/ui/tlv	0.007s
+[test] ok  	github.com/danielbodart/mosey/internal/uisock	0.011s
+[test] ok  	github.com/danielbodart/mosey/internal/userenv	0.201s
+[test] ok  	github.com/danielbodart/mosey/internal/userinput	0.013s
+[test] ok  	github.com/danielbodart/mosey/internal/wire	0.009s
+[test] ok  	github.com/danielbodart/mosey/scripts/dragsrc	0.009s
+[test] ok  	github.com/danielbodart/mosey/scripts/vpointer	0.012s
+[test] FAIL
+Finished in 124.57s
+[test] ERROR task failed
+@@RESULT mode=host-8cpu rc=1 wall_s=124.5954 setup_s=0 total_s=124.5954

@@ -1,0 +1,19 @@
+### dragoman start 2026-12-13T21:00:24+00:00 load: 1.47 4.72 7.15
+### cmd: /tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/dragoman/bench.sh
+bench: out=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/measure/out/dragoman-runs-20261213-205854 load=1.47 4.72 7.15
+bench: end load=11.73 7.72 7.92
+dragoman host warm median_s=0.3542 min_s=0.3442 runs=3 fails=0
+dragoman host-8cpu warm median_s=0.3754 min_s=0.3632 runs=3 fails=0
+dragoman plain warm median_s=0.9284 min_s=0.8686 runs=3 fails=0
+dragoman hybrid warm median_s=0.8921 min_s=0.868 runs=3 fails=0
+dragoman hybrid-nm warm median_s=0.7267 min_s=0.7085 runs=3 fails=0
+dragoman hybrid-cache warm median_s=0.7577 min_s=0.7512 runs=3 fails=0
+dragoman synced warm median_s=0.746 min_s=0.7438 runs=3 fails=0
+dragoman host cold median_s=3.6902 min_s=3.6692 runs=2 fails=0
+dragoman host-8cpu cold median_s=4.725 min_s=4.7054 runs=2 fails=0
+dragoman plain cold median_s=5.252 min_s=5.2341 runs=2 fails=0
+dragoman hybrid cold median_s=5.3184 min_s=5.3127 runs=2 fails=0
+dragoman hybrid-nm cold median_s=5.11785 min_s=5.1062 runs=2 fails=0
+dragoman hybrid-cache cold median_s=5.15115 min_s=5.1101 runs=2 fails=0
+dragoman synced cold median_s=5.1362 min_s=5.0874 runs=2 fails=0
+### dragoman end 2026-12-13T21:02:38+00:00 rc=0 load: 11.73 7.72 7.92

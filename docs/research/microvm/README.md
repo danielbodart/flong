@@ -2,7 +2,7 @@
 
 Date: 2026-12-12. Status: research only. This report maps the options. It does not choose a design.
 
-Round 1 is sections 1-6. [Round 2](#round-2-2026-12-12) measures the time to the exit status, a minimal Zig VMM, libkrun with a trimmed kernel and real work on a live workspace. [Round 3](#round-3-2026-12-13) adds a virtiofs share and a control channel to the Zig VMM, and tests hybrid workspace layouts. A later round corrects an earlier one where they differ; for example, round 3 withdraws round 2's `--writeback` advice.
+Round 1 is sections 1-6. [Round 2](#round-2-2026-12-12) measures the time to the exit status, a minimal Zig VMM, libkrun with a trimmed kernel and real work on a live workspace. [Round 3](#round-3-2026-12-13) adds a virtiofs share and a control channel to the Zig VMM, and tests hybrid workspace layouts. A later round corrects an earlier one where they differ; for example, round 3 withdraws round 2's `--writeback` advice. [Round 4](#round-4-2026-12-13-real-builds-and-the-synced-workspace) measures the real `check` of five projects and a two-way synced workspace.
 
 **Labels.**
 - **MEASURED**: measured on this machine (i9-12900K, kernel 6.18.66, user dan, no sudo).
@@ -22,7 +22,7 @@ The research agents also wrote notes for `vmm-landscape`, `unikernels` and `fs-s
 
 These are the user's answers to the first open questions (2026-12-12). They are not locked.
 
-1. **The workspace must be live.** A disk image with copy-back is not enough. This makes a virtiofs-style share a requirement.
+1. **The workspace must be live, in both directions, within 1 s.** A disk image with copy-back at exit is not enough. A guest change must reach the host, and a host change must reach the guest, each within 1 s. The user does not notice a delay of up to 1 s. At exit, all guest changes must be on the host. A virtiofs share meets this, and so does a guest-local copy with two-way sync (round 4). (Clarified 2026-12-13.)
 2. **Start time is the main number. Shutdown time matters less.** Measure two numbers for every option: the time to the exit status at the host, and the time to the end of the VMM process. The ~20 ms `rcu_barrier` close is acceptable for v1. A helper process that closes VMs after the exit status is a possible v2 item. It is not dropped.
 3. **flong builds and pins the guest kernel (preferred).** A trimmed kernel is the largest start-time lever (section 2.2). This is a preference, not a locked decision.
 
@@ -1028,6 +1028,334 @@ Bench scripts (scratch paths of the original run; copies are in `spikes/`):
 - `/tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/ovlcheck.sh`
 - `/tmp/claude-1000/s/399488573919/scratchpad/microvm/hybrid/bridge/fsmcheck.sh`
 - `/tmp/claude-1000/s/399488573919/scratchpad/microvm/measure3/` (driver scripts of the measure rerun)
+
+---
+
+## Round 4 (2026-12-13): real builds and the synced workspace
+
+Round 4 measures the VM cost on the real `check` task of five projects: flong, mosey, chase, dragoman and a private work monorepo (Node/pnpm). The work monorepo is called "work-monorepo" here. Its name, details, bench files and logs are not in this public repo. It also tests a guest-local copy of the workspace that a guest agent and a host daemon sync in both directions. This is the "synced workspace" of decision 1.
+
+All numbers in this section are MEASURED on this machine unless a label says otherwise. A measure agent ran the six benches one at a time. Each bench started when the 1-minute load was under 2. Another session's mosey tests ran during some benches, so the load in a bench was 4-27 (median 6.7, max 57 over 536 samples). Treat all numbers as rough. VM modes slow down more under load than host modes.
+
+The raw outputs are in [`spikes/round4-runs/`](spikes/round4-runs/):
+- One `<bench>-<time>.txt` per bench, with the load at the start and at the end. One `<bench>-runs-*` dir per bench, with one log per run.
+- `mosey-hostrerun-*.txt`: a second run of the mosey host modes.
+- `writeback-*.txt`: the synced-copy bench. Its run files are from `writeback/out/bench-20261213-191315/`.
+- `loadlog.txt` (load every 15 s). The driver script is `spikes/realbuild/driver.sh`.
+
+### R4.1 Summary
+
+1. On a full `check`, the best VM layout adds 0.1-3.8 s warm (1.01-1.31x the host). The one exception is dragoman, a sub-second check (2.1x). Each line below gives the host time, then the best VM mode.
+2. flong: warm 10.4 s, then 11.1 s (+0.7 s, 1.06x). Cold 16.0 s, then 18.3 s (+2.3 s, 1.15x).
+3. mosey: warm 86.5 s, then 90.3 s (+3.8 s, 1.04x). Cold 109.6 s, then 128.5 s (+18.8 s, 1.17x). Against the host on 8 P-core threads the cold ratio is only 1.03x.
+4. chase: warm 15.6 s, then 15.7 s (+0.1 s, 1.01x). Cold 23.0 s, then 25.9 s (+2.9 s, 1.13x).
+5. dragoman: warm 0.35 s, then 0.73 s (+0.4 s, 2.05x). Cold 3.7 s, then 5.1 s (+1.4 s, 1.39x). Most of the warm cost is a fixed cost in each new guest.
+6. work-monorepo (pnpm monorepo, many small files): warm 9.6 s, then 12.5 s (+3.0 s, 1.31x). Cold 9.9 s, then 12.9 s (1.30x).
+7. These times are in-guest command times. The CHV harness adds 0.22-0.47 s for each run, and up to 3 s when a 1-1.5 GB cache image is attached. The Zig VMM start is about 10 ms (R3.1).
+8. Most of the gap comes from vCPUs (8 against 24 host threads), the fixed cost per guest, and small-file reads over virtiofs. Build outputs are not the main cause. A plain single share is the worst layout on flong (cold 1.66x) and work-monorepo (1.39-1.44x).
+9. The synced copy meets decision 1. Median sync delay is 21 ms guest-to-host and 34-38 ms host-to-guest. All 9 edit kinds are correct, and exit flush works. Two gaps stay open. After a mass write in the guest, the host p90 lag was 1068 ms, which is over 1 s. A concurrent guest edit 20 ms after a host edit was lost with no saved copy.
+10. The `synced` rows in R4.3 are a build-only proxy. They do not meet decision 1 (see R4.2).
+
+### R4.2 Method
+
+**Harness** (`realbuild/harness`; CHV 53.1, virtiofsd 1.13.3 in secure chroot mode, squash-guest):
+- The guest gets the user's toolchain: `/nix/store` and `~/.local/share/mise` read-only, and the host PATH.
+- The workspace is mounted at the host path. The command runs as uid 1000 with no network (only `lo`).
+- Default size: 8 vCPU, 8 GiB, vCPUs not pinned. RAM is a private `huge=always` tmpfs in a user namespace.
+- `wall_s` is timed in the guest. It does not include VM start or shutdown.
+
+**Modes:**
+
+| Mode | Source | In-tree outputs | User caches (GOCACHE, zig global, pnpm store, ...) |
+|---|---|---|---|
+| host | host | host | host dir |
+| host-8cpu | host, `taskset` to threads 0,2,...,14 (one per P-core) | host | host dir |
+| plain | virtiofs `cache=auto`, no writeback | on the share | per-project dir on virtiofs |
+| hybrid | virtiofs `cache=auto` | guest tmpfs | per-project dir on virtiofs |
+| hybrid-nm | as hybrid, plus `node_modules` on guest tmpfs | guest tmpfs | per-project dir on virtiofs |
+| hybrid-cache | virtiofs `cache=auto` | guest tmpfs | per-project ext4 image (virtio-blk, persistent) |
+| synced | overlay: lower virtiofs `cache=always`, upper guest tmpfs | guest tmpfs | per-project ext4 image |
+
+`synced` here is a build-only proxy for a guest-local copy. Guest writes never reach the host. Host edits that the guest makes after it copies up a file are not seen. So it does NOT meet decision 1 (edits both ways within 1 s). R4.4 tests the real synced copy. ESTIMATE: a real copy on tmpfs or erofs builds at the same speed or faster, because the source reads stay guest-local.
+
+**Fixes that real projects needed in the guest** (each one broke a test only in the VM):
+- Kernel `IA32_EMULATION` and `COMPAT_32BIT_TIME`. Without both, Go 386 tests fail. Without only the second, one test fails and the rest pass.
+- nix-ld for non-Nix binaries such as mise's bun: a `/lib64` loader link, `/run/current-system`, and `NIX_LD*` passthrough.
+- Read-only store links for selected `/etc` entries (`dbus-1`, zoneinfo, CA bundle). `dbus-run-session` needs them.
+- `/dev/fd` and `/dev/std{in,out,err}` links. Bash `<(...)` needs them.
+- PID 1 must reap orphans. Zombies made `kill(pid, 0)` succeed, and a chase timeout test failed.
+
+**States:**
+- cold: no build cache and no in-tree outputs. The module cache and package caches are seeded.
+- warm: the dev loop. The definition differs per project:
+  - flong: one long-lived VM per mode. One edit to `src/launch.zig` before each run. hybrid modes keep `.zig-cache` on tmpfs, so each new VM starts empty.
+  - mosey: caches after two runs, plus a real code edit in `internal/wire`. 13 dependent packages build and test again.
+  - chase, dragoman: one untimed priming run, then timed runs. Each run uses a new VM. `-count=1`, so all tests run.
+  - work-monorepo: each warm run follows a finished run.
+- Runs: 3 warm and 2 cold per mode. Medians are shown.
+
+**Subset per project** (command, and what was dropped):
+
+| Project | Command | Dropped | Offline inputs |
+|---|---|---|---|
+| flong | `mise run check` (`zig build test lint compile-fail fmt -Ddev=true`) | nothing | zwanzig 0.18.0 seeded into the zig package cache; libseccomp `NIX_LDFLAGS`/`NIX_CFLAGS_COMPILE` from the dev shell |
+| mosey | `mise run --force check` | nothing | `GOPROXY=off`, `GOTOOLCHAIN=local`, `MOSEY_MAHIMAHI_FETCH=0` with seeded traces |
+| chase | `mise run --force check` | nothing | `GOFLAGS=-count=1`, 5 pinned API specs through `CHASE_GENERATE_SPECS` |
+| dragoman | `mise run check` (now Go, not Bun) | nothing | `GOPROXY=off`, gokit seeded |
+| work-monorepo | an offline subset of its `mise run check`: format, lint-style checks, compile of every package and the unit tests of 5 packages | the test packages that need a database in Docker | pnpm store, `pnpm_config_store_dir`, persistent `TMPDIR` (test cache) |
+
+Parity check: each project gives the same test counts and skip lists on the host and in every VM mode. chase found a hidden network fetch this way. flong found a stderr CR loss in the bench's serial relay. This is a harness bug only. flong's vsock agent passes raw streams.
+
+### R4.3 Results per project
+
+Median wall s (MEASURED). The ratio columns are warm / cold.
+
+**flong** (`mise run check`):
+
+| Mode | warm s | cold s | / host | / host-8cpu |
+|---|---|---|---|---|
+| host | 10.41 | 15.97 | 1.00 / 1.00 | 0.94 / 0.94 |
+| host-8cpu | 11.13 | 16.91 | 1.07 / 1.06 | 1.00 / 1.00 |
+| plain | 11.89 (2 runs, 1 fail) | 26.45 | 1.14 / 1.66 | 1.07 / 1.56 |
+| hybrid | 11.06 | 19.86 | 1.06 / 1.24 | 0.99 / 1.17 |
+| hybrid-cache | 11.69 | 18.31 | 1.12 / 1.15 | 1.05 / 1.08 |
+| synced | 12.00 | 20.74 | 1.15 / 1.30 | 1.08 / 1.23 |
+
+- warm is mostly CPU. The `run test fuzz` step takes 14 s alone, and a no-op rerun still does real work.
+- cold writes about 680 MB to `.zig-cache`. A single share pays for this: plain cold is 1.66x.
+- The plain warm failure is a flong fuzz flake (`cgroup-own`, random seed, `error.Unreached` at `tests/zig/fuzz.zig:254`). It is not a VM fault.
+- A new VM per command with `.zig-cache` on tmpfs is close to cold. Earlier trial, under load: hybrid 35-41 s, synced 20-28 s, host about 15 s.
+
+**mosey** (`mise run --force check`):
+
+| Mode | warm s | cold s | / host | / host-8cpu |
+|---|---|---|---|---|
+| host (rerun) | 86.50 | 109.63 | 1.00 / 1.00 | 0.99 / 0.88 |
+| host-8cpu (rerun) | 87.22 | 124.58 | 1.01 / 1.14 | 1.00 / 1.00 |
+| plain | 97.49 | 136.50 (1 run, 1 fail) | 1.13 / 1.25 | 1.12 / 1.10 |
+| hybrid | 98.41 | 136.68 | 1.14 / 1.25 | 1.13 / 1.10 |
+| hybrid-cache | 91.55 | 130.31 (1 run, 1 fail) | 1.06 / 1.19 | 1.05 / 1.05 |
+| synced | 90.27 | 128.47 | 1.04 / 1.17 | 1.03 / 1.03 |
+
+- `internal/e2e` takes 80-90 % of each run. It is CPU-bound. The cold gap to `host` is mostly the vCPU count: 8 vCPUs against 24 threads.
+- GOCACHE on the ext4 image (hybrid-cache, synced) is 7-8 s faster warm than GOCACHE on virtiofs (plain, hybrid).
+- An earlier light-load smoke test ran with no edit (fully cached): host 1.6 s, VM 3.1-4.5 s. This is the clean signal for filesystem cost. It was not rerun.
+- The host rows come from a second run. In the main bench, the host modes failed 8 of 10 runs: the same 3 `internal/server` idle-hangup tests, in the `[secret]` task. They never failed in a VM. They failed only while other processes ran on the host. The cause is not proved.
+- The VM failures are a known load race in `TestTheSessionGoesOnWithoutTheAgentWhenTheServerRefusesIt`.
+- e2e stats its source files, so go test keys its cached result on mtimes. A sync layer must keep mtimes, or each sync reruns e2e (80-150 s).
+
+**chase** (`mise run --force check`, no failures):
+
+| Mode | warm s | cold s | / host | / host-8cpu |
+|---|---|---|---|---|
+| host | 15.55 | 22.99 | 1.00 / 1.00 | 1.09 / 0.94 |
+| host-8cpu | 14.23 | 24.36 | 0.92 / 1.06 | 1.00 / 1.00 |
+| plain | 16.24 | 26.32 | 1.04 / 1.14 | 1.14 / 1.08 |
+| hybrid | 16.33 | 26.13 | 1.05 / 1.14 | 1.15 / 1.07 |
+| hybrid-cache | 15.82 | 25.91 | 1.02 / 1.13 | 1.11 / 1.06 |
+| synced | 15.69 | 26.41 | 1.01 / 1.15 | 1.10 / 1.08 |
+
+- warm is test run time (`internal/selector` takes about 19 s). The layouts are within 4 % of each other.
+
+**dragoman** (`mise run check`, no failures):
+
+| Mode | warm s | cold s | / host | / host-8cpu |
+|---|---|---|---|---|
+| host | 0.354 | 3.69 | 1.00 / 1.00 | 0.94 / 0.78 |
+| host-8cpu | 0.375 | 4.73 | 1.06 / 1.28 | 1.00 / 1.00 |
+| plain | 0.928 | 5.25 | 2.62 / 1.42 | 2.47 / 1.11 |
+| hybrid | 0.892 | 5.32 | 2.52 / 1.44 | 2.38 / 1.12 |
+| hybrid-nm | 0.727 | 5.12 | 2.05 / 1.39 | 1.94 / 1.08 |
+| hybrid-cache | 0.758 | 5.15 | 2.14 / 1.40 | 2.02 / 1.09 |
+| synced | 0.746 | 5.14 | 2.11 / 1.39 | 1.99 / 1.09 |
+
+- The VM adds about 0.4-0.6 s inside `wall_s`, which excludes boot. ESTIMATE of the cause: each new guest starts with a cold page cache and cold go tool state. The cause was not traced.
+- `node_modules` is an unused leftover here, so hybrid-nm says nothing about Node.
+
+**work-monorepo** (offline subset, no failures):
+
+| Mode | warm s | cold s | / host | / host-8cpu |
+|---|---|---|---|---|
+| host | 9.55 | 9.87 | 1.00 / 1.00 | 0.96 / 0.92 |
+| host-8cpu | 9.99 | 10.74 | 1.05 / 1.09 | 1.00 / 1.00 |
+| plain | 13.26 | 14.20 | 1.39 / 1.44 | 1.33 / 1.32 |
+| hybrid | 13.32 | 13.78 | 1.39 / 1.40 | 1.33 / 1.28 |
+| hybrid-nm | 16.17 | 17.37 | 1.69 / 1.76 | 1.62 / 1.62 |
+| hybrid-cache | 13.42 | 14.21 | 1.41 / 1.44 | 1.34 / 1.32 |
+| synced | 12.53 | 12.87 | 1.31 / 1.30 | 1.25 / 1.20 |
+
+- The check makes no in-tree outputs. The cost is reading `node_modules` and the sources: many small files over virtiofs. synced (cached lower) is the best VM mode.
+- hybrid-nm is the worst. With `node_modules` on tmpfs, each run does a full pnpm install from the store.
+- In the harness, `--clean` with hybrid-nm ran `rm -rf` on the host `node_modules`. The benches avoid it. flong must never delete host data in a dir that host tools use.
+
+**Overhead outside `wall_s`** (total_s - wall_s, CHV harness, mean per mode):
+- plain, hybrid and hybrid-nm: 0.24-0.59 s.
+- hybrid-cache and synced: 0.30-0.37 s with small images. With the 1.1-1.5 GB images of work-monorepo and mosey: 0.80-1.07 s, max 3.0 s.
+- The cause of the large-image cost is not traced.
+
+### R4.4 The synced workspace
+
+Prototype (`realbuild/writeback/sync`):
+- The guest has a full copy of the workspace on its own storage.
+- `syncagent.c` (about 680 lines, fanotify, static musl) runs in the guest. `synchost.py` (about 470 lines, inotify) runs on the host. They use one CHV hybrid-vsock stream.
+- Each side keeps the last agreed state of each path, so it never sends back a change it just received.
+- Both sides use a 20 ms debounce (max 50 ms).
+- The bench used CHV 53.1 with 4 vCPU and 4 GiB (12 GiB for flong-full).
+
+**Snapshot-in on ext4 (no reflink).** Ready = host prep + CHV start until the agent connects. Values are median ms (guest setup / host prep), RUNS=5:
+
+| Source | overlay on live share | sharecp | tar (vsock) | tarblk | initrd | ext4 `-d` | erofs lower + tmpfs upper |
+|---|---|---|---|---|---|---|---|
+| flong (27 MB, 3.3k entries) | 147 (4/0) | 486 (341/0) | 189 (46/0) | 203 (37/15) | 210 (2/34) | 271 (5/101) | 213 (4/66) |
+| mosey (103 MB) | 154 (5/0) | 695 (550/0) | 309 (154/0) | 329 (124/47) | 412 (2/125) | 428 (9/228) | 238 (4/90) |
+| mosey-full (236 MB) | 144 (4/0) | 976 (837/0) | 434 (276/0) | 492 (246/89) | 721 (2/269) | 1145 (17/939) | 292 (4/142) |
+| flong-full (4.3 GB `.zig-cache`) | 229 | 5376 | 15007 | 9428 | FAIL | 18532 | 1549 |
+
+- The flong rows and the first flong-full rows ran at load about 50.
+- The overlay on the live share is the fastest, but it is NOT correct for two-way sync. The host writes into a mounted lower layer, which overlayfs does not support. The spike saw ESTALE on agent renames, stale guest views after a host rename-over, no guest inotify for host edits, and 6 diverged files. Do not use it.
+- erofs (an image of the tree as the overlay lower, plus a tmpfs upper) has the lowest ready time of the correct options. Its lower never changes.
+- tar and initrd are simpler full copies. They are good for small trees.
+- initrd fails at 4.3 GB: CHV exits at start. ESTIMATE: a limit on initrd size or placement.
+- Copy speed is about 100-300 MB/s. Build caches must never go into the snapshot. Put them on guest-local output dirs or the cache image.
+
+**Latency** (flong, N=20 per kind, median ms; all 20/20 correct):
+
+| Copy | guest to host | g2h p90 max | host to guest | h2g p90 max |
+|---|---|---|---|---|
+| tar | 20.7-21.1 | 21.3 | 33.6-37.6 | 41.6 |
+| initrd | 20.7-21.1 | 21.3 | 33.5-37.6 | 45.5 |
+| erofs | 20.8-21.5 | 21.9 | 33.5-37.7 | 41.6 |
+| ext4 | FAIL (ENOSPC: image too small for the 256 MiB test) | | | |
+
+- Kinds tested: modify, create, atomic save, delete, chmod, symlink, rename-over, mkdir, and mmap (guest to host only).
+- The 20 ms debounce is most of the delay. The host sends at 20.2-21.7 ms (trace). The rest of the host-to-guest time is the guest seeing the file late. Spike traces show vCPU wait under load.
+- ESTIMATE on a quiet host: about 21-23 ms each way. With a 5 ms debounce: about 6-8 ms each way.
+- The guest got an inotify event for every host edit (20/20 for each kind). They are real `IN_CREATE`, `IN_DELETE` and `IN_MOVED` events, because the agent does real renames and unlinks. The R3.5 bridge gives only `IN_CLOSE_WRITE` and `IN_ATTRIB`.
+- Big files (spike, under load): guest to host 256 MiB in 2.0-2.8 s, host to guest 64 MiB in 0.45-1.0 s.
+
+**Correctness** (MEASURED):
+- Echo: 250 edits per side give 0 bounced paths and 0 log growth after a quiet period.
+- Host `git checkout` of 482 files during a guest workload converged in 185 ms. The checkout took 85 ms. 0 conflicts, 0 differences.
+- A file that the guest writes and then deletes never reaches the host.
+- mmap writes after close make no fsnotify event. An exit rescan (`-S`) is the real guarantee. A periodic rescan (`-P`) is optional.
+- The final tree compare shows 0 differences for tar and initrd, and 1 difference for erofs (open).
+- The spike saw one intermittent divergence: 3 files, erofs mode, high load. It did not happen again in 2 traced reruns.
+- Mass write: after a guest untar of 3352 files, the host lag was median 232 ms, p90 1068 ms. The p90 is over the 1 s limit. ESTIMATE: the Python host writer (about 0.1 ms per file) is the cause. A Zig writer should stay well under 0.5 s.
+- With the agent on, zig build took 1852 ms. Without it, 1889 ms. No agent cost is visible.
+
+**Git rules:**
+- Do not sync `.git/**/*.lock`. With lock sync on, host `git checkout` failed during a guest `git status`.
+- In the guest, set `core.checkStat=minimal` and `core.trustctime=false`. With the default config, each side's status rewrites `.git/index`, and the other side then rehashes every file: 79-91 ms against 6.6 ms warm on mosey. With the two settings: 5-9 ms on both sides and 0 index syncs. The sync keeps mtime and size.
+- Mount the copy at the host path (R3.5, untracked cache).
+
+**Conflict policy:** host wins. The guest version is saved outside the tree and listed at exit. The person at the host must not lose work. Result per offset (negative = guest edit first; 2-4 trials per offset):
+
+| Offset (ms) | Final content | Saved aside |
+|---|---|---|
+| -200, -50 | host (host edit is later) | none |
+| -20 to +10 | host | guest version |
+| +20 | host | **none: the later guest edit is lost** |
+| +50, +200 | guest (guest edit is later) | none |
+
+- No pair diverged.
+- At +20 ms the guest wrote before it got the host change, so this is a real conflict. The detection missed it, and the guest edit is lost. The cause is not found. A resend acknowledgement, or a check of the guest base sequence number on every apply, should close it (ESTIMATE).
+- Mutagen (CLAIMED, https://mutagen.io/documentation/synchronization/) uses a three-way ancestor snapshot. By default it leaves both sides and reports the conflict. The per-path sequence check plays the part of the ancestor here.
+
+**Exit flush:**
+- The agent drains, rescans and sends END. The host replies with a report and the conflict list.
+- 200/200 guest files reached the host, and 50/50 host edits were kept.
+- The drain takes 10-40 ms with no large data in flight, and 0.6-3 s with large data in flight.
+- Host edits still in flight at exit stay on the host only. This is correct: the guest is gone.
+- "Flushed" means visible on the host, the same as the bwrap backend. `syncfs` flushes all of `/home` (33-580 ms under load), so it is off by default.
+
+**Compared with the live share (R3.5 hybrid):**
+
+| | Live share (`cache=auto`, bridge) | Synced copy |
+|---|---|---|
+| Guest to host | write-through | about 21 ms (debounce) |
+| Host to guest | up to 1 s attr timeout (CLAIMED, `cache=auto`); bridge event 0.7-1.0 ms | 34-38 ms median |
+| Guest inotify | `IN_CLOSE_WRITE`, `IN_ATTRIB` only | all event kinds |
+| git status, small-file reads | 14-16x host (R2.3); work-monorepo 1.39x | tmpfs speed (R2.3); work-monorepo 1.31x (proxy) |
+| Start | no copy; virtiofsd spawn hides behind boot | erofs image: +58-142 ms host prep (ESTIMATE: hides behind boot if built in parallel) |
+| Conflicts | none (one copy) | needs a policy; one open lost-update case |
+| flock across the boundary | through FUSE | none; git locks excluded |
+| Workspace virtiofsd | needed (R3.3 security mode) | not needed |
+| New code | bridge about 300-400 lines | agent + host daemon, about 1.2k lines (prototype) |
+
+Both designs meet decision 1. They differ in where the cost goes.
+
+### R4.5 Policy per ecosystem
+
+These are recommendations, not decisions. "Local" = guest tmpfs or a guest image, not seen by the host. "Cache" = a persistent per-project image (virtio-blk ext4).
+
+| Ecosystem | Local | Persistent cache image | Must stay visible to the host | Notes |
+|---|---|---|---|---|
+| Zig | `.zig-cache` | global zig cache (`~/.cache/zig`: `p/`, `o/`, `z/`) | `zig-out` if the host runs the built binaries (open) | With `.zig-cache` on tmpfs, a new VM is close to cold (flong +5-10 s). Keep the VM up for each project, or put `.zig-cache` on the image. Seed `p/` so that `-Ddev` lazy deps resolve offline. |
+| Go | none in-tree | GOCACHE, GOMODCACHE | sources only | The image is 7-8 s faster than virtiofs on mosey warm. Keep mtimes (e2e cache key). The module cache is read-only, so run `chmod -R u+w` before delete. Use `GOPROXY=off` and `GOTOOLCHAIN=local` offline. |
+| Node / pnpm | `dist`, `build`, `coverage` per package | pnpm store (`pnpm_config_store_dir`; pnpm 11 ignores `npm_config_*`), `TMPDIR` (jest cache, node compile cache), corepack | `node_modules` (IDE, LSP, tsc, eslint on the host) | `node_modules` on tmpfs costs a full install on each run (work-monorepo 1.69x). Keep it in the synced copy or on the live share. The output dirs are per package, so the declaration needs globs. |
+| Rust | `target` | `~/.cargo/registry` | none | Not measured in round 4. See R3.5 for cargo. |
+| mise | none | mise task state (`--force` is needed for a fair rerun) | none | Share `~/.local/share/mise` read-only. Set `MISE_OFFLINE=1`. Use nix-ld for upstream binaries. |
+| git | none | none | `.git` (synced or live) | Mount at the host path. In the guest set `checkStat=minimal` and `trustctime=false`. Never sync `*.lock`. |
+
+General rules:
+- A local dir must never be deleted on the host by a "clean" step.
+- Tell the user which dirs the host cannot see (R3.7 Q4).
+- A cache image must be made again after seeding. An old image lacked zwanzig, and the offline build failed.
+
+### R4.6 What this means for the option families (not a decision)
+
+- **Cross-family:**
+  - On real checks, the VM cost comes from three things: vCPUs, a fixed cost per guest, and small-file reads. The VMM is not the main cause.
+  - The layouts, the cache image, the synced copy and the guest fixes (IA32, COMPAT_32BIT_TIME, nix-ld, `/etc` links, `/dev/fd`, PID 1 reaping) do not depend on the VMM.
+  - The default vCPU count matters: mosey cold is 1.17x the host but only 1.03x host-8cpu.
+- **5.3 custom Zig VMM: still the strongest.**
+  - The synced copy needs only a stream on the control channel (R3.4). It removes virtiofsd from the workspace path, so the virtio-mmio share penalty (R3.6) no longer touches the source.
+  - New work: a writable virtio-blk for the cache image, the agent ported into the `zigkvm-ctl` agent, and the host sync daemon in Zig inside flong.
+  - virtiofs may stay for read-only `/nix/store` and mise.
+- **5.2 external VMM (CHV):** all of round 4 runs on it today. It is the fallback if 5.3 slips. Start and exit stay about 2x the Zig VMM (R3.1).
+- **5.1 libkrun:** not tested. The synced copy would need a vsock stream and a guest agent. libkrun's TSI is not tested for this.
+- **5.5 snapshot-first:** still on hold. Warm `.zig-cache` points to a long-lived VM for each project (a keep-alive, not a snapshot), or to a persistent output image. This is a new trade-off for flong.
+- **Workspace design:** two candidates meet decision 1.
+  - (A) Live share with `cache=auto` plus the bridge. It is simpler. git and small-file reads are slow.
+  - (B) Synced copy on an erofs lower plus a tmpfs upper. It runs at local speed and gives full inotify. It needs a conflict policy and has no shared flock.
+  - The real-build numbers do not separate them much. work-monorepo and git status (R2.3) favour B.
+
+### R4.7 Open questions and next spikes
+
+**Answered or changed**
+- R3.7 Q2 (hybrid layout on real builds): partly answered on CHV. hybrid-cache is the best default for Go and Zig. plain is worst on output-heavy builds.
+- R3.7 Q3 (vCPU and RAM): partly answered. 8 vCPUs give 1.03-1.10x host-8cpu cold on the Go projects.
+- Decision 1: a synced copy can meet it (median 21 / 34-38 ms). Two gaps stay open (Q2, Q3).
+
+**New open questions**
+1. What do real builds cost with the real synced copy (erofs + tmpfs + agent on)? The `synced` rows are a proxy only.
+2. Can a Zig host writer keep mass guest writes (untar, pnpm install, codegen) under 1 s at p90? Now: 1068 ms.
+3. Why is the +20 ms concurrent guest edit lost with no saved copy? Why does erofs mode leave 1 difference (and once 3 files)? Add a resend acknowledgement or a periodic hash reconcile.
+4. Long-lived VM per project, or a persistent `.zig-cache` / output image? What are the cost and the cleanup rules of each?
+5. Must `zig-out` and similar dirs be visible to the host? If yes, sync them, which means large write volumes.
+6. What goes into the snapshot: tracked files only, or also untracked files that are not ignored? How are ignored dirs that the host uses (`node_modules`) handled?
+7. Where does the fixed in-guest cost of 0.4-0.6 s (dragoman warm) come from? Where does the up-to-3 s exit cost with large cache images come from?
+8. Why did the mosey host-mode idle-hangup tests fail only on the host while other processes ran?
+9. What are the default vCPU count and RAM? How do the VM modes behave under load, which hurts them more than the host?
+10. flock across the boundary in the synced copy (git locks are excluded, the rest is open).
+11. Cleanup on failure: the writeback runner leaked CHV, virtiofsd and `synchost.py` processes after the ext4 ENOSPC crash and the initrd failures. flong must own and reap every helper.
+12. Kernel config: make IA32_EMULATION, COMPAT_32BIT_TIME, namespaces, seccomp and cgroups part of flong's pinned guest kernel.
+
+**Next spikes (in order)**
+1. **Real synced mode in the harness:** erofs lower, tmpfs upper and the agent on. Rerun the five real benches and a host-edit-during-build test.
+2. **Host sync daemon in Zig:** mass-write lag, big files, and the conflict fixes (Q3). Repeat the conflict table at 20 trials per offset.
+3. **Synced agent on the Zig VMM control channel:** measure status, exit and latency against CHV.
+4. **Persistent output image:** `.zig-cache` on the cache image against a long-lived VM. Measure a new VM per command for flong.
+5. **Writable virtio-blk in the Zig VMM** for the cache image.
+6. **Node policy:** work-monorepo with `node_modules` in the synced copy, and a guest `pnpm install` through the sync.
+7. **vCPU sweep on real checks:** 4, 8, 12 and 16 vCPUs, quiet and under `stress-ng`.
+8. Open items from R3.7 (virtio-pci, close helper, rest of the VMM, kernel review) stay in their order after these.
+
+Bench scripts (scratch paths of the original run; copies are in `spikes/realbuild/`, raw outputs in `spikes/round4-runs/`):
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/harness/` (`run-in-vm.sh`, `run-on-host.sh`, `bench-modes.sh`, `common.sh`, `tools/vm-inner.sh`, `guest/`, `kconf/realbuild.config`, `README.md`)
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/{flong,mosey,chase,dragoman}/bench.sh` (plus `mosey/state.sh`, `mosey/prep.sh`; the work-monorepo files are not kept)
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/writeback/bench.sh` and `sync/` (`syncagent.c`, `synchost.py`, `syncrun.py`, `gdrv2.py`, `guest/srun.sh`, `initrd-init.c`)
+- `/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/measure/driver.sh`
 
 ---
 

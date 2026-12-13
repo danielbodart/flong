@@ -1,0 +1,92 @@
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ test -z "$(gofmt -l cmd internal)" || { gofmt -l cmd internal >&2; ech…
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh internal/app/completion/mosey.bash
+[secret] $ [ "$(uname -s)" = Linux ] || { echo "runtimesecret is linux-only: no…
+[actionlint] $ actionlint
+[actions-pinned] $ scripts/actions-pinned.sh
+[actions-pinned] Finished in 12.4ms
+[actionlint] Finished in 71.7ms
+[lint] $ for os in linux darwin; do for arch in amd64 arm64; do GOOS=$os GOARCH…
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.16s
+[shellcheck] Finished in 1.99s
+[test] ok  	github.com/danielbodart/mosey/cmd/mosey	0.838s
+[test] ok  	github.com/danielbodart/mosey/internal/addrwatch	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/agent	0.027s
+[test] ok  	github.com/danielbodart/mosey/internal/app	0.388s
+[test] ok  	github.com/danielbodart/mosey/internal/bootstrap	1.348s
+[test] ok  	github.com/danielbodart/mosey/internal/channel	0.539s
+[test] ok  	github.com/danielbodart/mosey/internal/client	1.588s
+[secret] ok  	github.com/danielbodart/mosey/internal/handshake	1.707s
+[secret] ok  	github.com/danielbodart/mosey/internal/transport	2.902s
+[secret] ok  	github.com/danielbodart/mosey/internal/client	2.410s
+[secret] ok  	github.com/danielbodart/mosey/internal/server	10.240s
+[secret] Finished in 33.87s
+[lint] $ GOOS=android GOARCH=arm64 go vet ./...
+[lint] $ scripts/cgo-only-gui.sh
+[lint] Finished in 43.79s
+[test] ok  	github.com/danielbodart/mosey/internal/e2e	95.057s
+[test] ok  	github.com/danielbodart/mosey/internal/emu	15.053s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/blink	0.002s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/cursor	0.008s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/desktop	0.004s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/filewatch	0.031s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/frame	0.008s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/guienv	0.004s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/keys	0.005s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/layout	0.013s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/links	0.065s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/menu	0.004s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/mouse	0.004s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/newwindow	0.003s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/paste	0.013s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/scrollback	0.195s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/selection	0.009s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/statusmark	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/theme	0.012s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/titlebar	0.087s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/view	0.010s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/whitebar	0.002s
+[test] ok  	github.com/danielbodart/mosey/internal/handshake	1.187s
+[test] ok  	github.com/danielbodart/mosey/internal/handup	0.032s
+[test] ok  	github.com/danielbodart/mosey/internal/hostname	0.003s
+[test] ok  	github.com/danielbodart/mosey/internal/install	0.038s
+[test] ok  	github.com/danielbodart/mosey/internal/ipc	0.257s
+[test] ok  	github.com/danielbodart/mosey/internal/jump	0.032s
+[test] ok  	github.com/danielbodart/mosey/internal/nocore	0.008s
+[test] ok  	github.com/danielbodart/mosey/internal/predict	3.124s
+[test] ok  	github.com/danielbodart/mosey/internal/pty	0.101s
+[test] ok  	github.com/danielbodart/mosey/internal/render	1.185s
+[test] ok  	github.com/danielbodart/mosey/internal/replay	0.058s
+[test] ok  	github.com/danielbodart/mosey/internal/sandbox	1.143s
+[test] ok  	github.com/danielbodart/mosey/internal/screen	4.387s
+[test] ok  	github.com/danielbodart/mosey/internal/server	12.917s
+[test] ok  	github.com/danielbodart/mosey/internal/spawn	0.003s
+[test] ok  	github.com/danielbodart/mosey/internal/sshclient	3.933s
+[test] ok  	github.com/danielbodart/mosey/internal/sshconfig	7.111s
+[test] ok  	github.com/danielbodart/mosey/internal/ssp	2.382s
+[test] ok  	github.com/danielbodart/mosey/internal/startup	0.004s
+[test] ok  	github.com/danielbodart/mosey/internal/terminal	1.012s
+[test] ok  	github.com/danielbodart/mosey/internal/termkeys	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/testkit	0.021s
+[test] ?   	github.com/danielbodart/mosey/internal/testkit/guiload	[no test files]
+[test] ok  	github.com/danielbodart/mosey/internal/testkit/netsim	0.825s
+[test] ?   	github.com/danielbodart/mosey/internal/testkit/screentest	[no test files]
+[test] ok  	github.com/danielbodart/mosey/internal/testkit/sshdtest	0.007s
+[test] ok  	github.com/danielbodart/mosey/internal/testkit/uiowner	0.003s
+[test] ok  	github.com/danielbodart/mosey/internal/transport	2.916s
+[test] ok  	github.com/danielbodart/mosey/internal/ui/a2ui	1.275s
+[test] ok  	github.com/danielbodart/mosey/internal/ui/hop	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/ui/tlv	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/uisock	0.008s
+[test] ok  	github.com/danielbodart/mosey/internal/userenv	0.087s
+[test] ok  	github.com/danielbodart/mosey/internal/userinput	0.007s
+[test] ok  	github.com/danielbodart/mosey/internal/wire	0.006s
+[test] ok  	github.com/danielbodart/mosey/scripts/dragsrc	0.003s
+[test] ok  	github.com/danielbodart/mosey/scripts/vpointer	0.002s
+[test] Finished in 109.10s
+Finished in 109.11s
+@@RESULT mode=host rc=0 wall_s=109.1272 setup_s=0 total_s=109.1272

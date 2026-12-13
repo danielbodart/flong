@@ -1,0 +1,1554 @@
+=== host cold timed 20:46:16 load=1.54
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 265.1ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 907.2ms
+[lint] Finished in 7.67s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.005s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.153s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.407s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.071s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.263s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.456s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.061s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.010s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.488s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.013s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.176s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.812s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.638s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.628s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.386s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.139s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.925s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.401s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.240s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.004s
+[test] Finished in 22.94s
+Finished in 22.95s
+@@RESULT mode=host rc=0 wall_s=22.9774 setup_s=0 total_s=22.9774
+=== host cold timed 20:46:39 load=7.14
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 242.4ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 907.6ms
+[lint] Finished in 7.83s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.005s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.003s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.152s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.410s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.069s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	1.972s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.474s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.071s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.009s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.570s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.008s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.137s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.793s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.642s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.634s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.492s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.145s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.831s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.416s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.251s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.003s
+[test] Finished in 22.98s
+Finished in 22.98s
+@@RESULT mode=host rc=0 wall_s=23.0073 setup_s=0 total_s=23.0073
+=== host warm prime 20:47:02 load=8.64
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 294.8ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 910.9ms
+[lint] Finished in 7.80s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.004s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.151s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.413s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.067s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	1.997s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.459s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.057s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.008s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.548s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.008s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.246s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.782s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.667s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.621s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.468s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.150s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.982s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.407s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.236s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.003s
+[test] Finished in 23.08s
+Finished in 23.09s
+@@RESULT mode=host rc=0 wall_s=23.1089 setup_s=0 total_s=23.1089
+=== host warm timed 20:47:25 load=11.89
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 298.4ms
+[lint] Finished in 306.7ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.212s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.407s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.072s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 980.0ms
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.213s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.492s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.120s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.024s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.538s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.055s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.229s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.879s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.732s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.612s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.360s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.272s
+[test] ok  	github.com/danielbodart/chase/internal/selector	15.007s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.477s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.267s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.004s
+[test] Finished in 15.52s
+Finished in 15.53s
+@@RESULT mode=host rc=0 wall_s=15.5490 setup_s=0 total_s=15.5490
+=== host warm timed 20:47:41 load=9.91
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[lint] Finished in 283.5ms
+[shellcheck] Finished in 331.7ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.006s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.168s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.430s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.074s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 978.8ms
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.371s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.501s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.046s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.013s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.569s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.007s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.392s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.871s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.691s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.643s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.517s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.015s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.238s
+[test] ok  	github.com/danielbodart/chase/internal/selector	15.094s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.427s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.261s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.015s
+[test] Finished in 15.59s
+Finished in 15.59s
+@@RESULT mode=host rc=0 wall_s=15.6134 setup_s=0 total_s=15.6134
+=== host warm timed 20:47:57 load=8.29
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[lint] Finished in 248.3ms
+[shellcheck] Finished in 288.2ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.152s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.393s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.070s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 973.8ms
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	1.909s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.511s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.070s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.013s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.568s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.010s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.292s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.832s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.659s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.636s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.399s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.141s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.894s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.443s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.281s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.004s
+[test] Finished in 15.41s
+Finished in 15.42s
+@@RESULT mode=host rc=0 wall_s=15.4385 setup_s=0 total_s=15.4385
+=== host-8cpu cold timed 20:48:12 load=7.27
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 143.2ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 792.4ms
+[lint] Finished in 10.58s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.007s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.006s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.153s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.369s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.080s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	1.793s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.512s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	0.980s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.339s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.145s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.706s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.552s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.506s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	3.794s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.082s
+[test] ok  	github.com/danielbodart/chase/internal/selector	12.859s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.275s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.156s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 24.35s
+Finished in 24.36s
+@@RESULT mode=host-8cpu rc=0 wall_s=24.3788 setup_s=0 total_s=24.3788
+=== host-8cpu cold timed 20:48:37 load=10.78
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 141.8ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 759.3ms
+[lint] Finished in 10.76s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.004s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.001s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.145s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.339s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.062s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	1.908s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.516s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	0.948s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.265s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.005s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.117s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.716s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.536s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.506s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	3.850s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.091s
+[test] ok  	github.com/danielbodart/chase/internal/selector	12.776s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.286s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.131s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 24.32s
+Finished in 24.32s
+@@RESULT mode=host-8cpu rc=0 wall_s=24.3430 setup_s=0 total_s=24.3430
+=== host-8cpu warm prime 20:49:01 load=11.38
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 141.2ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 789.2ms
+[lint] Finished in 10.94s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.004s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.001s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.159s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.355s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.065s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	1.812s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.526s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	0.961s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.006s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.330s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.152s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.700s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.540s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.507s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	3.825s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.094s
+[test] ok  	github.com/danielbodart/chase/internal/selector	12.734s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.275s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.153s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 24.48s
+Finished in 24.49s
+@@RESULT mode=host-8cpu rc=0 wall_s=24.5072 setup_s=0 total_s=24.5072
+=== host-8cpu warm timed 20:49:26 load=12.77
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 203.1ms
+[lint] Finished in 296.0ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.006s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.003s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.155s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.380s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.080s
+[scripts-test] release-json: ok
+[scripts-test] Finished in 760.0ms
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.053s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.590s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.011s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.007s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.369s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.005s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.143s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.701s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.563s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.518s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	3.966s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.079s
+[test] ok  	github.com/danielbodart/chase/internal/selector	12.900s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.280s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.134s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.006s
+[test] Finished in 14.28s
+Finished in 14.28s
+@@RESULT mode=host-8cpu rc=0 wall_s=14.2994 setup_s=0 total_s=14.2994
+=== host-8cpu warm timed 20:49:40 load=10.72
+[scripts-test] $ scripts/release-due-test.sh
+[shellcheck] $ shellcheck scripts/*.sh
+[test] $ go test ./...
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[lint] $ go vet ./...
+[shellcheck] Finished in 160.1ms
+[lint] Finished in 262.0ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.002s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.184s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 708.5ms
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.477s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.090s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	1.902s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.512s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	0.943s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.005s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.453s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.015s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.223s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	1.066s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.716s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.504s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.072s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.400s
+[test] ok  	github.com/danielbodart/chase/internal/selector	12.792s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.298s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.128s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.008s
+[test] Finished in 14.15s
+Finished in 14.16s
+@@RESULT mode=host-8cpu rc=0 wall_s=14.1752 setup_s=0 total_s=14.1752
+=== host-8cpu warm timed 20:49:55 load=9.45
+[test] $ go test ./...
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[scripts-test] $ scripts/release-due-test.sh
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 162.7ms
+[lint] Finished in 291.9ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.006s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.007s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.218s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 645.0ms
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.506s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.079s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	1.892s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.523s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	0.993s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.475s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.009s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.199s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	1.005s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.666s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.518s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	3.915s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.290s
+[test] ok  	github.com/danielbodart/chase/internal/selector	12.925s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.277s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.154s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.001s
+[test] Finished in 14.21s
+Finished in 14.21s
+@@RESULT mode=host-8cpu rc=0 wall_s=14.2332 setup_s=0 total_s=14.2332
+=== plain cold timed 20:50:09 load=9.30
+[scripts-test] $ scripts/release-due-test.sh
+[shellcheck] $ shellcheck scripts/*.sh
+[test] $ go test ./...
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[lint] $ go vet ./...
+[shellcheck] Finished in 205.6ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.58s
+[lint] Finished in 11.16s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.011s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.013s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.181s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.463s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.180s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	3.092s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.569s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.428s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.793s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.080s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	1.026s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.939s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.791s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.165s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.021s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.980s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.337s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.057s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 26.18s
+Finished in 26.19s
+@@RESULT mode=plain rc=0 wall_s=26.2859 setup_s=0.0865 total_s=26.6569
+=== plain cold timed 20:50:36 load=8.31
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[lint] $ go vet ./...
+[shellcheck] Finished in 175.2ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.48s
+[lint] Finished in 11.10s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.189s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.421s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.142s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.913s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.617s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.456s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.841s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.210s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	1.087s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.974s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.764s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.098s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.017s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.909s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.398s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.088s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 26.25s
+Finished in 26.26s
+@@RESULT mode=plain rc=0 wall_s=26.3530 setup_s=0.0985 total_s=26.7396
+=== plain warm prime 20:51:03 load=7.66
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 165.2ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.48s
+[lint] Finished in 11.19s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.168s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.414s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.123s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.839s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.523s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.371s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.010s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.715s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.092s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.981s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.969s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.764s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.051s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.022s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.040s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.328s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.128s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 26.01s
+Finished in 26.02s
+@@RESULT mode=plain rc=0 wall_s=26.1094 setup_s=0.0964 total_s=26.4940
+=== plain warm timed 20:51:30 load=6.81
+[test] $ go test ./...
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 234.2ms
+[lint] Finished in 538.7ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.009s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.003s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.152s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.479s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.105s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.74s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	3.014s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.684s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.425s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.007s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.784s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.092s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.996s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	1.023s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.823s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.055s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.022s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.090s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.330s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.095s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 16.31s
+Finished in 16.32s
+@@RESULT mode=plain rc=0 wall_s=16.4044 setup_s=0.1011 total_s=16.6411
+=== plain warm timed 20:51:47 load=5.36
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 181.0ms
+[lint] Finished in 540.1ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.005s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.003s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.154s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.492s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.116s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.64s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	3.170s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.561s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.468s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.022s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.744s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.081s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	1.008s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.937s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.791s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.922s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.005s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.015s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.924s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.347s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.095s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.003s
+[test] Finished in 16.13s
+Finished in 16.14s
+@@RESULT mode=plain rc=0 wall_s=16.2398 setup_s=0.0935 total_s=16.4691
+=== plain warm timed 20:52:03 load=5.18
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[lint] $ go vet ./...
+[shellcheck] Finished in 171.1ms
+[lint] Finished in 557.5ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.001s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.161s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.453s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.094s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.60s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.893s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.590s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.416s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.726s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.075s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.974s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.988s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.743s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.982s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.018s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.962s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.356s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.072s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 16.14s
+Finished in 16.15s
+@@RESULT mode=plain rc=0 wall_s=16.2430 setup_s=0.0897 total_s=16.4682
+=== hybrid cold timed 20:52:20 load=5.41
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[lint] $ go vet ./...
+[shellcheck] Finished in 187.7ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.48s
+[lint] Finished in 11.21s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.005s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.004s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.180s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.444s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.144s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.734s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.565s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.374s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.006s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.746s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.068s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.970s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.899s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.782s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.977s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.026s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.910s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.316s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.068s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 25.95s
+Finished in 25.96s
+@@RESULT mode=hybrid rc=0 wall_s=26.0537 setup_s=0.1191 total_s=26.4635
+=== hybrid cold timed 20:52:47 load=5.29
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 160.7ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.42s
+[lint] Finished in 11.07s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.007s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.003s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.171s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.466s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.157s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	3.152s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.567s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.446s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.010s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.790s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.116s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.946s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.904s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.765s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.049s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.026s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.073s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.342s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.054s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.001s
+[test] Finished in 26.11s
+Finished in 26.12s
+@@RESULT mode=hybrid rc=0 wall_s=26.2147 setup_s=0.1228 total_s=26.6277
+=== hybrid warm prime 20:53:14 load=5.37
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 159.8ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.44s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.002s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.005s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[lint] Finished in 11.10s
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.207s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.451s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.243s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	3.033s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.685s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.474s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.007s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.843s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.088s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	1.003s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.935s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.845s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.164s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.023s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.974s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.370s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.105s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 26.16s
+Finished in 26.17s
+@@RESULT mode=hybrid rc=0 wall_s=26.2609 setup_s=0.1387 total_s=26.6814
+=== hybrid warm timed 20:53:41 load=6.17
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 172.3ms
+[lint] Finished in 514.1ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.005s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.151s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.447s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.106s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.70s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	3.168s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.614s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.432s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.007s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.820s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.107s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.970s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	1.022s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.771s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.133s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.017s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.140s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.367s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.067s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.004s
+[test] Finished in 16.35s
+Finished in 16.36s
+@@RESULT mode=hybrid rc=0 wall_s=16.4498 setup_s=0.1169 total_s=16.6974
+=== hybrid warm timed 20:53:58 load=5.31
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 173.3ms
+[lint] Finished in 491.6ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.001s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.144s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.431s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.093s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.67s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	3.064s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.648s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.460s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.005s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.791s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.168s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.980s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.969s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.758s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.091s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.024s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.972s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.349s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.062s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 16.11s
+Finished in 16.13s
+@@RESULT mode=hybrid rc=0 wall_s=16.2323 setup_s=0.1207 total_s=16.4856
+=== hybrid warm timed 20:54:14 load=5.27
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 183.7ms
+[lint] Finished in 516.6ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.005s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.153s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.464s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.092s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.62s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	3.048s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.622s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.395s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.006s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.751s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.005s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.172s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.989s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.917s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.784s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.965s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.018s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.048s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.385s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.100s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.003s
+[test] Finished in 16.23s
+Finished in 16.24s
+@@RESULT mode=hybrid rc=0 wall_s=16.3253 setup_s=0.1161 total_s=16.5724
+seed: image made from 154M in 0.2 s
+=== hybrid-cache cold timed 20:54:32 load=5.13
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[lint] $ go vet ./...
+[shellcheck] Finished in 174.4ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.63s
+[lint] Finished in 11.06s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.007s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.004s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.166s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.438s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.156s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.845s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.492s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.342s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.683s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.112s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.887s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.961s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.757s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.922s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.030s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.075s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.323s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.125s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 25.90s
+Finished in 25.91s
+@@RESULT mode=hybrid-cache rc=0 wall_s=25.9930 setup_s=0.1218 total_s=26.4674
+seed: image made from 154M in 0.8 s
+=== hybrid-cache cold timed 20:54:59 load=5.60
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[lint] $ go vet ./...
+[shellcheck] Finished in 160.0ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.66s
+[lint] Finished in 10.94s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.003s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.149s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.406s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.128s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.891s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.487s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.341s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.699s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.104s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.882s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.974s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.729s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.856s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.024s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.031s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.337s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.060s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 25.71s
+Finished in 25.72s
+@@RESULT mode=hybrid-cache rc=0 wall_s=25.8279 setup_s=0.1214 total_s=26.2938
+seed: image made from 154M in 0.3 s
+=== hybrid-cache warm prime 20:55:26 load=6.28
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[lint] $ go vet ./...
+[shellcheck] Finished in 198.1ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.78s
+[lint] Finished in 10.84s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.005s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.001s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.162s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.386s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.133s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.997s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.574s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.335s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.663s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.099s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.908s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.956s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.763s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.036s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.021s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.011s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.327s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.168s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 25.61s
+Finished in 25.61s
+@@RESULT mode=hybrid-cache rc=0 wall_s=25.7069 setup_s=0.1102 total_s=26.1002
+=== hybrid-cache warm timed 20:55:53 load=6.50
+[scripts-test] $ scripts/release-due-test.sh
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[test] $ go test ./...
+[lint] $ go vet ./...
+[shellcheck] Finished in 194.5ms
+[lint] Finished in 404.4ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.014s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.008s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.183s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.456s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.148s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.86s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.818s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.549s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.449s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.005s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.788s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.100s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.912s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	1.083s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.776s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.063s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.021s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.973s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.352s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.070s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 15.61s
+Finished in 15.62s
+@@RESULT mode=hybrid-cache rc=0 wall_s=15.7096 setup_s=0.1311 total_s=15.9779
+=== hybrid-cache warm timed 20:56:09 load=6.12
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 186.4ms
+[lint] Finished in 440.3ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.007s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.169s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.457s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.139s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.85s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.890s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.538s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.434s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.794s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.006s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.104s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.906s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	1.009s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.790s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.037s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.024s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.970s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.352s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.138s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 15.73s
+Finished in 15.74s
+@@RESULT mode=hybrid-cache rc=0 wall_s=15.8240 setup_s=0.1160 total_s=16.0823
+=== hybrid-cache warm timed 20:56:25 load=5.71
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 223.4ms
+[lint] Finished in 461.1ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.008s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.005s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.193s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.423s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.120s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.85s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.999s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.529s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.471s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.834s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.085s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.867s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	1.059s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.776s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.074s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.028s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.065s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.355s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.078s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 15.76s
+Finished in 15.77s
+@@RESULT mode=hybrid-cache rc=0 wall_s=15.8594 setup_s=0.1284 total_s=16.1341
+seed: image made from 154M in 0.2 s
+=== synced cold timed 20:56:42 load=5.14
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[lint] $ go vet ./...
+[shellcheck] Finished in 180.1ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.82s
+[lint] Finished in 10.99s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.003s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.154s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.405s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.077s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.403s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.519s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.343s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.685s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.148s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.870s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.927s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.774s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.015s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.028s
+[test] ok  	github.com/danielbodart/chase/internal/selector	15.129s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.310s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.057s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.003s
+[test] Finished in 27.19s
+Finished in 27.20s
+@@RESULT mode=synced rc=0 wall_s=27.2779 setup_s=0.1346 total_s=27.7507
+seed: image made from 154M in 0.9 s
+=== synced cold timed 20:57:11 load=4.87
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 200.6ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.75s
+[lint] Finished in 10.77s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.005s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.138s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.402s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.092s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.502s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.504s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.324s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.004s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.699s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.071s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.819s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.875s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.750s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.951s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.029s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.856s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.323s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.119s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 25.46s
+Finished in 25.46s
+@@RESULT mode=synced rc=0 wall_s=25.5411 setup_s=0.1243 total_s=26.0122
+seed: image made from 154M in 0.3 s
+=== synced warm prime 20:57:37 load=5.37
+[test] $ go test ./...
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ go vet ./...
+[shellcheck] Finished in 184.3ms
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.82s
+[lint] Finished in 10.96s
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.005s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.005s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.156s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.410s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.124s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.770s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.521s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.350s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.701s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.076s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.887s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.921s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.778s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.806s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.023s
+[test] ok  	github.com/danielbodart/chase/internal/selector	16.004s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.295s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.071s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 27.75s
+Finished in 27.76s
+@@RESULT mode=synced rc=0 wall_s=27.8513 setup_s=0.1245 total_s=28.3229
+=== synced warm timed 20:58:06 load=5.73
+[test] $ go test ./...
+[scripts-test] $ scripts/release-due-test.sh
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[lint] $ go vet ./...
+[shellcheck] Finished in 173.0ms
+[lint] Finished in 377.9ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.006s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.001s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.162s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.444s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.123s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.79s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.676s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.536s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.413s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.005s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.735s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.111s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.876s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	0.975s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.773s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	5.029s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.031s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.924s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.306s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.084s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.003s
+[test] Finished in 15.55s
+Finished in 15.55s
+@@RESULT mode=synced rc=0 wall_s=15.6415 setup_s=0.1363 total_s=15.9219
+=== synced warm timed 20:58:22 load=5.53
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[shellcheck] $ shellcheck scripts/*.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[lint] $ go vet ./...
+[shellcheck] Finished in 158.2ms
+[lint] Finished in 364.3ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.005s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.008s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.203s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.459s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.117s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.85s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.651s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.524s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.420s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.005s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.751s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.128s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.848s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	1.040s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.756s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.982s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.028s
+[test] ok  	github.com/danielbodart/chase/internal/selector	14.060s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.344s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.046s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 15.66s
+Finished in 15.67s
+@@RESULT mode=synced rc=0 wall_s=15.7527 setup_s=0.1248 total_s=16.0365
+=== synced warm timed 20:58:38 load=5.17
+[shellcheck] $ shellcheck scripts/*.sh
+[scripts-test] $ scripts/release-due-test.sh
+[lint] $ test -z "$(gofmt -l .)" || { gofmt -l . >&2; echo "not gofmt-ed" >&2; …
+[test] $ go test ./...
+[lint] $ go vet ./...
+[shellcheck] Finished in 171.9ms
+[lint] Finished in 385.9ms
+[test] ok  	github.com/danielbodart/chase/cmd/chase	0.003s
+[test] ?   	github.com/danielbodart/chase/cmd/chase-generate	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/appcmd	0.002s
+[test] ?   	github.com/danielbodart/chase/internal/apps	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/apps/claude	0.159s
+[test] ok  	github.com/danielbodart/chase/internal/apps/codex	0.424s
+[test] ok  	github.com/danielbodart/chase/internal/apps/docker	0.130s
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.89s
+[test] ok  	github.com/danielbodart/chase/internal/apps/gcloud	2.681s
+[test] ok  	github.com/danielbodart/chase/internal/apps/ssh	0.551s
+[test] ok  	github.com/danielbodart/chase/internal/checkout	1.476s
+[test] ok  	github.com/danielbodart/chase/internal/config	0.003s
+[test] ok  	github.com/danielbodart/chase/internal/devshell	2.819s
+[test] ok  	github.com/danielbodart/chase/internal/files	0.001s
+[test] ok  	github.com/danielbodart/chase/internal/gcloud	0.113s
+[test] ?   	github.com/danielbodart/chase/internal/gcloud/gcloudtest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/generate	0.865s
+[test] ok  	github.com/danielbodart/chase/internal/generate/gcloud	1.025s
+[test] ok  	github.com/danielbodart/chase/internal/gitsafe	1.767s
+[test] ?   	github.com/danielbodart/chase/internal/gitsafe/gitsafetest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/grant	4.937s
+[test] ?   	github.com/danielbodart/chase/internal/grant/signertest	[no test files]
+[test] ok  	github.com/danielbodart/chase/internal/jsonfile	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/projectaddr	0.002s
+[test] ok  	github.com/danielbodart/chase/internal/record	0.040s
+[test] ok  	github.com/danielbodart/chase/internal/selector	13.895s
+[test] ok  	github.com/danielbodart/chase/internal/session	0.364s
+[test] ok  	github.com/danielbodart/chase/internal/snapshot	0.059s
+[test] ok  	github.com/danielbodart/chase/internal/term	0.002s
+[test] Finished in 15.60s
+Finished in 15.60s
+@@RESULT mode=synced rc=0 wall_s=15.6934 setup_s=0.1216 total_s=15.9585

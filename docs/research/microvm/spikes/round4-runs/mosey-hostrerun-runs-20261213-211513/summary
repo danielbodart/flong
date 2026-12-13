@@ -1,0 +1,4 @@
+mosey host warm median_s=86.50 min_s=85.96 runs=3
+mosey host-8cpu warm median_s=87.22 min_s=86.80 runs=3
+mosey host cold median_s=109.63 min_s=109.13 runs=2
+mosey host-8cpu cold median_s=124.58 min_s=124.51 runs=2

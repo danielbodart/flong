@@ -1,0 +1,223 @@
+### writeback start 2026-12-13T19:13:15+00:00 load: 1.68 33.70 41.17
+### cmd: /tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/writeback/bench.sh
+# start 2026-12-13T19:13:15+00:00 load: 1.68 33.70 41.17 out=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/writeback/out/bench-20261213-191315
+ingest_flong_overlay_ready median_ms=147.18 p90_ms=160.05 runs=5
+ingest_flong_overlay_guest_setup median_ms=3.93 p90_ms=7.07 runs=5
+ingest_flong_overlay_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_flong_sharecp_ready median_ms=486.45 p90_ms=503.72 runs=5
+ingest_flong_sharecp_guest_setup median_ms=340.82 p90_ms=364.34 runs=5
+ingest_flong_sharecp_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_flong_tar_ready median_ms=188.76 p90_ms=203.61 runs=5
+ingest_flong_tar_guest_setup median_ms=46.30 p90_ms=58.25 runs=5
+ingest_flong_tar_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_flong_tarblk_ready median_ms=202.82 p90_ms=213.42 runs=5
+ingest_flong_tarblk_guest_setup median_ms=37.37 p90_ms=37.58 runs=5
+ingest_flong_tarblk_host_prep median_ms=15.40 p90_ms=15.95 runs=5
+ingest_flong_initrd_ready median_ms=210.34 p90_ms=226.56 runs=5
+ingest_flong_initrd_guest_setup median_ms=2.37 p90_ms=3.50 runs=5
+ingest_flong_initrd_host_prep median_ms=34.24 p90_ms=35.54 runs=5
+ingest_flong_ext4_ready median_ms=271.48 p90_ms=284.38 runs=5
+ingest_flong_ext4_guest_setup median_ms=4.74 p90_ms=18.90 runs=5
+ingest_flong_ext4_host_prep median_ms=100.78 p90_ms=111.42 runs=5
+ingest_flong_erofs_ready median_ms=212.92 p90_ms=217.98 runs=5
+ingest_flong_erofs_guest_setup median_ms=3.82 p90_ms=4.33 runs=5
+ingest_flong_erofs_host_prep median_ms=66.09 p90_ms=67.86 runs=5
+ingest_flong-full_overlay_ready median_ms=228.87 p90_ms=233.56 runs=5
+ingest_flong-full_overlay_guest_setup median_ms=3.74 p90_ms=3.96 runs=5
+ingest_flong-full_overlay_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_flong-full_sharecp_ready median_ms=5375.52 p90_ms=11042.29 runs=5
+ingest_flong-full_sharecp_guest_setup median_ms=5154.42 p90_ms=10628.81 runs=5
+ingest_flong-full_sharecp_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_flong-full_tar_ready median_ms=15006.77 p90_ms=15611.23 runs=5
+ingest_flong-full_tar_guest_setup median_ms=14659.26 p90_ms=15293.63 runs=5
+ingest_flong-full_tar_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_flong-full_tarblk_ready median_ms=9427.67 p90_ms=10457.78 runs=5
+ingest_flong-full_tarblk_guest_setup median_ms=6882.47 p90_ms=7464.74 runs=5
+ingest_flong-full_tarblk_host_prep median_ms=2259.70 p90_ms=2817.42 runs=5
+ingest_flong-full_initrd_ready median_ms=nan p90_ms=nan runs=0
+ingest_flong-full_initrd_guest_setup median_ms=nan p90_ms=nan runs=0
+ingest_flong-full_initrd_host_prep median_ms=18751.08 p90_ms=32778.38 runs=5
+ingest_flong-full_ext4_ready median_ms=18531.57 p90_ms=52903.19 runs=5
+ingest_flong-full_ext4_guest_setup median_ms=31.75 p90_ms=53.14 runs=5
+ingest_flong-full_ext4_host_prep median_ms=18229.74 p90_ms=52597.22 runs=5
+ingest_flong-full_erofs_ready median_ms=1548.68 p90_ms=4185.28 runs=5
+ingest_flong-full_erofs_guest_setup median_ms=3.75 p90_ms=6.91 runs=5
+ingest_flong-full_erofs_host_prep median_ms=1319.48 p90_ms=3952.57 runs=5
+ingest_mosey_overlay_ready median_ms=153.95 p90_ms=157.48 runs=5
+ingest_mosey_overlay_guest_setup median_ms=5.18 p90_ms=6.38 runs=5
+ingest_mosey_overlay_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_mosey_sharecp_ready median_ms=694.96 p90_ms=711.19 runs=5
+ingest_mosey_sharecp_guest_setup median_ms=550.27 p90_ms=561.32 runs=5
+ingest_mosey_sharecp_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_mosey_tar_ready median_ms=308.76 p90_ms=323.69 runs=5
+ingest_mosey_tar_guest_setup median_ms=154.08 p90_ms=168.74 runs=5
+ingest_mosey_tar_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_mosey_tarblk_ready median_ms=328.98 p90_ms=348.25 runs=5
+ingest_mosey_tarblk_guest_setup median_ms=124.25 p90_ms=135.57 runs=5
+ingest_mosey_tarblk_host_prep median_ms=46.83 p90_ms=48.16 runs=5
+ingest_mosey_initrd_ready median_ms=411.70 p90_ms=443.40 runs=5
+ingest_mosey_initrd_guest_setup median_ms=2.27 p90_ms=3.36 runs=5
+ingest_mosey_initrd_host_prep median_ms=124.50 p90_ms=143.14 runs=5
+ingest_mosey_ext4_ready median_ms=428.21 p90_ms=986.02 runs=5
+ingest_mosey_ext4_guest_setup median_ms=8.85 p90_ms=17.80 runs=5
+ingest_mosey_ext4_host_prep median_ms=227.76 p90_ms=792.72 runs=5
+ingest_mosey_erofs_ready median_ms=238.01 p90_ms=248.20 runs=5
+ingest_mosey_erofs_guest_setup median_ms=4.31 p90_ms=4.77 runs=5
+ingest_mosey_erofs_host_prep median_ms=90.14 p90_ms=96.49 runs=5
+ingest_mosey-full_overlay_ready median_ms=143.68 p90_ms=149.41 runs=5
+ingest_mosey-full_overlay_guest_setup median_ms=3.94 p90_ms=4.12 runs=5
+ingest_mosey-full_overlay_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_mosey-full_sharecp_ready median_ms=976.18 p90_ms=1008.81 runs=5
+ingest_mosey-full_sharecp_guest_setup median_ms=836.65 p90_ms=853.13 runs=5
+ingest_mosey-full_sharecp_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_mosey-full_tar_ready median_ms=434.04 p90_ms=441.33 runs=5
+ingest_mosey-full_tar_guest_setup median_ms=275.57 p90_ms=294.72 runs=5
+ingest_mosey-full_tar_host_prep median_ms=0.00 p90_ms=0.00 runs=5
+ingest_mosey-full_tarblk_ready median_ms=492.31 p90_ms=495.73 runs=5
+ingest_mosey-full_tarblk_guest_setup median_ms=246.19 p90_ms=251.91 runs=5
+ingest_mosey-full_tarblk_host_prep median_ms=88.86 p90_ms=93.37 runs=5
+ingest_mosey-full_initrd_ready median_ms=720.73 p90_ms=738.42 runs=5
+ingest_mosey-full_initrd_guest_setup median_ms=2.22 p90_ms=2.66 runs=5
+ingest_mosey-full_initrd_host_prep median_ms=268.88 p90_ms=278.26 runs=5
+ingest_mosey-full_ext4_ready median_ms=1145.32 p90_ms=1371.97 runs=5
+ingest_mosey-full_ext4_guest_setup median_ms=17.33 p90_ms=18.63 runs=5
+ingest_mosey-full_ext4_host_prep median_ms=938.70 p90_ms=1155.08 runs=5
+ingest_mosey-full_erofs_ready median_ms=292.21 p90_ms=316.45 runs=5
+ingest_mosey-full_erofs_guest_setup median_ms=4.43 p90_ms=6.06 runs=5
+ingest_mosey-full_erofs_host_prep median_ms=142.20 p90_ms=168.62 runs=5
+g2h_atomic_tar median_ms=20.88 p90_ms=21.10 runs=20 # ok=20/20
+g2h_chmod_tar median_ms=20.73 p90_ms=20.81 runs=20 # ok=20/20
+g2h_create_tar median_ms=20.93 p90_ms=21.13 runs=20 # ok=20/20
+g2h_delete_tar median_ms=20.79 p90_ms=20.95 runs=20 # ok=20/20
+g2h_mkdir_tar median_ms=21.00 p90_ms=21.33 runs=20 # ok=20/20
+g2h_mmap_tar median_ms=20.82 p90_ms=20.90 runs=20 # ok=20/20
+g2h_modify_tar median_ms=20.89 p90_ms=20.97 runs=20 # ok=20/20
+g2h_rename_over_tar median_ms=21.11 p90_ms=21.34 runs=20 # ok=20/20
+g2h_symlink_tar median_ms=20.76 p90_ms=21.00 runs=20 # ok=20/20
+h2g_atomic_tar median_ms=33.63 p90_ms=37.47 runs=20 # ok=20/20
+h2g_chmod_tar median_ms=33.56 p90_ms=37.53 runs=20 # ok=20/20
+h2g_create_tar median_ms=37.58 p90_ms=41.64 runs=20 # ok=20/20
+h2g_delete_tar median_ms=33.73 p90_ms=37.68 runs=20 # ok=20/20
+h2g_mkdir_tar median_ms=37.44 p90_ms=41.34 runs=20 # ok=20/20
+h2g_modify_tar median_ms=36.91 p90_ms=37.63 runs=20 # ok=20/20
+h2g_rename_over_tar median_ms=33.90 p90_ms=37.48 runs=20 # ok=20/20
+h2g_symlink_tar median_ms=35.58 p90_ms=37.59 runs=20 # ok=20/20
+# tar g2h writedel present_on_host=0 host_writes=0
+# tar h2g inotify_events atomic with_event=20/20
+# tar h2g inotify_events big64M with_event=2/2
+# tar h2g inotify_events chmod with_event=20/20
+# tar h2g inotify_events create with_event=20/20
+# tar h2g inotify_events delete with_event=20/20
+# tar h2g inotify_events mkdir with_event=20/20
+# tar h2g inotify_events modify with_event=20/20
+# tar h2g inotify_events rename_over with_event=20/20
+# tar h2g inotify_events symlink with_event=20/20
+# tar tree_compare entries=3450 differ=0 quit_to_manifest_ms=57.9
+g2h_atomic_initrd median_ms=20.86 p90_ms=21.04 runs=20 # ok=20/20
+g2h_chmod_initrd median_ms=20.74 p90_ms=20.94 runs=20 # ok=20/20
+g2h_create_initrd median_ms=20.85 p90_ms=21.01 runs=20 # ok=20/20
+g2h_delete_initrd median_ms=20.67 p90_ms=20.86 runs=20 # ok=20/20
+g2h_mkdir_initrd median_ms=21.04 p90_ms=21.19 runs=20 # ok=20/20
+g2h_mmap_initrd median_ms=20.83 p90_ms=20.92 runs=20 # ok=20/20
+g2h_modify_initrd median_ms=20.81 p90_ms=21.00 runs=20 # ok=20/20
+g2h_rename_over_initrd median_ms=21.13 p90_ms=21.34 runs=20 # ok=20/20
+g2h_symlink_initrd median_ms=20.76 p90_ms=21.06 runs=20 # ok=20/20
+h2g_atomic_initrd median_ms=33.79 p90_ms=37.79 runs=20 # ok=20/20
+h2g_chmod_initrd median_ms=33.53 p90_ms=37.48 runs=20 # ok=20/20
+h2g_create_initrd median_ms=37.63 p90_ms=41.27 runs=20 # ok=20/20
+h2g_delete_initrd median_ms=33.57 p90_ms=37.57 runs=20 # ok=20/20
+h2g_mkdir_initrd median_ms=37.55 p90_ms=45.53 runs=20 # ok=20/20
+h2g_modify_initrd median_ms=33.56 p90_ms=37.70 runs=20 # ok=20/20
+h2g_rename_over_initrd median_ms=33.46 p90_ms=37.45 runs=20 # ok=20/20
+h2g_symlink_initrd median_ms=33.73 p90_ms=41.71 runs=20 # ok=20/20
+# initrd g2h writedel present_on_host=0 host_writes=0
+# initrd h2g inotify_events atomic with_event=20/20
+# initrd h2g inotify_events big64M with_event=2/2
+# initrd h2g inotify_events chmod with_event=20/20
+# initrd h2g inotify_events create with_event=20/20
+# initrd h2g inotify_events delete with_event=20/20
+# initrd h2g inotify_events mkdir with_event=20/20
+# initrd h2g inotify_events modify with_event=20/20
+# initrd h2g inotify_events rename_over with_event=20/20
+# initrd h2g inotify_events symlink with_event=20/20
+# initrd tree_compare entries=3450 differ=0 quit_to_manifest_ms=61.8
+g2h_atomic_erofs median_ms=21.29 p90_ms=21.56 runs=20 # ok=20/20
+g2h_chmod_erofs median_ms=21.03 p90_ms=21.51 runs=20 # ok=20/20
+g2h_create_erofs median_ms=20.92 p90_ms=21.11 runs=20 # ok=20/20
+g2h_delete_erofs median_ms=20.84 p90_ms=21.14 runs=20 # ok=20/20
+g2h_mkdir_erofs median_ms=21.05 p90_ms=21.29 runs=20 # ok=20/20
+g2h_mmap_erofs median_ms=20.81 p90_ms=20.96 runs=20 # ok=20/20
+g2h_modify_erofs median_ms=21.00 p90_ms=21.25 runs=20 # ok=20/20
+g2h_rename_over_erofs median_ms=21.49 p90_ms=21.90 runs=20 # ok=20/20
+g2h_symlink_erofs median_ms=20.81 p90_ms=21.00 runs=20 # ok=20/20
+h2g_atomic_erofs median_ms=34.03 p90_ms=38.39 runs=20 # ok=20/20
+h2g_chmod_erofs median_ms=34.21 p90_ms=37.70 runs=20 # ok=20/20
+h2g_create_erofs median_ms=33.53 p90_ms=37.69 runs=20 # ok=20/20
+h2g_delete_erofs median_ms=37.68 p90_ms=41.58 runs=20 # ok=20/20
+h2g_mkdir_erofs median_ms=37.61 p90_ms=41.60 runs=20 # ok=20/20
+h2g_modify_erofs median_ms=33.56 p90_ms=37.65 runs=20 # ok=20/20
+h2g_rename_over_erofs median_ms=34.30 p90_ms=41.45 runs=20 # ok=20/20
+h2g_symlink_erofs median_ms=33.60 p90_ms=37.77 runs=20 # ok=20/20
+# erofs g2h writedel present_on_host=0 host_writes=0
+# erofs h2g inotify_events atomic with_event=20/20
+# erofs h2g inotify_events big64M with_event=2/2
+# erofs h2g inotify_events chmod with_event=20/20
+# erofs h2g inotify_events create with_event=20/20
+# erofs h2g inotify_events delete with_event=20/20
+# erofs h2g inotify_events mkdir with_event=20/20
+# erofs h2g inotify_events modify with_event=20/20
+# erofs h2g inotify_events rename_over with_event=20/20
+# erofs h2g inotify_events symlink with_event=20/20
+# erofs tree_compare entries=3451 differ=1 quit_to_manifest_ms=43.7
+# checks conflict off=-200ms outcomes=H,H
+# checks conflict off=-50ms outcomes=H,H
+# checks conflict off=-20ms outcomes=H/G,H/G
+# checks conflict off=-10ms outcomes=H/G,H/G
+# checks conflict off=-5ms outcomes=H/G,H/G
+# checks conflict off=+0ms outcomes=H/G,H/G,H/G,H/G
+# checks conflict off=+5ms outcomes=H/G,H/G
+# checks conflict off=+10ms outcomes=H/G,H/G
+# checks conflict off=+20ms outcomes=H,H
+# checks conflict off=+50ms outcomes=G,G
+# checks conflict off=+200ms outcomes=G,G
+# checks conflict legend: final content (H host, G guest) / version saved aside; !DIVERGED = sides differ after 1.5 s
+# checks echo log_growth_after_quiet=0 diverged=0 bounced=0 g_ops_on_gfiles=50 h_ops_on_hfiles=50 (250 edits each side)
+# checks tree_compare entries=3545 differ=55 quit_to_manifest_ms=77.9
+# checks   diff cache.nix: guest=f:644:60eb0b821cccb77320cc99b0221ac7b2092cc9feda7eda1230617ce294f41cd6 host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff decl-options.json: guest=f:644:86452d4c62cef79ed6fd368bfdee4cc68fdb16b7e6d8aaeb998482135753c551 host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff docs/research/microvm/spikes/firecracker/patch_init.py: guest=f:644:15f90fa8df2b54f8a844d5be99aef49337afb682032fb0e210b14dc28c64032f host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff docs/research/microvm/spikes/libkrun/zig/krun.zig: guest=f:644:ccf2cd785b0b801b50d3acce19f0150fb1c4b2ddfab288d24bc2802f7a3bf556 host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff docs/research/microvm/spikes/unikraft/guest/kvmclose2.c: guest=f:644:e3a76968e6fb4421d3ed94d3ddfd01a6a8bed94d4a4953192a9b0bb5fe71a79a host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff docs/research/microvm/spikes/unikraft/patches/tsc-kvmclock.py: guest=f:644:92b9cbdd2bf57547dfcf8669f5854576805e214104165586692968d1b8abfd47 host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff src/decl_docs.zig: guest=f:644:4b18413d42300a6bfb9405850630c5c04d4515d602d501c42a7e98123ff7509b host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff tests/golden/decl/a-bind-of-the-runtime-directory.args: guest=f:644:e0c752da8b4a2a3222e3bdcea5077d7da6cacfe1203548928cec1b3027dd9656 host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff tests/golden/decl/a-comment.status: guest=f:644:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865 host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff tests/golden/decl/a-device-outside-dev.args: guest=f:644:7fcb118047efbaf9a6e82d2c2a0a537375a4d2abafcbab40deeab9e2699cfb4b host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff tests/golden/decl/a-directory.args: guest=f:644:db635efe5fa51479828ef568d35f82325bdbb492ba597f5a050e26a37547e6d2 host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff tests/golden/decl/a-mask-one-level-below-a-writable-bind.json: guest=f:644:3c9ed3bb319de21526f85f3f06e7ef89ca26dd56459422847621a289735c255f host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff tests/golden/decl/a-memory-size-in-lower-case.status: guest=f:644:093a7c9856da0815f4f93d755844cdcd618456dd766c7fedc93cc529538efcbf host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff tests/golden/decl/a-snippet-guard.args: guest=f:644:c794d94a7a0e25f285f3a66ac5463fa2ae213f99041c406376a83dc4ca4475e7 host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks   diff tests/golden/decl/a-syscalls-answer-that-is-not-one.args: guest=f:644:877a91f254d1b71604e8fcd91ddba00aaf76faeefb1ef56ac8ce0fe9d8be8141 host=f:644:5efbc6307efc0373bba6d055d2c6fc431bc905f5e20ee78bbe4ffc21d792d5b6
+# checks exitflush guest_files_on_host=200/200 host_edits_kept=50/50 both_edited_final=[b'host-final\n', b'host-final\n', b'host-final\n', b'host-final\n', b'host-final\n']
+# checks SYNCHOST ACK g_ops=319 g_batches=41 g_bytes=22077 h_ops=140 h_batches=36 h_bytes=12567 h_events=995 h_echo=258 resend=19 overflow=0 conflicts=19 syncfs_ms=-1.00
+checkout_converge_482files median_ms=185.3 p90_ms=185.3 runs=1 # ok=482/482
+# checkout checkout polls=9
+# checkout checkout host_checkout_ms=84.6 guest_workload=RC 0 0.685 - pending_after_30s=0
+# checkout tree_compare entries=4192 differ=0 quit_to_manifest_ms=60.0
+# checkout SYNCHOST ACK g_ops=22 g_batches=2 g_bytes=405383 h_ops=546 h_batches=1 h_bytes=3161315 h_events=1247 h_echo=1 resend=0 overflow=0 conflicts=0 syncfs_ms=-1.00
+build_untar3352_guest_agent median_ms=34.00 p90_ms=70.00 runs=3
+build_zig_guest_agent median_ms=1852.00 p90_ms=1988.00 runs=3
+build_untar3352_host_lag_after_end_agent median_ms=232.20 p90_ms=1067.60 runs=3
+# build agent tree_compare entries=7032 differ=0 quit_to_manifest_ms=54.6
+# build agent SYNCAGENT DONE drain_ms=7.55 batches=4 events=41407 ops=11068 bytes=75645693 echo=0 hops=0 hbytes=204 hflush=0 apply_ms=0.0 scan_found=0 stale=4316 errs=0 deferred=1
+build_untar3352_guest_noagent median_ms=26.00 p90_ms=56.00 runs=3
+build_zig_guest_noagent median_ms=1889.00 p90_ms=2012.00 runs=3
+build_untar3352_host_lag_after_end_noagent median_ms=nan p90_ms=nan runs=0
+# build noagent tree_compare entries=7032 differ=3687 quit_to_manifest_ms=26.2
+build_untar3352_guest_exclonly median_ms=36.00 p90_ms=76.00 runs=3
+build_zig_guest_exclonly median_ms=1919.00 p90_ms=2003.00 runs=3
+build_untar3352_host_lag_after_end_exclonly median_ms=106.65 p90_ms=210.10 runs=2
+# build exclonly tree_compare entries=7032 differ=61 quit_to_manifest_ms=51.7
+# build exclonly SYNCAGENT DONE drain_ms=7.83 batches=4 events=256566 ops=11008 bytes=75641617 echo=66 hops=0 hbytes=204 hflush=0 apply_ms=0.0 scan_found=0 stale=4616 errs=0 deferred=0
+# end 2026-12-13T19:28:46+00:00 load: 1.31 11.30 26.52
+### writeback end 2026-12-13T19:28:46+00:00 rc=0 load: 1.31 11.30 26.52

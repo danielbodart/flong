@@ -1,0 +1,12 @@
+mosey host warm median_s=90.61 min_s=90.61 runs=1 fails=2
+mosey host-8cpu warm median_s=nan min_s=nan runs=0 fails=3
+mosey plain warm median_s=97.49 min_s=97.41 runs=3
+mosey hybrid warm median_s=98.41 min_s=97.94 runs=3
+mosey hybrid-cache warm median_s=91.55 min_s=91.02 runs=3
+mosey synced warm median_s=90.27 min_s=88.98 runs=3
+mosey host cold median_s=109.84 min_s=109.84 runs=1 fails=1
+mosey host-8cpu cold median_s=nan min_s=nan runs=0 fails=2
+mosey plain cold median_s=136.50 min_s=136.50 runs=1 fails=1
+mosey hybrid cold median_s=136.68 min_s=136.26 runs=2
+mosey hybrid-cache cold median_s=130.31 min_s=130.31 runs=1 fails=1
+mosey synced cold median_s=128.47 min_s=128.10 runs=2

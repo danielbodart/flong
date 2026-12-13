@@ -1,0 +1,6 @@
+@@RESULT mode=host rc=0 wall_s=23.1089 setup_s=0 total_s=23.1089 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=host-8cpu rc=0 wall_s=24.5072 setup_s=0 total_s=24.5072 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=plain rc=0 wall_s=26.1094 setup_s=0.0964 total_s=26.4940 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=hybrid rc=0 wall_s=26.2609 setup_s=0.1387 total_s=26.6814 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=hybrid-cache rc=0 wall_s=25.7069 setup_s=0.1102 total_s=26.1002 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check
+@@RESULT mode=synced rc=0 wall_s=27.8513 setup_s=0.1245 total_s=28.3229 ws=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/chase/ws cmd=mise run --force check

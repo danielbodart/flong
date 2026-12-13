@@ -1,0 +1,10 @@
+state=warm run=1 load=3.57 @@RESULT mode=host rc=0 wall_s=86.8087 setup_s=0 total_s=86.8087
+state=warm run=1 load=3.54 @@RESULT mode=host-8cpu rc=0 wall_s=87.2178 setup_s=0 total_s=87.2178
+state=warm run=2 load=4.25 @@RESULT mode=host rc=0 wall_s=86.5010 setup_s=0 total_s=86.5010
+state=warm run=2 load=3.39 @@RESULT mode=host-8cpu rc=0 wall_s=87.2195 setup_s=0 total_s=87.2195
+state=warm run=3 load=5.11 @@RESULT mode=host rc=0 wall_s=85.9577 setup_s=0 total_s=85.9577
+state=warm run=3 load=3.64 @@RESULT mode=host-8cpu rc=0 wall_s=86.7991 setup_s=0 total_s=86.7991
+state=cold run=1 load=9.10 @@RESULT mode=host rc=0 wall_s=110.1365 setup_s=0 total_s=110.1365
+state=cold run=1 load=10.18 @@RESULT mode=host-8cpu rc=0 wall_s=124.5140 setup_s=0 total_s=124.5140
+state=cold run=2 load=12.85 @@RESULT mode=host rc=0 wall_s=109.1272 setup_s=0 total_s=109.1272
+state=cold run=2 load=9.73 @@RESULT mode=host-8cpu rc=0 wall_s=124.6551 setup_s=0 total_s=124.6551

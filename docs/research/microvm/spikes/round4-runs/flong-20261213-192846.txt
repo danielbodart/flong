@@ -1,0 +1,18 @@
+### flong start 2026-12-13T19:28:46+00:00 load: 1.31 11.30 26.52
+### cmd: /tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/flong/bench.sh -o /tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/measure/out/flong-runs-20261213-192846
+bench: out=/tmp/claude-1000/s/399488573919/scratchpad/microvm/realbuild/measure/out/flong-runs-20261213-192846 load=1.31 11.30 26.52
+bench: end load=4.70 6.57 17.61
+flong host cold median_s=15.97 min_s=15.89 runs=2
+flong host warm median_s=10.41 min_s=10.40 runs=3
+flong host-8cpu cold median_s=16.91 min_s=16.65 runs=2
+flong host-8cpu warm median_s=11.13 min_s=10.19 runs=3
+flong plain cold median_s=26.45 min_s=23.85 runs=2
+bench: plain warm: 1 failed runs (not in the median)
+flong plain warm median_s=11.89 min_s=11.52 runs=2
+flong hybrid cold median_s=19.86 min_s=18.45 runs=2
+flong hybrid warm median_s=11.06 min_s=10.73 runs=3
+flong hybrid-cache cold median_s=18.31 min_s=16.36 runs=2
+flong hybrid-cache warm median_s=11.69 min_s=11.23 runs=3
+flong synced cold median_s=20.74 min_s=20.69 runs=2
+flong synced warm median_s=12.00 min_s=10.91 runs=3
+### flong end 2026-12-13T19:37:39+00:00 rc=0 load: 4.48 6.49 17.53

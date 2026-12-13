@@ -1,0 +1,172 @@
+[secret] $ [ "$(uname -s)" = Linux ] || { echo "runtimesecret is linux-only: no…
+[shellcheck] $ shellcheck scripts/*.sh internal/app/completion/mosey.bash
+[actionlint] $ actionlint
+[scripts-test] $ scripts/release-due-test.sh
+[test] $ go test ./...
+[lint] $ test -z "$(gofmt -l cmd internal)" || { gofmt -l cmd internal >&2; ech…
+[actions-pinned] $ scripts/actions-pinned.sh
+[actions-pinned] Finished in 51.0ms
+[actionlint] Finished in 104.8ms
+[lint] $ for os in linux darwin; do for arch in amd64 arm64; do GOOS=$os GOARCH…
+[scripts-test] release-due: ok
+[scripts-test] $ scripts/release-json-test.sh
+[shellcheck] Finished in 1.88s
+[scripts-test] release-json: ok
+[scripts-test] Finished in 1.99s
+[test] ok  	github.com/danielbodart/mosey/cmd/mosey	1.116s
+[test] ok  	github.com/danielbodart/mosey/internal/addrwatch	0.011s
+[test] ok  	github.com/danielbodart/mosey/internal/agent	0.122s
+[test] ok  	github.com/danielbodart/mosey/internal/app	0.308s
+[test] ok  	github.com/danielbodart/mosey/internal/bootstrap	4.416s
+[test] ok  	github.com/danielbodart/mosey/internal/channel	0.384s
+[test] ok  	github.com/danielbodart/mosey/internal/client	7.252s
+[secret] ok  	github.com/danielbodart/mosey/internal/handshake	1.340s
+[secret] ok  	github.com/danielbodart/mosey/internal/transport	2.342s
+[secret] ok  	github.com/danielbodart/mosey/internal/client	4.803s
+[secret] ok  	github.com/danielbodart/mosey/internal/server	12.412s
+[secret] Finished in 47.49s
+[lint] $ GOOS=android GOARCH=arm64 go vet ./...
+[lint] $ scripts/cgo-only-gui.sh
+[lint] Finished in 61.26s
+[test] --- FAIL: TestTheSessionGoesOnWithoutTheAgentWhenTheServerRefusesIt (4.44s)
+[test]     agent_ssh_test.go:247: the shell has an SSH_AUTH_SOCK with no agent; the screen:
+[test]         sh-5.3$ ssh-add -l; echo listed
+[test]         echo "sock=${SSH_AUTH_SOCK:-none}"; echo env-checked
+[test]         Could not open a connection to your authentication agent.
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]     agent_ssh_test.go:81: the client's screen:
+[test]         sh-5.3$ ssh-add -l; echo listed
+[test]         echo "sock=${SSH_AUTH_SOCK:-none}"; echo env-checked
+[test]         Could not open a connection to your authentication agent.
+[test]         listed
+[test]         sh-5.3$ echo "sock=${SSH_AUTH_SOCK:-none}"; echo env-checked
+[test]         sock=none
+[test]         env-checked
+[test]         sh-5.3$ exit
+[test]         exit
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         
+[test]         its log:
+[test]         time=2026-12-13T20:40:53.342Z level=INFO msg=starting version=e2e destination=mosey-e2e attach=1 name="" list=false kill="" command=false
+[test]         time=2026-12-13T20:40:53.344Z level=INFO msg="agent forwarding" config=true "identity agent"=SSH_AUTH_SOCK wanted=true socket=/tmp/mrt3030053456/agent.sock
+[test]         time=2026-12-13T20:40:53.344Z level=INFO msg="bootstrap ssh started" pid=0 ssh="mosey's ssh" destination=mosey-e2e server=/tmp/TestTheSessionGoesOnWithoutTheAgentWhenTheServerRefusesIt894315390/005/mosey
+[test]         time=2026-12-13T20:40:53.467Z level=WARN msg="not forwarding the agent" why="the server refused agent forwarding: forwarding request denied"
+[test]         time=2026-12-13T20:40:53.593Z level=INFO msg="credential line read" addr=127.0.0.1 port=60000
+[test]         time=2026-12-13T20:40:53.593Z level=INFO msg=session name=rambling-otter existing=false
+[test]         time=2026-12-13T20:40:53.593Z level=INFO msg=dialling server=127.0.0.1:60000
+[test]         time=2026-12-13T20:40:53.594Z level=INFO msg="bootstrap ssh exited" status=0
+[test]         time=2026-12-13T20:40:53.596Z level=INFO msg=connected server=127.0.0.1:60000
+[test]         time=2026-12-13T20:40:53.837Z level=INFO msg="the peer ended the session" reason="the shell exited"
+[test]         time=2026-12-13T20:40:53.837Z level=INFO msg="the server ended the session" reason="the shell exited"
+[test]         time=2026-12-13T20:40:53.837Z level=INFO msg=prediction mode=adaptive stats="{Keys:3 Predicted:3 Confirmed:0 Dropped:23 Refuted:0 VisiblyWrong:0}"
+[test]         time=2026-12-13T20:40:53.840Z level=INFO msg=ended
+[test] FAIL
+[test] FAIL	github.com/danielbodart/mosey/internal/e2e	112.387s
+[test] ok  	github.com/danielbodart/mosey/internal/emu	21.141s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/blink	0.018s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/cursor	0.011s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/desktop	0.002s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/filewatch	0.180s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/frame	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/guienv	0.008s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/keys	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/layout	0.048s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/links	0.093s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/menu	0.004s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/mouse	0.014s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/newwindow	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/paste	0.016s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/scrollback	0.493s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/selection	0.016s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/statusmark	0.006s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/theme	0.022s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/titlebar	0.129s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/view	0.021s
+[test] ok  	github.com/danielbodart/mosey/internal/gui/whitebar	0.008s
+[test] ok  	github.com/danielbodart/mosey/internal/handshake	1.119s
+[test] ok  	github.com/danielbodart/mosey/internal/handup	0.068s
+[test] ok  	github.com/danielbodart/mosey/internal/hostname	0.004s
+[test] ok  	github.com/danielbodart/mosey/internal/install	0.004s
+[test] ok  	github.com/danielbodart/mosey/internal/ipc	0.316s
+[test] ok  	github.com/danielbodart/mosey/internal/jump	0.068s
+[test] ok  	github.com/danielbodart/mosey/internal/nocore	0.016s
+[test] ok  	github.com/danielbodart/mosey/internal/predict	3.312s
+[test] ok  	github.com/danielbodart/mosey/internal/pty	0.100s
+[test] ok  	github.com/danielbodart/mosey/internal/render	1.799s
+[test] ok  	github.com/danielbodart/mosey/internal/replay	0.075s
+[test] ok  	github.com/danielbodart/mosey/internal/sandbox	1.183s
+[test] ok  	github.com/danielbodart/mosey/internal/screen	6.570s
+[test] ok  	github.com/danielbodart/mosey/internal/server	17.226s
+[test] ok  	github.com/danielbodart/mosey/internal/spawn	0.012s
+[test] ok  	github.com/danielbodart/mosey/internal/sshclient	10.295s
+[test] ok  	github.com/danielbodart/mosey/internal/sshconfig	13.310s
+[test] ok  	github.com/danielbodart/mosey/internal/ssp	4.750s
+[test] ok  	github.com/danielbodart/mosey/internal/startup	0.026s
+[test] ok  	github.com/danielbodart/mosey/internal/terminal	1.033s
+[test] ok  	github.com/danielbodart/mosey/internal/termkeys	0.031s
+[test] ok  	github.com/danielbodart/mosey/internal/testkit	0.440s
+[test] ?   	github.com/danielbodart/mosey/internal/testkit/guiload	[no test files]
+[test] ok  	github.com/danielbodart/mosey/internal/testkit/netsim	1.942s
+[test] ?   	github.com/danielbodart/mosey/internal/testkit/screentest	[no test files]
+[test] ok  	github.com/danielbodart/mosey/internal/testkit/sshdtest	0.068s
+[test] ok  	github.com/danielbodart/mosey/internal/testkit/uiowner	0.019s
+[test] ok  	github.com/danielbodart/mosey/internal/transport	3.048s
+[test] ok  	github.com/danielbodart/mosey/internal/ui/a2ui	2.423s
+[test] ok  	github.com/danielbodart/mosey/internal/ui/hop	0.012s
+[test] ok  	github.com/danielbodart/mosey/internal/ui/tlv	0.007s
+[test] ok  	github.com/danielbodart/mosey/internal/uisock	0.020s
+[test] ok  	github.com/danielbodart/mosey/internal/userenv	0.596s
+[test] ok  	github.com/danielbodart/mosey/internal/userinput	0.009s
+[test] ok  	github.com/danielbodart/mosey/internal/wire	0.001s
+[test] ok  	github.com/danielbodart/mosey/scripts/dragsrc	0.002s
+[test] ok  	github.com/danielbodart/mosey/scripts/vpointer	0.004s
+[test] FAIL
+Finished in 129.97s
+[test] ERROR task failed
+@@RESULT mode=hybrid-cache rc=1 wall_s=130.0641 setup_s=0.1610 total_s=130.3920
