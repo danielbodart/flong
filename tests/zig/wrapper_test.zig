@@ -481,6 +481,11 @@ test "workspace.current is the working directory's kernel name" {
 
 // ---- cmd ----
 
+/// A fixed base environment, not the test's own: `show` prints every
+/// entry, and a large caller environment (a `nix develop` shell's is near
+/// 16 KiB) overflows Captured.out_buf and cuts the given vars off its end.
+const run_base: []const [*:0]const u8 = &.{ "keep=1", "workspace=/old" };
+
 const Run = struct {
     command: []const [:0]const u8,
     args: []const [*:0]const u8 = &.{},
@@ -488,7 +493,7 @@ const Run = struct {
 
     fn body(self: Run) !void {
         const a = std.heap.page_allocator;
-        const status = try cmd.run(a, self.command, self.args, try cmd.environ(a, environ(), self.vars));
+        const status = try cmd.run(a, self.command, self.args, try cmd.environ(a, run_base, self.vars));
         say("status {d}\n", .{status});
     }
 };
@@ -502,10 +507,12 @@ test "cmd.run: argv then the launcher's arguments, the environment given, the st
         .vars = &.{ .{ .name = "workspace", .value = "/w" }, .{ .name = "binds", .value = "/a:ro\n/b:rw" } },
     }, Run.body);
     try expectOk(&c);
-    try testing.expect(std.mem.startsWith(u8, c.out, "arg one word\narg --\narg a b\narg \n"));
-    try testing.expect(std.mem.indexOf(u8, c.out, "\nenv workspace=/w\n") != null);
-    try testing.expect(std.mem.indexOf(u8, c.out, "\nenv binds=/a:ro\n/b:rw\n") != null);
-    try testing.expect(std.mem.endsWith(u8, c.out, "status 0\n"));
+    try testing.expectEqualStrings(
+        "arg one word\narg --\narg a b\narg \n" ++
+            "env keep=1\nenv workspace=/w\nenv binds=/a:ro\n/b:rw\n" ++
+            "status 0\n",
+        c.out,
+    );
 
     try capture(&c, Run{ .command = &.{ f, "fail", "3" }, .args = &.{"ignored"} }, Run.body);
     try expectOk(&c);
