@@ -240,7 +240,7 @@ let
   # The native launcher: flong, whose subcommands are launch, sweeper and
   # init, Zig, static and without libc (native.nix's launcher set). Built
   # from this nixpkgs, so its bubblewrap is the host's, but for pasta, which
-  # is the flake's locked nixpkgs-unstable' (nix/passt.nix says why).
+  # is the flake's locked nixpkgs' (nix/passt.nix says why).
   lockedPasst = import ./nix/passt.nix { inherit (pkgs.stdenv.hostPlatform) system; };
   flongLauncher = import ./launcher { inherit pkgs version; passt = lockedPasst; };
 

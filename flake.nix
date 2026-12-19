@@ -1,13 +1,9 @@
 {
   description = "Ephemeral rootless containers that start in milliseconds";
 
-  # nixos-26.05, as every one of danielbodart's flakes and the NixOS config
-  # that takes them: what the checks build is what a 26.05 host builds.
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-
-  # For pasta alone, which 26.05 has too old (nix/passt.nix reads it from
-  # flake.lock, so outputs takes nothing from it).
-  inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+  # nixos-unstable, as every one of danielbodart's flakes and the NixOS
+  # config that takes them: what the checks build is what such a host builds.
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
   outputs = { self, nixpkgs, ... }:
     let

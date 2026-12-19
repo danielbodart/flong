@@ -207,8 +207,7 @@ More, with workarounds, in [docs/reference.md](docs/reference.md#limitations).
   `inputs.nixpkgs.follows = "nixpkgs"`), and `nixosModules.default`; the
   packages are `packages.default` (flong, the launcher the module builds)
   and `packages.seccomp` (flong-seccomp), versioned `0-unstable-<date>`.
-  Built by nixpkgs (nixos-26.05, with pasta from nixos-unstable: 26.05's is
-  too old), pushed to the `danielbodart` Cachix.
+  Built by nixpkgs (nixos-unstable), pushed to the `danielbodart` Cachix.
 - Not shipped: Docker — flong is the container runtime, run by a NixOS
   user, not something to run in a container.
 - Not shipped: Tarball + systemd — the launcher compiles in the store paths
@@ -219,7 +218,7 @@ latest patch of its minor, and build.zig.zon's dev-only dependencies to
 their latest release tag that builds with that Zig. A release, a tag
 `<VERSION>.<commit count>.<CI run number>` made once every check passes, is
 cut when the module, the code it builds, `flake.nix` or `flake.lock` (whose
-nixos-unstable gives the module its pasta) changed since the last one
+nixpkgs gives the module its pasta) changed since the last one
 (`RELEASE_PATHS` in `mise.toml`).
 
 ## Development

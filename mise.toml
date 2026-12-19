@@ -12,7 +12,7 @@ zig = "0.15.2"
 # What a release tag gives the flakes that take flong (chase, frisket): the
 # module and everything it builds, and, flong being Nix-only, its tag the
 # distro channel's release, flake.nix and flake.lock too: the module builds
-# pasta from the lock's nixos-unstable (nix/passt.nix), so a lock that moved
+# pasta from the lock's nixpkgs (nix/passt.nix), so a lock that moved
 # it is a new flong. A change to any of these since the last release tag is
 # released (see release-due); the workflows, docs and tests are not.
 [env]

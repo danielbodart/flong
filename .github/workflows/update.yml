@@ -1,8 +1,8 @@
 # Every dependency moves once a week, in the window all of danielbodart's
 # repositories share: Sunday 21:23 UTC, two hours before nix-config takes its
-# own inputs on the same nixos-26.05, so what the checks here build is the
+# own inputs on the same nixos-unstable, so what the checks here build is the
 # derivation nix-config builds, already in the danielbodart cache when it
-# asks. What moves: every flake input (nixpkgs; nixpkgs-unstable, for pasta),
+# asks. What moves: every flake input (nixpkgs),
 # each tool in mise.toml to the latest patch of its minor (a minor moves
 # by hand, with zig_0_NN in native.nix), and build.zig.zon's two lazy,
 # dev-only dependencies to their upstream's latest release tag that builds
@@ -19,7 +19,7 @@
 # anything in mise.toml's RELEASE_PATHS changed since the last release tag
 # (`mise run release-due`), CI is dispatched with `release` (a push made
 # with GITHUB_TOKEN starts no workflow). flake.lock is one of them: the
-# module builds pasta from its nixos-unstable, so a week that moved the lock
+# module builds pasta from its nixpkgs, so a week that moved the lock
 # is a new flong for the flakes that pin its tags. A week that moved only
 # mise.toml or the dev-only build.zig.zon dependencies releases nothing.
 name: Weekly update

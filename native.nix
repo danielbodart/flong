@@ -12,7 +12,7 @@
 #
 # pkgs defaults to the flake's locked nixpkgs, as launcher/default.nix:10-19
 # does, since zig_0_15 is that nixpkgs' (DESIGN.md, "Why Zig, and what it cost").
-# passt defaults to the locked nixpkgs-unstable's whatever pkgs is
+# passt defaults to the locked nixpkgs' whatever pkgs is
 # (nix/passt.nix), as module.nix's does. version names the two sets that
 # ship, launcher and seccomp: the flake's packages and nixosModules pass
 # 0-unstable-<commit date>, nixpkgs' name for a build from a commit; the
